@@ -1,0 +1,17 @@
+.logo {
+  display: block;
+  position: relative;
+  width: 100%;
+  /* The Panoramica artwork occupies x=270…1047 of the 1047 × 279 source. */
+  aspect-ratio: 777 / 279;
+  overflow: hidden;
+}
+
+.logo > .artwork {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: auto;
+  max-width: none;
+  height: 100%;
+}

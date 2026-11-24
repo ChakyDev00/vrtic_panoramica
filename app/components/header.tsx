@@ -1,11 +1,15 @@
 "use client";
 
-import Image from "./site-image";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "./icons";
 import { PresentationLink } from "./presentation-link";
+import { PanoramicaLogo } from "./panoramica-logo";
+import { aboutLinks, lifeLinks, type SitePage } from "./site-pages";
 
-export function Header() {
+export function Header({ page = "home" }: { page?: SitePage }) {
+  const sectionHref = (id: string) => page === "home" ? `#${id}` : `/#${id}`;
+  const navigationId = page === "home" ? "mobile-navigation" : "contact-mobile-navigation";
   const [compact, setCompact] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
@@ -25,7 +29,7 @@ export function Header() {
     }
     function onKey(event: KeyboardEvent) {
       if (event.key !== "Escape") return;
-      const openDetail = headerRef.current?.querySelector<HTMLDetailsElement>("details[open]");
+      const openDetail = Array.from(headerRef.current?.querySelectorAll<HTMLDetailsElement>("details[open]") ?? []).find(detail => detail.getClientRects().length > 0);
       if (openDetail) { openDetail.open = false; openDetail.querySelector("summary")?.focus(); }
       else if (menuOpen) { setMenuOpen(false); toggleRef.current?.focus(); }
     }
@@ -39,18 +43,27 @@ export function Header() {
   }
   return <header ref={headerRef} className={`site-header${compact ? " is-compact" : ""}`}>
     <div className="header-inner container">
-      <a href="#pocetna" className="brand" aria-label="Panoramica, početak stranice" onClick={onNavigate}><Image src="/images/logo-transparent.png" alt="Panoramica — lepši pogled na detinjstvo, Eco-Schools" width={349} height={93} priority /></a>
+      <Link href={page === "home" ? "#pocetna" : "/"} className="brand" aria-label="Panoramica, početna stranica" onClick={onNavigate}><PanoramicaLogo preload /></Link>
       <nav className="desktop-nav" aria-label="Glavna navigacija">
-        <details className="nav-dropdown"><summary>O vrtiću <Icon name="chevron" /></summary><div className="dropdown-panel"><a href="#o-vrticu" onClick={onNavigate}>Naš mali svet</a><a href="#objekti" onClick={onNavigate}>Naša dva objekta</a><a href="#ishrana" onClick={onNavigate}>Ishrana</a></div></details>
-        <a href="#programi">Programi i CLIL</a>
-        <details className="nav-dropdown"><summary>Život u vrtiću <Icon name="chevron" /></summary><div className="dropdown-panel"><a href="#novosti" onClick={onNavigate}>Novosti i priče</a><a href="#galerija" onClick={onNavigate}>Galerija</a></div></details>
-        <a href="#kontakt">Kontakt</a>
+        <details className="nav-dropdown"><summary data-current={aboutLinks.some(link => link.page === page) || page === "eco" || undefined}>O vrtiću <Icon name="chevron" /></summary><div className="dropdown-panel">{aboutLinks.map(link => <Link key={link.page} href={link.href} onClick={onNavigate} aria-current={page === link.page ? "page" : undefined}>{link.label}</Link>)}</div></details>
+        <Link href={sectionHref("programi")} onClick={onNavigate} aria-current={page === "program" || page === "clil" ? "location" : undefined}>Programi</Link>
+        <details className="nav-dropdown"><summary data-current={lifeLinks.some(link => link.page === page) || undefined}>Život u vrtiću <Icon name="chevron" /></summary><div className="dropdown-panel">{lifeLinks.map(link => <Link key={link.page} href={link.href} onClick={onNavigate} aria-current={page === link.page ? "page" : undefined}>{link.label}</Link>)}</div></details>
+        <Link href="/kontakt/" onClick={onNavigate} aria-current={page === "contact" ? "page" : undefined}>Kontakt</Link>
       </nav>
       <PresentationLink className="button button-primary header-cta" href="tel:+38162595662">Pozovite nas</PresentationLink>
-      <button className="menu-toggle" ref={toggleRef} type="button" aria-label={menuOpen ? "Zatvori navigaciju" : "Otvori navigaciju"} aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => setMenuOpen(!menuOpen)}><Icon name={menuOpen ? "close" : "menu"} /></button>
+      <button className="menu-toggle" ref={toggleRef} type="button" aria-label={menuOpen ? "Zatvori navigaciju" : "Otvori navigaciju"} aria-expanded={menuOpen} aria-controls={navigationId} onClick={() => menuOpen ? onNavigate() : setMenuOpen(true)}><Icon name={menuOpen ? "close" : "menu"} /></button>
     </div>
-    <nav id="mobile-navigation" className="mobile-nav" aria-label="Navigacija za telefon" hidden={!menuOpen}>
-      {[["o-vrticu", "O vrtiću"], ["programi", "Programi i CLIL"], ["objekti", "Naši objekti"], ["ishrana", "Ishrana"], ["novosti", "Novosti i priče"], ["galerija", "Galerija"], ["kontakt", "Kontakt"]].map(([id, label]) => <a key={id} href={`#${id}`} onClick={onNavigate}>{label}<Icon name="arrow" /></a>)}
+    <nav id={navigationId} className="mobile-nav" aria-label="Navigacija za telefon" hidden={!menuOpen}>
+      <details className="mobile-nav-group" name={navigationId}>
+        <summary data-current={aboutLinks.some(link => link.page === page) || page === "eco" || undefined}>O vrtiću<Icon name="chevron" /></summary>
+        <div className="mobile-submenu">{aboutLinks.map(link => <Link key={link.page} href={link.href} onClick={onNavigate} aria-current={page === link.page ? "page" : undefined}>{link.label}<Icon name="arrow" /></Link>)}</div>
+      </details>
+      <Link href={sectionHref("programi")} onClick={onNavigate} aria-current={page === "program" || page === "clil" ? "location" : undefined}>Programi<Icon name="arrow" /></Link>
+      <details className="mobile-nav-group" name={navigationId}>
+        <summary data-current={lifeLinks.some(link => link.page === page) || undefined}>Život u vrtiću<Icon name="chevron" /></summary>
+        <div className="mobile-submenu">{lifeLinks.map(link => <Link key={link.page} href={link.href} onClick={onNavigate} aria-current={page === link.page ? "page" : undefined}>{link.label}<Icon name="arrow" /></Link>)}</div>
+      </details>
+      <Link href="/kontakt/" onClick={onNavigate} aria-current={page === "contact" ? "page" : undefined}>Kontakt<Icon name="arrow" /></Link>
       <PresentationLink href="tel:+38162595662" className="button button-primary mobile-cta"><Icon name="phone" />Pozovite nas</PresentationLink>
     </nav>
   </header>;

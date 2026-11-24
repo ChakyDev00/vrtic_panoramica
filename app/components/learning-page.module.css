@@ -1,0 +1,85 @@
+/* Shared layout for the CLIL and Eco-School detail pages. */
+.overviewSection { padding-bottom: 84px; }
+.overview:global(.clil-banner) { grid-template-columns: 1.15fr .85fr; align-items: center; gap: 70px; padding: 45px 50px; margin-top: 0; }
+.overviewCopy { min-width: 0; }
+.overviewCopy > :global(.eyebrow) { color: var(--ink); }
+.overviewCopy h2 { font-size: clamp(35px, 3.6vw, 49px); }
+.overviewCopy > p { color: var(--ink); margin-top: 21px; font-size: 16px; line-height: 1.75; }
+.overviewCopy > :global(.text-link) { margin-top: 27px; }
+.visualCard { padding: 28px; background: var(--cream); border-radius: 25px; text-align: center; }
+.speechIllustration { height: 230px; display: grid; place-items: center; }
+.speechIllustration > :global(.clil-art) { transform: scale(1.65); }
+.visualCard > p { color: var(--ink); font-size: 23px; line-height: 1.35; margin-top: 5px; }
+.visualCard strong { font-weight: 500; }
+.topicTags { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 23px; }
+.topicTags span { border: 1px solid var(--line); border-radius: 30px; padding: 4px 11px; font-size: 12px; }
+.processLayout { display: grid; grid-template-columns: .85fr 1.15fr; align-items: center; gap: 65px; }
+.steps { display: grid; gap: 17px; padding: 0; margin: 0; list-style: none; }
+.steps > li { display: flex; align-items: flex-start; gap: 20px; padding: 25px 27px; background: var(--cream); border: 1px solid #d5dfcc; border-radius: 22px; }
+.stepNumber { display: grid; place-items: center; flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; background: var(--yellow); font-size: 15px; }
+.steps h3 { font-size: 24px; line-height: 1.2; }
+.steps p { margin-top: 11px; font-size: 15px; line-height: 1.7; }
+.exampleGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.exampleCard { min-width: 0; padding: 28px; background: #fffdf7; border: 1px solid var(--line); border-radius: 25px; }
+.exampleCard:nth-child(2) { background: #edf2e6; }
+.exampleCard:nth-child(3) { background: #f8eddc; }
+.exampleArt { width: 120px; height: 125px; margin-bottom: 25px; }
+.exampleArt > :global(.program-art) { width: 100%; height: 100%; margin: 0; }
+.exampleCard h3 { font-size: 27px; }
+.exampleCard > p { margin-top: 16px; font-size: 15px; line-height: 1.7; }
+.phraseLabel { display: block; font-size: 11px; margin-top: 24px; color: var(--muted); }
+.exampleCard > .phrase { display: flex; align-items: center; min-height: 76px; border: 1px solid #cedbc7; border-radius: 15px; background: var(--cream); padding: 13px 15px; font-size: 18px; line-height: 1.4; color: #09686d; margin-top: 9px; }
+.exampleCard > .exampleLearning { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; }
+.exampleLearning svg { width: 19px; height: 19px; color: #09686d; margin-top: 2px; }
+.faqLayout { display: grid; grid-template-columns: .8fr 1.2fr; align-items: start; gap: 70px; }
+.questions { display: grid; gap: 14px; }
+.question { padding: 24px 26px; border: 1px solid #d5dfcc; background: var(--cream); border-radius: 20px; }
+.question summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; font-size: 19px; font-weight: 500; line-height: 1.4; cursor: pointer; list-style: none; }
+.question summary > svg { width: 19px; height: 19px; color: #09686d; transition: transform .2s; }
+.question[open] summary > svg { transform: rotate(180deg); }
+.question > p { font-size: 15px; line-height: 1.8; margin-top: 18px; }
+@media (max-width: 1100px) {
+  .overview:global(.clil-banner) { gap: 35px; padding: 35px; }
+  .processLayout, .faqLayout { gap: 38px; }
+  .steps > li { padding: 23px; gap: 16px; }
+  .exampleCard { padding: 24px; }
+  .exampleCard h3 { font-size: 25px; }
+}
+@media (max-width: 850px) {
+  .overview:global(.clil-banner) { grid-template-columns: minmax(0, 1fr); gap: 35px; }
+  .visualCard { display: grid; grid-template-columns: 180px minmax(0, 1fr); align-items: center; column-gap: 25px; }
+  .speechIllustration { grid-row: 1 / 3; height: 200px; }
+  .speechIllustration > :global(.clil-art) { transform: scale(1.35); }
+  .visualCard > p { align-self: end; }
+  .topicTags { align-self: start; }
+  .processLayout, .faqLayout { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .exampleGrid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .exampleCard { display: grid; grid-template-columns: 120px minmax(0, 1fr); column-gap: 25px; }
+  .exampleArt { grid-row: 1 / 6; align-self: center; margin-bottom: 0; }
+  .exampleCard h3, .exampleCard > p, .phraseLabel { grid-column: 2; }
+  .exampleCard > .phrase { min-height: 0; }
+}
+@media (max-width: 600px) {
+  .overviewSection { padding-bottom: 55px; }
+  .overview:global(.clil-banner) { padding: 29px 25px; gap: 28px; }
+  .overviewCopy h2 { font-size: 35px; letter-spacing: -1px; }
+  .overviewCopy > p { font-size: 15px; margin-top: 18px; }
+  .overviewCopy > :global(.text-link) { font-size: 14px; gap: 12px; }
+  .visualCard { display: block; padding: 23px; border-radius: 20px; }
+  .speechIllustration { height: 195px; }
+  .visualCard > p { font-size: 22px; margin-top: 15px; }
+  .topicTags { gap: 7px; margin-top: 18px; }
+  .topicTags span { font-size: 11px; padding-inline: 9px; }
+  .steps > li { padding: 22px 20px; gap: 15px; }
+  .stepNumber { width: 37px; height: 37px; font-size: 13px; }
+  .steps h3 { font-size: 23px; }
+  .steps p { font-size: 14px; margin-top: 10px; }
+  .exampleCard { display: block; padding: 25px; }
+  .exampleArt { width: 110px; height: 115px; margin-bottom: 22px; }
+  .exampleCard h3 { font-size: 26px; }
+  .exampleCard > p { font-size: 14px; }
+  .exampleCard > .phrase { font-size: 17px; }
+  .question { padding: 22px 20px; }
+  .question summary { font-size: 18px; gap: 14px; }
+  .question > p { font-size: 14px; }
+}

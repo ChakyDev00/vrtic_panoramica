@@ -532,3 +532,109 @@ Ove novije korisnikove odluke imaju prednost u odnosu na ranije predloge:
 - Svaka celina sadrži usklađenu ilustraciju, kratak tekst i zaseban sekundarni link ispod teksta: „Šta je CLIL?” i „O našoj Eko-školi”. Na računaru su oba linka poravnata pri dnu.
 - Na telefonu celine se prikazuju jedna ispod druge, sa linkovima ispod pripadajućeg sadržaja. Žuta boja linkova i prezentaciono isključena spoljna odredišta ostaju u skladu sa postojećim pravilima.
 - Umesto ilustracije biljke koristi se originalni Eco-Schools logo sa zvaničnog sajta programa, na svetloj krem podlozi. Zelena krošnja, plava knjiga i natpis ostaju u izvornim bojama i proporcijama.
+
+## 25. Kontakt stranica — 24. novembar 2026.
+
+- Naredna faza obuhvata Kontakt stranicu u postojećem lokalnom projektu, na putanji `/kontakt/`. Nije zatraženo objavljivanje.
+- Redosled sadržaja: uvod, kontakt podaci i kontakt forma, objekti sa svojim lokacijama i prikazima mapa, završni CTA.
+- Kontakt podaci i četiri obavezna polja forme prate odeljke 7.7 i 8. Vizuelni sistem, zajedničko zaglavlje, footer i završni CTA prate postojeću početnu.
+- Korisnik je potvrdio da se **za oba objekta trenutno koristi ista lokacija, Vojvode Stepe 363, Beograd**. Adresa Junior objekta može se naknadno promeniti; oba objekta se predstavljaju ravnopravno.
+- Stavka „Kontakt” u desktop i mobilnom meniju, kao i odgovarajući footer link, sada vodi na novu lokalnu stranicu. Ostale stavke i dalje vode na postojeće sekcije početne.
+- Postojeća prezentaciona postavka za spoljna odredišta, pozive i e-mail ostaje uključena. Ugrađene Google mape prikazuju tražene lokacije.
+- Sajt se trenutno izvozi statički za GitHub Pages. Primalac i servis za obradu forme još nisu potvrđeni, pa radni prikaz proverava unos, čuva ga pri neuspehu i jasno navodi da poruka nije poslata. Serverska validacija, antispam, ograničenje slanja i potvrđena isporuka iz odeljka 8 ostaju obavezni pre uključivanja stvarnog slanja i lansiranja.
+
+## 26. Tri unutrašnje stranice i demo koncept — 24. novembar 2026.
+
+- Korisnik je zatražio tri zasebne lokalne stranice iz podmenija „O vrtiću”: „Naš mali svet” (`/o-vrticu/`), „Naša dva objekta” (`/objekti/`) i „Ishrana” (`/ishrana/`). Ova odluka razdvaja ranije zajedničko predstavljanje ustanove i objekata. Objavljivanje nije zatraženo.
+- „Naš mali svet” predstavlja vrtić i obavezno sadrži sekciju o timu. Prikazuju se potvrđene uloge: vaspitači, pedagog, psiholog, logoped i doktor. Imena i fotografije članova ostaju za konačne materijale.
+- „Naša dva objekta” prikazuje svaki objekat zasebno: opis, uzraste, aktivnosti, fotografije, adresu, radno vreme i ugrađenu mapu. Dva objekta imaju ravnopravan prostor, sa stabilnim fragmentima `#panoramica` i `#panoramica-junior`.
+- Korisnik je izričito tražio **koncept sa demo podacima**, jer konkretne podatke dobija kasnije od klijenta. Za pregled su dozvoljeni demo uzrasti, aktivnosti i različiti opisi objekata; to nisu potvrđene činjenice. Fotografije su iz postojeće lokalne arhive, uz demo raspodelu po objektima. Oznake koncepta i demo sadržaja jasno navode privremeni status.
+- Ranije dogovorena zajednička adresa Vojvode Stepe 363 ostaje na obe mape. Odvojeni zapisi lokacija dele se sa Kontakt stranicom kako bi kasnija promena bila dosledna.
+- „Ishrana” predstavlja sopstvenu kuhinju i sadrži tabelu nedeljnog plana ishrane za pet radnih dana. Prikazani jelovnik je označen kao primer/demo, bez izmišljenog perioda važenja. Konačne obroke i raspored dostavlja vrtić. Na telefonu tabela se pomera horizontalno unutar svog kontejnera.
+- Na dnu svake nove stranice je postojeća zajednička CTA sekcija. Meni za računar i telefon, footer i odgovarajući linkovi početne vode na nove lokalne stranice, sa očuvanim produkcionim prefiksom.
+- Prezentaciono isključeni spoljni linkovi, telefon i e-mail ostaju isključeni. Stranice su statične; CMS, slanje forme i preostale stranice nisu deo ove izmene.
+
+## 27. Tim po profesijama i zasebna Eko-škola — 24. novembar 2026.
+
+- Tim na `/o-vrticu/#tim` više se ne prikazuje samo kroz opšte kartice uloga. Profesije se ređaju vertikalno: vaspitači, pedagozi, psiholozi, logopedi i doktori. Svaka celina ima naziv profesije i opis, a ispod sve pripadajuće zaposlene.
+- Kartica svakog zaposlenog prikazuje ime, ulogu i kratak opis. Članovi se ne skrivaju iza slajdera, sklopivih delova ili ograničenja broja. Broj redova se prilagođava kompletnom spisku.
+- Važi ranije odobrenje za demo koncept: upisana su jasno označena demo imena i opisi, dok klijent ne dostavi stvarni spisak i portrete. Umesto nedostajućih portreta koriste se inicijali.
+- Sekcija Eko-škole na stranici o vrtiću dobija dugme „Upoznajte našu Eko-školu”, koje vodi na novu lokalnu stranicu `/eko-skola/`.
+- Nova stranica predstavlja međunarodni program, potvrđeni sertifikat ustanove, brigu o prirodi i ilustrativne aktivnosti, uz zajednički završni CTA. Detalji konkretnih projekata i fotografije dodaju se nakon dostavljanja.
+- Link Eko-škole na početnoj i zaseban footer link vode na `/eko-skola/`. Postojeći podmeni sa tri stavke ostaje pregledan. Statički izvoz i produkcioni prefiks važe i za novu stranicu.
+
+## 28. Zasebne stranice programa — 24. novembar 2026.
+
+- Stavka desktop i mobilnog menija sada glasi „Programi“ i zadržava odredište sekcije `#programi` na početnoj. Isti naziv koristi footer.
+- Svaki od četiri programa sa početne dobija sopstvenu stranicu: `/programi/prvi-mali-koraci/`, `/programi/mali-istrazivaci/`, `/programi/velika-radoznalost/` i `/programi/spremni-za-novi-svet/`. Ovo zamenjuje raniji predlog zajedničke stranice sa harmonikama iz odeljaka 6.4 i 7.2.
+- Stranice prikazuju naziv i uzrast, opis i pristup radu, ciljeve, primere aktivnosti, saradnju sa porodicom i zajednički završni CTA. Predlozi tekstova jasno su označeni kao koncept do dostavljanja konačnih materijala.
+- Na svakoj stranici nalazi se „Drugi programi“ sa preostala tri programa i direktnim prelazima. Kartice početne i povezani programi koriste iste podatke, ilustracije i odredišta; cela površina kartice vodi na program, uz vidljiv fokus tastature.
+- Svaka stranica sadrži zajednički blok CLIL i Eko-škole, kao početna. Njihove zasebne stranice korisnik ostavlja za kasnije. CLIL odredište je predviđeno na `/clil/`; link je do izrade neaktivan i prati ga kratko obaveštenje. Već postojeća lokalna Eko-škola stranica i njeni linkovi su sačuvani, bez izmena njenog sadržaja u ovoj fazi.
+- CLIL blok predstavlja pristup ustanove i ne tvrdi da se CLIL sprovodi u svim uzrastima. Potvrda tačnog uzrasta i načina rada ostaje za detaljnu CLIL stranicu.
+- Sve četiri stranice uključene su u statički izvoz, sa produkcionim prefiksom `/vrtic_panoramica`. Pozivi i e-mail ostaju prezentaciono isključeni. Objava nije zatražena.
+
+## 29. Kontinuitet Eko-sekcije i fotografije tima — 24. novembar 2026.
+
+- Sekcija Eko-škole na stranici „Naš mali svet” prati dostavljeni primer: tirkizna `#25B4BC`, originalni logo na krem pravougaonoj podlozi sa zaobljenim uglovima i tamni tekst. Link „O našoj Eko-školi” je žut `#FFD56A`, sa strelicom i donjom linijom, prema već postojećem sekundarnom stilu.
+- Eko-predstavljanje na početnoj, programima i stranici o vrtiću koristi zajedničku komponentu `EcoSchoolFeature`, čime se čuva kontinuitet sadržaja i stilova. Link i dalje vodi na lokalnu `/eko-skola/`.
+- Inicijale u karticama zaposlenih zamenjuju portretne fotografije. Fotografija je uz levu ivicu i popunjava celu visinu kartice, a ime, profesija i opis ostaju desno, i na telefonu.
+- Koncept koristi 12 lokalnih demo portreta. Fotografije i imena jasno su označeni kao demo, do dostavljanja stvarnih fotografija i spiska zaposlenih. Profesije i svi njihovi članovi ostaju raspoređeni jedna ispod druge.
+- Po poslednjem korisnikovom vizuelnom primeru, žuti sekundarni link je tekstualan i leži direktno na tirkiznoj podlozi. Nema zasebnu tamnu popunu ili zaobljeni okvir; zadržava strelicu i donju liniju u `#FFD56A`.
+
+## 30. CLIL način rada — 24. novembar 2026.
+
+- Korisnik je zatražio zasebnu lokalnu stranicu `/clil/`, sa objašnjenjem načina rada i koristima za decu. Ovo zamenjuje raniju odluku o odlaganju detaljne stranice.
+- Stranica sadrži uvod, značenje CLIL-a, povezivanje sadržaja i engleskog jezika, četiri koraka aktivnosti, šest koristi, tri praktična primera i odgovore na četiri česta pitanja roditelja. Na dnu je zajednički završni CTA.
+- Vizuelni sistem ostaje dosledan: Fredoka, krem i zelene površine, tirkizni uvodni blok, postojeće ilustracije i žuti sekundarni link na tirkiznoj podlozi.
+- Koristi su opisane kao prilike za razumevanje, upotrebu jezika, zainteresovanost, istraživanje, saradnju i primenu u novim situacijama. Napredovanje je postepeno i individualno; aktuelni uzrast, grupe i raspored potvrđuje vrtić. Praktični primeri su jasno označeni kao ilustrativni.
+- „Šta je CLIL?” na početnoj i svim programima sada je aktivan interni link ka `/clil/`. Poruka „Detaljna stranica uskoro” se uklanja. Footer dobija zaseban CLIL link i ažurirane napomene.
+- Stranica i linkovi podržavaju statički izvoz sa prefiksom `/vrtic_panoramica`. Prezentaciono isključeni pozivi i e-mail ostaju u postojećem režimu. Objava nije zatražena.
+
+## 31. Završetak Eko-škole prema CLIL stranici — 24. novembar 2026.
+
+- Korisnik je zatražio doradu postojeće lokalne `/eko-skola/` prema strukturi i dizajnu `/clil/`. Nova izvedba zamenjuje raniji kraći prikaz Eko-škole.
+- Redosled: uvod sa putanjom preko stranice o vrtiću, tirkizni blok sa objašnjenjem programa i originalnim logotipom na krem podlozi, četiri koraka jedne aktivnosti na zelenoj pozadini, šest koristi za decu, tri ilustrativna primera, četiri česta pitanja roditelja i zajednički završni CTA.
+- Raspored, kartice, tipografija, razmaci i responzivna pravila zajednički su sa CLIL stranicom. Zadržavaju se originalni logo, Fredoka, paleta i žuti tekstualni link sa strelicom direktno na tirkiznoj podlozi.
+- Sertifikat međunarodne Eko-škole ostaje potvrđena činjenica iz klijentovog mejla. Koristi su prilike za razvoj, a aktivnosti su označene kao ilustrativne. Konkretne projekte, datume i fotografije ne izmišljamo; dostavlja ih vrtić.
+- Četiri koraka objašnjavaju mogući tok jedne aktivnosti sa decom, a ne zamenjuju zvaničnu metodologiju međunarodnog programa u sedam koraka. Saradnja sa porodicom opisana je kroz koristi i česta pitanja.
+- Postojeći linkovi sa početne, stranice o vrtiću, svih programa i footera zadržavaju `/eko-skola/`. Statički izvoz, produkcioni prefiks i prezentaciona postavka kontakta ostaju važeći. Objava nije zatražena.
+
+## 32. Novosti i priče, blog objave i galerija — 24. novembar 2026.
+
+- Korisnik je zatražio zasebne lokalne stranice `/novosti/` i `/galerija/`, sa demo podacima za predstavljanje klijentu. CMS integracija i objavljivanje ostaju za kasnije.
+- „Novosti i priče” prikazuje sve demo blogove po datumu opadajuće. Svaka kartica vodi na svoju stranicu `/novosti/[slug]/`, sa naslovom, datumom, glavnom fotografijom, uvodom, podnaslovima, pasusima, listama i izdvojenom porukom. Postoje sadržaj priče, povratak na pregled i povezane objave. Početni skup ima tri objave, pa paginacija trenutno nije potrebna.
+- Naslovne fotografije, teme i originalni datumi tri objave prate postojeću arhivu. Tela tekstova su novi demo primeri, jasno označeni; nisu migrirani originalni članci. Datumi arhivskih tekstova nisu zamenjeni izmišljenim novim datumima. Nepoznat slug daje 404.
+- Galerija je zajednička za oba objekta, sa 12 fotografija i filterima „Sve”, „Prostor”, „Aktivnosti” i „Događaji”. Kategorije bez fotografija se ne prikazuju. Filteri rade bez otvaranja nove stranice i prikazuju broj rezultata. Osam fotografija prostora je iz lokalne arhive, dok su četiri fotografije aktivnosti i događaja jasno označeni demo primeri sa Pexels-a, bez tvrdnje da predstavljaju Panoramicu.
+- Po dodatnom korisnikovom zahtevu galerija ima i odvojen izbor „Svi objekti”, „Panoramica” i „Panoramica Junior”. Izbor objekta kombinuje se sa kategorijom, a brojači i uvećani prikaz prate oba filtera. Svaki objekat ima šest demo fotografija: četiri prostora, jednu aktivnosti i jednu događaja. Naziv objekta je vidljiv na karticama i u uvećanom prikazu. Raspodela je označena kao demo do identifikacije stvarnih fotografija; u budućem CMS-u fotografija će imati polje objekta. Ako kategorija ne postoji u izabranom objektu, prikaz se vraća na „Sve”.
+- Klik otvara fotografiju u pristupačnom dijalogu. Strelice i dugmad listaju samo trenutno filtrirane fotografije, uz kružni prelaz. Escape i dugme zatvaraju prikaz, fokus se vraća na fotografiju, a Tab i Shift+Tab kruže kroz kontrole. Ista komponenta koristi se u postojećoj galeriji početne, koja zadržava svojih osam fotografija i dva pokretna reda.
+- Desktop i mobilni meni „Život u vrtiću”, footer i odgovarajući linkovi sa početne sada vode na nove lokalne stranice. Kartice početne dele iste podatke i odredišta sa pregledom novosti. Zajednički CTA, vizuelni stil i produkcioni prefiks su sačuvani.
+- Novija korisnikova odluka proširuje planirani budući Sanity obim: **fotografije, blogovi, jelovnik i zaposleni dodavaće se kroz Sanity CMS**. Ovo zamenjuje ranije ograničenje koje je tim i jelovnik ostavljalo isključivo u kodu. U ovoj fazi podaci ostaju lokalni i nema CMS povezivanja; ugovorni i infrastrukturni detalji tog proširenja rešavaju se zasebno.
+
+## 33. Panoramica logo bez Eco-Schools oznake — 24. novembar 2026.
+
+- Na svim stranicama, u zaglavlju i footer-u, Panoramica logo prikazuje se bez pridružene Eco-Schools oznake. Ovo zamenjuje ranije pravilo o prikazivanju svih delova kombinovanog logotipa.
+- Sačuvati natpis Panoramica, slogan, točak, izvorne boje, proporcije i transparentnu pozadinu.
+- Zaseban Eco-Schools logo ostaje u odgovarajućim Eko-škola sekcijama početne, stranice o vrtiću i programa, kao i na detaljnoj stranici Eko-škole.
+
+## 34. Zajednički CLIL/Eko blok na stranici o vrtiću — 24. novembar 2026.
+
+- Na korisnikov zahtev, samostalni Eko blok na `/o-vrticu/` zamenjen je istom komponentom `LearningFeatures` koja se koristi na početnoj i programima.
+- CLIL je levo, Eko-škola desno, sa postojećim ilustracijama, opisima i žutim tekstualnim linkovima ka `/clil/` i `/eko-skola/`. Na telefonu se celine ređaju vertikalno. Boje, razmaci unutar bloka i stil linkova dele se sa početnom.
+- Blok ostaje na istom mestu pre tima. Naslovi na stranici o vrtiću koriste drugi nivo; početna i programi zadržavaju treći nivo. Fragmenti `#clil` i `#eko-skola` postoje bez dupliranih ID oznaka. Zajednički završni CTA ostaje na dnu stranice. Objava nije zatražena.
+
+## 35. Fotografije Eko/CLIL aktivnosti i objedinjeni filteri — 24. novembar 2026.
+
+- Na `/eko-skola/` i `/clil/` dodaje se fotografska sekcija neposredno pre pitanja za roditelje. Po tri fotografije predstavljaju sadnju, istraživanje prirode i reciklažu, odnosno stvaranje, boje i zajedničke priče. Kartice imaju naslov, kratak opis i uvećanje sa listanjem.
+- Korisnik je naknadno odobrio **demo fotografije za obe teme** do dostavljanja stvarnih aktivnosti. One nisu evidencija ranijih aktivnosti Panoramice. Oznake demo prikazane su iznad sekcije, na fotografijama, u alt opisima i u uvećanom prikazu. Ne izmišljaju se datumi ili završeni projekti.
+- Iste fotografije prikazuju se u glavnoj galeriji. Postoji jedan skup `galleryPhotos`; polje `activityIds` povezuje fotografiju sa Eko-školom, CLIL-om ili obema temama. Tematske stranice izdvajaju odgovarajuće zapise, bez odvojenog ručnog spiska fotografija. Promena zajedničkog zapisa odražava se na oba prikaza.
+- Galerija ima 16 fotografija: osam prostora, šest demo aktivnosti i dva demo događaja. Dve postojeće fotografije kreativnih aktivnosti ponovo su iskorišćene, uz četiri nove lokalne WebP fotografije. Svaki objekat ima osam fotografija; pripadnost objektima ostaje demo do potvrde klijenta.
+- Prema korisnikovom vizuelnom komentaru, objekat i vrsta sadržaja nalaze se u **jednom panelu „Filteri galerije”**. Panel ima zajednički naslov i ikonu, dve jasno označene grupe, ujednačen stil izabranih dugmadi, sažetak izbora, broj rezultata i dugme „Poništi filtere”. Na telefonu se sadržaj prelama unutar istog panela.
+- Po poslednjoj korekciji, na telefonu je panel početno sklopljen u kompaktno dugme sa ikonicom filtera. Klik ili Enter otvara i zatvara filtere; izbori ostaju sačuvani pri zatvaranju. Dugme pokazuje broj rezultata i broj primenjenih filtera. Na većim ekranima filteri ostaju otvoreni.
+- Budući Sanity unos aktivnosti mora povezati fotografije sa temama, tako da jedan unos automatski bude vidljiv u zajedničkoj i odgovarajućoj tematskoj galeriji. Ova faza priprema zajedničke podatke i prikaze; ne povezuje CMS i ne objavljuje sajt.
+
+## 36. Pregledan mobilni meni — 24. novembar 2026.
+
+- Mobilni meni zadržava iste glavne stavke i redosled kao desktop: „O vrtiću”, „Programi”, „Život u vrtiću” i „Kontakt”. Dugme „Pozovite nas” ostaje ispod navigacije.
+- Podstavke su početno skrivene. Klik, Enter ili razmak na „O vrtiću” ili „Život u vrtiću” otvara sve pripadajuće linkove naniže, unutar toka menija. Ponovni klik zatvara grupu; otvaranje druge grupe zatvara prethodnu.
+- Izbor linka ili zatvaranje mobilnog menija sklapa podstavke. Escape prvo zatvara otvorenu grupu i vraća fokus na njen naslov, a zatim zatvara ceo meni i vraća fokus na burger dugme. Aktuelna stranica označena je i na glavnoj stavci i na njenom linku.
+- Prema naknadnoj dizajnerskoj korekciji, podstavke imaju istu krem podlogu kao glavne stavke. Zelena pozadina prikazuje se samo na pritisnutoj podstavci i linku aktuelne stranice, umesto na celoj otvorenoj grupi.
