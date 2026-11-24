@@ -34,6 +34,10 @@ Korišćen prompt:
 
 > Use case: background-extraction. Edit target: the supplied existing Panoramica logo image. Remove ONLY its white / near-white background and make it genuinely transparent. Preserve the entire original logo exactly, including the Eco-Schools tree/book emblem on the left, the script Panoramica wordmark, the tiny slogan 'Lepši pogled na detinjstvo', and the Ferris wheel with children on the right. Keep all original colors, outlines, typography, spacing, fine details, composition and wide 349:93 proportions. No redesign, no added elements, no cropping, no replacement text, no shadows or new backdrop. This is faithful background extraction for the website's header and footer, not a logo recreation. Transparent alpha background.
 
+## Eco-Schools logo
+
+`public/images/eco-schools-logo.png` je originalni PNG sa transparentnom pozadinom, preuzet 24. novembra 2026. sa [zvaničnog sajta Eco-Schools](https://www.ecoschools.global/). Koristi se u zajedničkom bloku za CLIL i Eko-školu, u izvornim bojama i proporcijama, bez obrade slike. Izvorna datoteka: [Eco-schools_logo.png](https://images.squarespace-cdn.com/content/v1/552bcd30e4b02ed06b97c76d/f1ac0928-0d37-4014-8061-f44a5e1f2c04/Eco-schools_logo.png?format=500w).
+
 ## Objave i izvorni datumi
 
 - [Slana soba](https://www.panoramica.rs/2024/02/06/slana-soba/) — 6. februar 2024.

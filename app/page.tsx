@@ -50,18 +50,12 @@ export default function Home() {
         <svg className="section-wave hero-wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 35Q180 90 360 40T720 35T1080 40T1440 28V80H0Z" /></svg>
       </section>
 
-      <section className="benefits-section" aria-label="Naš pristup odrastanju"><div className="container benefits-grid">
+      <section className="benefits-section" aria-label="Zašto Panoramica"><div className="container benefits-grid">
         {([
-          ["heart", "Svako dete je svoj svet", "Sigurnost, pažnja i podrška u njegovom ritmu.", "peach"],
-          ["chat", "Jezik se živi kroz igru", "CLIL povezuje engleski sa iskustvima i otkrivanjem.", "yellow"],
-          ["leaf", "Mali čuvari velike prirode", "Brigu o svetu oko nas učimo od malih nogu.", "green"],
+          ["certificate", "Sertifikat međunarodne Eko-škole", "Brigu o prirodi i svom okruženju razvijamo od malih nogu.", "green"],
+          ["chat", "CLIL metoda učenja", "Engleski jezik povezujemo sa igrom, istraživanjem i svakodnevnim aktivnostima.", "yellow"],
+          ["team", "Stručni tim uz vaše dete", "Pedagog, psiholog, logoped i doktor pružaju podršku razvoju svakog deteta.", "peach"],
         ] as [IconName, string, string, string][]).map(([icon, title, description, color]) => <article className="benefit" key={title}><span className={`benefit-icon ${color}`}><Icon name={icon} /></span><div><h2>{title}</h2><p>{description}</p></div></article>)}
-      </div></section>
-
-      <section id="novosti" className="section news-section" aria-labelledby="news-title"><div className="container">
-        <div className="section-heading" data-reveal><div><span className="eyebrow">Iz našeg malog sveta</span><h2 id="news-title">Priče koje vredi<br className="desktop-break" /> podeliti<span className="accent-dot">.</span></h2></div></div>
-        <div className="news-grid">{news.map((item, index) => <article className="news-card" key={item.href} data-reveal style={{ "--reveal-delay": `${index * 90}ms` } as CSSProperties}><PresentationLink href={`${official}${item.href}`} className="news-image" aria-label={`Pročitajte priču: ${item.title}`}><Image src={`/images/panoramica/${item.image}.webp`} alt={item.alt} width={580} height={375} sizes="(max-width: 600px) 90vw, (max-width: 750px) 45vw, 380px" /><span className="news-category">{item.category}</span></PresentationLink><div className="news-body"><time dateTime={item.date}>{item.displayDate}</time><h3><PresentationLink href={`${official}${item.href}`}>{item.title}</PresentationLink></h3><p>{item.description}</p><PresentationLink className="news-read" href={`${official}${item.href}`} aria-label={`Pročitajte: ${item.title}`}>Pročitajte priču <span><Icon name="arrow" /></span></PresentationLink></div></article>)}</div>
-        <div className="news-bottom"><TextLink href={`${official}/category/vrtic-panoramica/`}>Sve novosti i priče</TextLink><p className="archive-note">Izabrane priče iz arhive Panoramice.</p></div>
       </div></section>
 
       <section id="o-vrticu" className="section about-section" aria-labelledby="about-title"><div className="container about-grid">
@@ -72,7 +66,18 @@ export default function Home() {
       <section id="programi" className="section programs-section" aria-labelledby="programs-title"><div className="container">
         <div className="center-heading" data-reveal><span className="eyebrow">Igra. Istraživanje. Odrastanje.</span><h2 id="programs-title">Za svaki uzrast,<br />novi svet otkrića<span className="accent-dot">.</span></h2><p>Od prvih koraka do polaska u školu, rastemo zajedno.</p></div>
         <div className="program-grid">{programs.map((program, index) => <article className={`program-card ${program.className}`} key={program.age} data-reveal style={{ "--reveal-delay": `${index * 80}ms` } as CSSProperties}><span className="age-pill">{program.age}</span><ProgramArt kind={program.art} /><span className="program-label">{program.label}</span><h3>{program.title}</h3><p>{program.description}</p><TextLink href={`${official}/grupe/`}>O programu<span className="sr-only"> za uzrast {program.age}</span></TextLink></article>)}</div>
-        <div id="clil" className="clil-banner" data-reveal><div className="clil-art" aria-hidden="true"><span className="bubble bubble-hello">Hello!<span>✦</span></span><span className="bubble bubble-zdravo">Zdravo!</span><span className="clil-dots">a b c</span></div><div className="clil-copy"><span className="eyebrow">Mali razgovori, nova otkrića</span><h3>Engleski kroz igru.<br />Svet kroz iskustvo.</h3><p>Kroz CLIL pristup, jezik je deo istraživanja, aktivnosti i sadržaja koji su deci bliski.</p></div><TextLink href={`${official}/clil-metoda-ucenja/`}>Šta je CLIL?</TextLink></div>
+        <div id="clil" className="clil-banner" data-reveal>
+          <article className="learning-feature" aria-labelledby="clil-title">
+            <div className="clil-art" aria-hidden="true"><span className="bubble bubble-hello">Hello!<span>✦</span></span><span className="bubble bubble-zdravo">Zdravo!</span><span className="clil-dots">a b c</span></div>
+            <div className="learning-copy"><span className="eyebrow">Mali razgovori, nova otkrića</span><h3 id="clil-title">Engleski kroz igru.<br />Svet kroz iskustvo.</h3><p>Kroz CLIL pristup, jezik je deo istraživanja, aktivnosti i sadržaja koji su deci bliski.</p></div>
+            <TextLink href={`${official}/clil-metoda-ucenja/`}>Šta je CLIL?</TextLink>
+          </article>
+          <article id="eko-skola" className="learning-feature" aria-labelledby="eco-title">
+            <div className="eco-art"><Image src="/images/eco-schools-logo.png" alt="Eco-Schools" width={500} height={500} sizes="110px" /></div>
+            <div className="learning-copy"><span className="eyebrow">Male navike, velika promena</span><h3 id="eco-title">Međunarodna<br />Eko-škola.</h3><p>Nosilac smo sertifikata međunarodne Eko-škole. Kroz igru učimo da čuvamo prirodu i brinemo o svom okruženju.</p></div>
+            <TextLink href={`${official}/o-vrticu/`}>O našoj Eko-školi</TextLink>
+          </article>
+        </div>
         <p className="archive-note">Predlog naziva kartica; uzrasni rasponi preuzeti su sa postojećeg sajta i čekaju potvrdu.</p>
       </div></section>
 
@@ -82,6 +87,12 @@ export default function Home() {
       </div></section>
 
       <section id="ishrana" className="section food-section" aria-labelledby="food-title"><div className="container food-grid"><div className="food-copy" data-reveal><span className="eyebrow">Iz naše kuhinje</span><h2 id="food-title">Pažnja se oseća<br />u svakom zalogaju<span className="accent-dot">.</span></h2><p>Briga o deci nastavlja se i za stolom. Panoramica ima sopstvenu kuhinju, a priprema obroka deo je naše svakodnevne pažnje prema njihovom odrastanju.</p><p>Upoznajte naš pristup ishrani i prostor u kome nastaju obroci za mališane.</p><TextLink href={`${official}/ishrana/`}>Više o ishrani</TextLink><svg className="food-doodle" viewBox="0 0 180 90" fill="none" aria-hidden="true"><path d="M40 40c-19 1-27 21-14 32 13 12 20-1 27 0 10 5 24-8 18-23-6-16-18-13-31-9Z" fill="#F3A078" stroke="#173C3F" strokeWidth="2.5" /><path d="M46 43c0-16 11-22 21-20-1 14-10 20-21 20Zm-1-1c-1-10-7-15-12-15" stroke="#173C3F" strokeWidth="2.5" strokeLinecap="round" /><path d="m110 42 33 7c4 13-11 29-45 35-1-18 0-34 12-42Z" fill="#F2B866" stroke="#173C3F" strokeWidth="2.5" strokeLinejoin="round" /><path d="M126 44c-6-20 2-26 10-32m-9 31c5-19 15-21 26-20m-27 21c13-8 22-7 29-1m-43 13 11 4m-17 7 8 2" stroke="#173C3F" strokeWidth="2.5" strokeLinecap="round" /></svg></div><div className="food-visual" data-reveal><Image className="food-main" src="/images/panoramica/gallery-9.webp" alt="Trpezarija Panoramice sa malim stolovima za zajedničke obroke" width={1000} height={667} sizes="(max-width: 750px) 85vw, 540px" /><div className="kitchen-inset"><Image src="/images/panoramica/kitchen-1.webp" alt="Sopstvena kuhinja Panoramice sa opremom za pripremu obroka" width={560} height={315} sizes="(max-width: 600px) 45vw, 240px" /><span>Iz naše kuhinje, sa pažnjom.</span></div><span className="food-sticker"><Icon name="heart" />Dobro za<br />male stomake.</span></div></div></section>
+
+      <section id="novosti" className="section news-section" aria-labelledby="news-title"><div className="container">
+        <div className="section-heading" data-reveal><div><span className="eyebrow">Iz našeg malog sveta</span><h2 id="news-title">Priče koje vredi<br className="desktop-break" /> podeliti<span className="accent-dot">.</span></h2></div></div>
+        <div className="news-grid">{news.map((item, index) => <article className="news-card" key={item.href} data-reveal style={{ "--reveal-delay": `${index * 90}ms` } as CSSProperties}><PresentationLink href={`${official}${item.href}`} className="news-image" aria-label={`Pročitajte priču: ${item.title}`}><Image src={`/images/panoramica/${item.image}.webp`} alt={item.alt} width={580} height={375} sizes="(max-width: 600px) 90vw, (max-width: 750px) 45vw, 380px" /><span className="news-category">{item.category}</span></PresentationLink><div className="news-body"><time dateTime={item.date}>{item.displayDate}</time><h3><PresentationLink href={`${official}${item.href}`}>{item.title}</PresentationLink></h3><p>{item.description}</p><PresentationLink className="news-read" href={`${official}${item.href}`} aria-label={`Pročitajte: ${item.title}`}>Pročitajte priču <span><Icon name="arrow" /></span></PresentationLink></div></article>)}</div>
+        <div className="news-bottom"><TextLink href={`${official}/category/vrtic-panoramica/`}>Sve novosti i priče</TextLink><p className="archive-note">Izabrane priče iz arhive Panoramice.</p></div>
+      </div></section>
 
       <section id="galerija" className="section gallery-section" aria-labelledby="gallery-title"><div className="container"><div className="center-heading" data-reveal><span className="eyebrow">Zavirite u naš svet</span><h2 id="gallery-title">Jedan dan<br className="mobile-break" /> u Panoramici<span className="accent-dot">.</span></h2><p>Mesta za igru, druženje i uspomene koje tek nastaju.</p></div></div><div className="gallery-container container"><Gallery /></div><div className="gallery-bottom container"><TextLink href={`${official}/galerija/`}>Pogledajte galeriju</TextLink><p className="draft-caption">Radni izbor fotografija prostora sa postojećeg sajta.</p></div><LeafDoodle className="gallery-leaf" /></section>
 

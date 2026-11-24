@@ -109,7 +109,7 @@ Podmeniji moraju raditi klikom i tastaturom, kao i pokazivačem. Na telefonu se 
 
 ## 6. Specifikacija početne stranice
 
-Redosled je potvrđen odgovorom izvođača. Kratki CLIL prikaz uklopiti u deo sa programima; potvrde poverenja uklopiti u prednosti i predstavljanje vrtića.
+Redosled prema poslednjoj korekciji: hero i prednosti → o vrtiću → programi i CLIL → objekti → ishrana → novosti → galerija → kontakt/CTA → footer. Kratki CLIL prikaz uklopiti u deo sa programima; potvrde poverenja uklopiti u prednosti i predstavljanje vrtića.
 
 ### 6.1. Hero i najvažnije prednosti
 
@@ -405,7 +405,7 @@ Sledeće stavke predstavljaju plan provere buduće implementacije. Ovaj dokument
 | ID | Proverljiv kriterijum |
 | --- | --- |
 | AC-01 | Dostupno je osam glavnih stranica i funkcionalan šablon CMS objave; svi navigacioni linkovi vode na ispravna odredišta. |
-| AC-02 | Početna prati redosled: hero/prednosti, novosti, o vrtiću, programi/CLIL, objekti, ishrana, galerija, kontakt/CTA, footer. |
+| AC-02 | Početna prati redosled: hero/prednosti, o vrtiću, programi/CLIL, objekti, ishrana, novosti, galerija, kontakt/CTA, footer. |
 | AC-03 | Hero ima potvrđeni slogan i tri fotografije; hover ih razmiče bez prekrivanja sadržaja, a mobilni i reduced-motion prikaz ostaju upotrebljivi. |
 | AC-04 | Početna ima ispravan telefonski CTA i nema kontakt formu; Kontakt stranica ima ravnopravno istaknute telefon i formu. |
 | AC-05 | Tirkizna, krem i topli akcenti koriste se dosledno; Fredoka pokriva sav tekst i srpska slova; logo čuva proporcije. |
@@ -517,3 +517,18 @@ Ove novije korisnikove odluke imaju prednost u odnosu na ranije predloge:
 - Na telefonu završno dugme „Pozovite nas” zauzima 100% raspoložive širine unutar tekstualnog dela kontakt bloka.
 - „Sve novosti i priče” se prikazuje ispod svih kartica novosti, centrirano i na telefonu i na računaru.
 - Uvodni tekst „Iz vrtića, za roditelje, za sve naše male i velike korake.” iznad tog dugmeta se uklanja.
+
+## 23. Isticanje ključnih prednosti iz klijentovog mejla
+
+- Tri kartice neposredno ispod hero sekcije odmah predstavljaju sve tri prednosti koje klijent ističe: sertifikat međunarodne Eko-škole, CLIL metodu učenja i stručni tim.
+- Kartica stručnog tima izričito navodi pedagoga, psihologa, logopeda i doktora. CLIL kartica kratko objašnjava povezivanje engleskog jezika sa igrom, istraživanjem i svakodnevnim aktivnostima.
+- Opšte poruke zamenjene su konkretnim naslovima i kratkim opisima, bez dugog teksta o misiji i viziji. Ikonice sertifikata, razgovora i tima prate postojeći vizuelni stil.
+- Informacije o sertifikatu i sastavu tima potvrđene su klijentovim mejlom dostavljenim 23. novembra 2026.
+- Pozadina iza kartica i talasasti prelaz iz hero sekcije koriste istu boju `#EAF0E2` kao sekcija o vrtiću neposredno ispod njih.
+
+## 24. Zajednički blok za CLIL i Eko-školu
+
+- Tirkizni blok ispod kartica programa prikazuje CLIL sa leve strane i međunarodnu Eko-školu sa desne strane.
+- Svaka celina sadrži usklađenu ilustraciju, kratak tekst i zaseban sekundarni link ispod teksta: „Šta je CLIL?” i „O našoj Eko-školi”. Na računaru su oba linka poravnata pri dnu.
+- Na telefonu celine se prikazuju jedna ispod druge, sa linkovima ispod pripadajućeg sadržaja. Žuta boja linkova i prezentaciono isključena spoljna odredišta ostaju u skladu sa postojećim pravilima.
+- Umesto ilustracije biljke koristi se originalni Eco-Schools logo sa zvaničnog sajta programa, na svetloj krem podlozi. Zelena krošnja, plava knjiga i natpis ostaju u izvornim bojama i proporcijama.

@@ -82,6 +82,20 @@ Poslednja korekcija mobilnog zaglavlja proverena je direktno u aktivnoj razvojno
 - [Kartice novosti na računaru](previews/news-1440.png)
 - [Kartice novosti na telefonu](previews/news-390.png)
 
+## Kartice ključnih prednosti — 23. novembar 2026.
+
+- Tri kartice odmah navode sertifikat međunarodne Eko-škole, CLIL metodu učenja i stručni tim sa pedagogom, psihologom, logopedom i doktorom, prema dostavljenom klijentovom mejlu.
+- Dodate su ikonice sertifikata i tima. Opisi koriste 14 px na telefonu i velikom ekranu, odnosno 13 px na kompaktnom desktop prikazu.
+- U aktivnoj razvojnoj verziji proverene su širine 360, 390, 768, 1024 i 1440 px. Svi tekstovi su potpuni, bez odsecanja i horizontalnog preliva; nema JavaScript grešaka u ovim pregledima. Vizuelno su pregledane kartice na 390 i 1440 px.
+- `npm run lint` i `npm run build` prolaze. Razvojni server je ponovo pokrenut radi učitavanja poslednjih CSS izmena.
+
+## CLIL i Eko-škola u zajedničkom bloku — 24. novembar 2026.
+
+- Tirkizni blok sada ima dve celine, sa CLIL sadržajem levo i Eko-školom desno. Svaki sekundarni link je ispod pripadajućeg teksta, a linkovi su poravnati na dnu u prikazu sa dve kolone.
+- Proverene su širine 360, 390, 768, 1024 i 1440 px. Na telefonu su celine jedna ispod druge; nema odsečenog sadržaja, horizontalnog preliva ili JavaScript grešaka u pregledima.
+- Vizuelno su pregledani prikazi na 390, 768 i 1440 px. Oba linka zadržavaju žutu boju `#FFD56A` i prezentaciono isključena spoljna odredišta.
+- `npm run lint` i `npm run build` prolaze. Razvojni keš je osvežen da aktivni prikaz učita novi raspored.
+
 ## Preostalo za konačan sadržaj i narednu fazu
 
 Fotografije aktivnosti i druženja za hero nisu dostavljene. Identitet fotografija oba objekta, nazivi i uzrasti programa i kontakt podaci čekaju potvrdu. Oznake radnog sadržaja vidljive su na stranici. Izvori su u [ASSETS.md](ASSETS.md).

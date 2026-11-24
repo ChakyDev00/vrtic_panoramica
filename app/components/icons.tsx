@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-export type IconName = "arrow" | "phone" | "pin" | "clock" | "mail" | "leaf" | "heart" | "chat" | "chevron" | "close" | "menu" | "expand" | "check" | "pause" | "play";
+export type IconName = "arrow" | "phone" | "pin" | "clock" | "mail" | "leaf" | "heart" | "chat" | "certificate" | "team" | "chevron" | "close" | "menu" | "expand" | "check" | "pause" | "play";
 const paths: Record<IconName, ReactNode> = {
   arrow: <path d="M4 12h15M13 5l7 7-7 7" />,
   phone: <path d="m7 3 3 5-2.5 2.5a15 15 0 0 0 6 6L16 14l5 3c-.5 3-2 4-4 4C9 20 4 15 3 7c0-2 1-3.5 4-4Z" />,
@@ -10,6 +10,8 @@ const paths: Record<IconName, ReactNode> = {
   leaf: <><path d="M20 3C7 2 2 7 5 15c8 7 16 0 15-12Z" /><path d="M3 21 15 9m-6 6v-5m0 5h5" /></>,
   heart: <path d="M12 21 4.5 13.5C-2 7 6 0 12 7c6-7 14 0 7.5 6.5Z" />,
   chat: <><path d="M21 11a9 8 0 0 1-9 8H7l-5 3 2-6a8 8 0 0 1-1-5 9 8 0 0 1 18 0Z" /><path d="M7 11h.01M12 11h.01M17 11h.01" /></>,
+  certificate: <><circle cx="12" cy="9" r="6" /><path d="m7 13-2 8 7-3 7 3-2-8M9 9l2 2 4-4" /></>,
+  team: <><circle cx="12" cy="7" r="3" /><path d="M6 21v-2a6 6 0 0 1 12 0v2M5 5a3 3 0 0 0 0 6m14-6a3 3 0 0 1 0 6M2 20v-2a5 5 0 0 1 3-4.6M22 20v-2a5 5 0 0 0-3-4.6" /></>,
   chevron: <path d="m6 9 6 6 6-6" />,
   close: <path d="m6 6 12 12M6 18 18 6" />,
   menu: <path d="M4 6h16M4 12h16M4 18h16" />,
