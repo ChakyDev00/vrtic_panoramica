@@ -43,14 +43,14 @@ const demoPosts: NewsPost[] = [
       {
         id: "nastavak-price",
         heading: "Nastavak priče pišemo zajedno",
-        paragraphs: ["Za konačnu objavu tim vrtića dopuniće ovaj prikaz svojim tekstom, aktuelnim informacijama i odabranim fotografijama. Sadašnji tekst služi za pregled izgleda bloga i nije opis aktuelnog rasporeda ili načina korišćenja sobe.", "Još fotografija našeg malog sveta pronaći ćete u galeriji, a pitanja o prostorima možete podeliti sa nama putem Kontakt stranice."],
+        paragraphs: ["Još fotografija našeg malog sveta pronaći ćete u galeriji, a pitanja o prostorima možete podeliti sa nama putem Kontakt stranice."],
         quote: "Nekada je jedan mali detalj dovoljan da poželimo da upoznamo čitav prostor.",
       },
     ],
   },
   {
     slug: "prilagodjavanje-deteta-na-vrtic",
-    title: "Prilagođavanje deteta na vrtić",
+    title: "Prilagodjavanje deteta na vrtić",
     category: "Za roditelje",
     publishedAt: "2020-06-03",
     image: "/images/panoramica/news-adaptation.webp",
@@ -72,7 +72,7 @@ const demoPosts: NewsPost[] = [
       {
         id: "porodica-i-vrtic",
         heading: "Porodica i vrtić u istoj priči",
-        paragraphs: ["Roditelj poznaje male navike svog deteta, dok vaspitač upoznaje njegove trenutke u grupi. Kada razmenjuju zapažanja, zajedno stvaraju potpuniju sliku jednog dečjeg dana.", "Ovo je demo tekst za prikaz blog stranice. Konkretan dogovor o upoznavanju i boravku u vrtiću porodica pravi sa timom Panoramice, prema aktuelnoj organizaciji i potrebama deteta. Konačni tekst i informacije dostaviće vrtić."],
+        paragraphs: ["Roditelj poznaje male navike svog deteta, dok vaspitač upoznaje njegove trenutke u grupi. Kada razmenjuju zapažanja, zajedno stvaraju potpuniju sliku jednog dečjeg dana.", "Dogovor o upoznavanju i boravku u vrtiću porodica pravi sa timom Panoramice, prema aktuelnoj organizaciji i potrebama deteta."],
       },
     ],
   },
@@ -88,7 +88,7 @@ const demoPosts: NewsPost[] = [
       {
         id: "obicni-vazni-trenuci",
         heading: "Sasvim obični, važni trenuci",
-        paragraphs: ["Zagrljaj na vratima, zajedničko listanje slikovnice ili priča tokom povratka kući. Kada razmišljamo o odrastanju, često se setimo upravo ovih malih, svakodnevnih trenutaka.", "U ovoj demo priči posmatramo bliskost kroz jednu zamišljenu svakodnevicu. Nema velikog događaja: samo dete koje želi da pokaže svoj crtež i odrasla osoba koja zastane da ga pogleda."],
+        paragraphs: ["Zagrljaj na vratima, zajedničko listanje slikovnice ili priča tokom povratka kući. Kada razmišljamo o odrastanju, često se setimo upravo ovih malih, svakodnevnih trenutaka.", "Bliskost gradimo kroz male svakodnevne trenutke. Nema velikog dogadjaja: samo dete koje želi da pokaže svoj crtež i odrasla osoba koja zastane da ga pogleda."],
       },
       {
         id: "zajednicka-otkrica",
@@ -100,7 +100,7 @@ const demoPosts: NewsPost[] = [
       {
         id: "price-koje-nastavljamo",
         heading: "Priče koje nastavljamo zajedno",
-        paragraphs: ["I vrtić i porodica imaju svoje mesto u detetovim pričama. Jedna pesmica iz grupe nastavi se kod kuće, a pitanje iz porodične šetnje sutradan postane tema za igru sa drugarima.", "Tekst je ilustracija mogućeg sadržaja bloga, pripremljena za pregled sajta. Konačnu objavu i stručni sadržaj odabraće tim vrtića. Do tada, ova stranica pokazuje kako će se priče, fotografije i kratke poruke povezivati u jednu celinu."],
+        paragraphs: ["I vrtić i porodica imaju svoje mesto u detetovim pričama. Jedna pesmica iz grupe nastavi se kod kuće, a pitanje iz porodične šetnje sutradan postane tema za igru sa drugarima."],
       },
     ],
   },

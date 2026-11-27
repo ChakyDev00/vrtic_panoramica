@@ -1,9 +1,11 @@
 import type { IconName } from "../components/icons";
 
 type TeamMember = { name: string; title: string; text: string; photo: string; photoPosition?: string };
-type TeamGroup = { id: string; icon: IconName; profession: string; text: string; members: TeamMember[] };
+type TeamSupport = { icon: IconName; title: string; label: string; text: string };
+type TeamGroup = { id: string; icon: IconName; profession: string; text: string; members: TeamMember[]; support?: TeamSupport[] };
 
-// Demo names, biographies and stock portraits. Replace with the client's roster and photos.
+// Names, biographies and stock portraits are demo content until the client supplies the roster.
+// Support descriptions are adapted from panoramica.rs/logoped-u-vrticu/ and panoramica.rs/doktor/.
 export const teamGroups: TeamGroup[] = [
   {
     id: "vaspitaci", icon: "team", profession: "Vaspitači",
@@ -22,29 +24,36 @@ export const teamGroups: TeamGroup[] = [
     text: "Podrška učenju kroz igru, razvoju interesovanja i osmišljavanju podsticajnog okruženja za odrastanje.",
     members: [
       { photo: "/images/team-demo/demo-07.webp", name: "Katarina Stojanović", title: "Pedagog", text: "Sa vaspitačima osmišljava aktivnosti koje prate interesovanja i potrebe dece." },
-      { photo: "/images/team-demo/demo-08.webp", name: "Tamara Đorđević", title: "Pedagog", text: "Podržava saradnju sa porodicom i prati dečje male i velike pomake." },
+      { photo: "/images/team-demo/demo-08.webp", name: "Tamara Djordjević", title: "Pedagog", text: "Podržava saradnju sa porodicom i prati dečje male i velike pomake." },
     ],
   },
   {
     id: "psiholozi", icon: "heart", profession: "Psiholozi",
     text: "Podrška emocionalnom razvoju, prvim prijateljstvima i razumevanju dečjih osećanja i potreba.",
     members: [
-      { photo: "/images/team-demo/demo-09.webp", name: "Nevena Pavlović", title: "Psiholog", text: "Pomaže mališanima i porodicama da sa više sigurnosti prođu kroz nove razvojne korake." },
+      { photo: "/images/team-demo/demo-09.webp", name: "Nevena Pavlović", title: "Psiholog", text: "Pomaže mališanima i porodicama da sa više sigurnosti prodju kroz nove razvojne korake." },
     ],
   },
   {
     id: "logopedi", icon: "chat", profession: "Logopedi",
-    text: "Pažnja posvećena govoru, jeziku i komunikaciji, uz saradnju sa porodicom i vaspitačima.",
+    text: "Pažljivo pratimo razvoj govora i jezika, kako bismo na vreme prepoznali potrebu za podrškom i podstakli dete da se slobodno izražava.",
+    support: [
+      { icon: "chat", title: "Pravovremena podrška", label: "Praćenje razvoja govora", text: "Rano prepoznavanje odstupanja u razvoju govora omogućava da se na vreme započne sa logopedskim vežbama i pruži podrška detetu pred polazak u školu." },
+      { icon: "sun", title: "Kroz igru do jasnijeg govora", label: "Pristup prilagodjen detetu", text: "Logoped osmišljava kreativne aktivnosti prema potrebama svakog deteta, sa pažnjom posvećenom izgovoru glasova i razvoju govornih sposobnosti." },
+      { icon: "team", title: "Zajedno sa roditeljima", label: "Podsticaj i kod kuće", text: "Razgovor, pričanje priča i strpljivo slušanje deo su svakodnevne podrške. Dajemo detetu vremena da izrazi svoje misli i ohrabrujemo svaki pokušaj." },
+    ],
     members: [
       { photo: "/images/team-demo/demo-10.webp", name: "Aleksandra Ristić", title: "Logoped", text: "Kroz igre rečima, priče i razgovor podstiče razvoj dečjeg izražavanja." },
       { photo: "/images/team-demo/demo-11.webp", name: "Sara Lukić", title: "Logoped", text: "Prati komunikacijske veštine i pruža podršku kroz aktivnosti bliske detetu." },
     ],
   },
   {
-    id: "doktori", icon: "team", profession: "Doktori",
-    text: "Briga o zdravlju mališana i podrška timu i roditeljima u negovanju zdravih svakodnevnih navika.",
-    members: [
-      { photo: "/images/team-demo/demo-12.webp", name: "Dr Nikola Popović", title: "Doktor", text: "Pruža stručnu podršku timu i roditeljima u brizi o zdravlju i svakodnevnim navikama dece." },
+    id: "doktori", icon: "heart", profession: "Doktori",
+    text: "Stručna medicinska lica brinu o zdravlju dece i prate njihov rast i razvoj kroz redovne posete i specijalističke preglede u našem vrtiću.",
+    support: [
+      { icon: "heart", title: "Pedijatar u vrtiću", label: "Jednom nedeljno", text: "Saradnja sa Domom zdravlja Vizim omogućava da stručno lice iz oblasti pedijatrije jednom nedeljno dolazi u naš vrtić." },
+      { icon: "certificate", title: "Specijalistički pregledi", label: "Jednom godišnje", text: "Organizujemo godišnje preglede fizijatara i stomatologa, koji prate zdravlje dece i njihov napredak u rastu i razvoju." },
     ],
+    members: [],
   },
 ];

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-export type IconName = "arrow" | "phone" | "pin" | "clock" | "mail" | "leaf" | "heart" | "chat" | "certificate" | "team" | "chevron" | "close" | "menu" | "expand" | "check" | "pause" | "play" | "sun" | "filter";
+export type IconName = "arrow" | "phone" | "pin" | "clock" | "mail" | "leaf" | "heart" | "chat" | "certificate" | "team" | "chevron" | "close" | "menu" | "expand" | "check" | "pause" | "play" | "sun" | "filter" | "volume" | "volume-off";
 const paths: Record<IconName, ReactNode> = {
   arrow: <path d="M4 12h15M13 5l7 7-7 7" />,
   phone: <path d="m7 3 3 5-2.5 2.5a15 15 0 0 0 6 6L16 14l5 3c-.5 3-2 4-4 4C9 20 4 15 3 7c0-2 1-3.5 4-4Z" />,
@@ -21,6 +21,8 @@ const paths: Record<IconName, ReactNode> = {
   check: <path d="m5 12 4 4L19 6" />,
   pause: <path d="M8 5v14M16 5v14" />,
   play: <path d="m8 4 12 8-12 8V4Z" />,
+  volume: <><path d="m11 4-6 5H2v6h3l6 5V4Z" /><path d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14" /></>,
+  "volume-off": <><path d="m11 4-6 5H2v6h3l6 5V4Z" /><path d="m16 9 6 6m0-6-6 6" /></>,
 };
 export function Icon({ name, className = "" }: { name: IconName; className?: string }) {
   return <svg className={`icon ${className}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]}</svg>;

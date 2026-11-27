@@ -123,3 +123,88 @@ Korisnik je odobrio demo fotografije za obe tematske stranice i zajedničku gale
 | `storytime.webp` | [Yan Krukau, Pexels 8613089](https://www.pexels.com/photo/woman-reading-a-book-to-the-children-8613089/) |
 
 `galleryPhotos` je jedinstveni izvor svih fotografija; `activityIds` povezuje ih sa Eko-školom i/ili CLIL-om. Tematske stranice izdvajaju te iste zapise. Ukupan prikaz sada ima 16 fotografija, po osam za svaki objekat sa demo raspodelom: četiri prostora, tri aktivnosti i jedan događaj. Arhivske Eko fotografije pregledane tokom istraživanja nisu uključene u ovu demo izvedbu.
+
+## Šest posebnosti Panoramice — 27. novembar 2026.
+
+Nova zajednička sekcija ponovo koristi lokalne `panoramica/news-adaptation.webp` (CLIL, istraživanje slova), `panoramica/news-salt.webp` (slana soba), `gallery-demo/storytime.webp` (biblioteka) i `gallery-demo/planting.webp` (Eko-škola). Originalni Eco-Schools logo prikazuje se kao mala oznaka na Eko kartici. Dve nove fotografije su lokalni WebP širine 1.200 px, preuzete sa Pexels-a prema [Pexels licenci](https://www.pexels.com/license/), bez generisanja ili menjanja prikazanih osoba.
+
+| Datoteka u `public/images/experiences/` | Izvor |
+| --- | --- |
+| `camping.webp` | [Kampus Production, Pexels 6482322](https://www.pexels.com/photo/father-and-children-sitting-inside-the-tent-6482322/) |
+| `sleepover.webp` | [Snapwire, Pexels 101523](https://www.pexels.com/photo/girl-sleeping-with-her-brown-plush-toy-101523/) |
+
+Fotografije biblioteke, Eko aktivnosti, kampova i prespavanjca su demo ilustracije tema, ne fotografije dece ili aktivnosti Panoramice. Kartice, alt opisi i uvodne stranice izričito navode demo status. Konačne fotografije i organizacione detalje dostavlja vrtić. Ove dve nove fotografije nisu automatski dodate u postojeću galeriju aktivnosti.
+
+## Hero video i poster — 27. novembar 2026.
+
+Korisnik je dostavio oba fajla i zatražio njihovo postavljanje u hero. Kopirani su bez izmena iz Downloads foldera u lokalne javne materijale projekta.
+
+| Datoteka | Podaci |
+| --- | --- |
+| `public/videos/panoramica-hero-hq.webm` | 4.013.181 bajt; VP9, 1280 × 720; Opus zvuk; 11,042 sekunde |
+| `public/images/panoramica-hero-poster-hq.webp` | 172.596 bajtova; dostavljeni poster, prikazan tokom učitavanja i kao rezervna pozadina |
+
+Video zamenjuje tri hero fotografije; postojeća galerija zadržava svoj izbor fotografija. Zvuk je početno isključen i uključuje se samo korisnikovom radnjom.
+
+## Nova struktura i Kutak za roditelje — 27. novembar 2026.
+
+- Nove stranice ponovo koriste postojeće lokalne fotografije prostora, arhivsku `news-adaptation.webp` i ranije odobrene demo fotografije `nature-discovery.webp`, `celebration.webp` i `planting.webp`. Demo status aktivnosti naveden je uz fotografije i u alt opisima. Nema novih spoljnih izvora slika.
+- Foto i video galerija dodatno prikazuje već dostavljeni `panoramica-hero-hq.webm`, sa istim posterom. Reprodukcija u galeriji pokreće se ručno.
+- `public/materials/pitanja-za-prvi-susret.txt` je novi autorski demo materijal: lista pitanja za upoznavanje vrtića. Ne predstavlja zvaničan spisak dokumentacije, pravni savet ili uputstvo klijenta.
+
+## Sertifikat Eko-škole — 27. novembar 2026.
+
+Korisnik je dostavio `Sertifikat-o-statusu-PU-Panoramica.pdf` iz Downloads foldera i zatražio otvaranje sa stranice Eko-škole. Originalni fajl (274.405 bajtova) kopiran je bez izmena u `public/materials/Sertifikat-o-statusu-PU-Panoramica.pdf`. Link „Dokaz o sertifikatu” otvara PDF u novoj kartici.
+
+## Dodatne aktivnosti i humanitarni rad — 28. novembar 2026.
+
+Po korisnikovom zahtevu istražen je [pregled aktivnosti](https://www.panoramica.rs/aktivnosti/) i prilagođeni su pojedinačni opisi: [Montessori](https://www.panoramica.rs/project/montessori-program/), [ritmika](https://www.panoramica.rs/project/ritmika/), [U svetu pesama](https://www.panoramica.rs/project/u-svetu-pesama/), [engleski](https://www.panoramica.rs/project/casovi-engleskog-jezika/) i [korektivna gimnastika](https://www.panoramica.rs/project/korektivna-gimnastika/).
+
+Istražen je i pregled [izbornih aktivnosti](https://www.panoramica.rs/izborne-aktivnosti/) sa detaljima za [Muzikante](https://www.panoramica.rs/project/muzikanti/), [Vesele prstiće](https://www.panoramica.rs/project/likovna-radionica-veseli-prstici/), [ples](https://www.panoramica.rs/project/ples/) i [Sportić](https://www.panoramica.rs/project/sportic/), kao i stranice [poseta i izleta](https://www.panoramica.rs/posete-i-izleti/) i [ekoloških aktivnosti](https://www.panoramica.rs/ekoloske-aktivnost/), uključujući interaktivnu sobu. Tačne arhivske satnice i dani nisu preneti kao važeći raspored.
+
+Humanitarna sekcija koristi [izvorni sadržaj Panoramice](https://www.panoramica.rs/humanitarne-akcije/) o saradnji sa SOS Dečijim selima, akciji „Čep za hendikep” i fondaciji „Budi human”. Nisu dodavani izmišljeni rezultati, iznosi ili termini akcija.
+
+Preuzeti vizuelni materijali čuvaju se u `public/images/activities/`, u WebP formatu, bez uvećavanja i sa maksimalnom širinom od 1.000 px. Izvorne ilustrativne fotografije programa sa starog sajta nisu dokaz identiteta prikazane dece. Postojeći Pexels materijali noćenja, prirode i čitanja ponovo se koriste kao ilustracije tih tema; njihovi raniji izvori ostaju navedeni iznad.
+
+| Lokalna datoteka | Izvorni materijal sa panoramica.rs |
+| --- | --- |
+| `montessori.webp` | [Soba za rad sa decom](https://www.panoramica.rs/wp-content/uploads/2020/06/slika-21.png) |
+| `ritmika.webp` | [Pokret i igra](https://www.panoramica.rs/wp-content/uploads/2020/06/ritmika.jpg) |
+| `u-svetu-pesama.webp` | [Muzička aktivnost](https://www.panoramica.rs/wp-content/uploads/2020/06/u-svetu-pesama.jpg), zajednička za U svetu pesama i Muzikante i na izvornom sajtu |
+| `engleski.webp` | [Engleski jezik](https://www.panoramica.rs/wp-content/uploads/2020/06/cas-engleskog.jpg) |
+| `gimnastika.webp` | [Vežbanje](https://www.panoramica.rs/wp-content/uploads/2020/06/korektivna-gimnastika-1.jpg) |
+| `veseli-prstici.webp` | [Likovni materijali](https://www.panoramica.rs/wp-content/uploads/2020/06/veseli-prstici.jpg) |
+| `ples.webp` | [Plesna aktivnost](https://www.panoramica.rs/wp-content/uploads/2020/06/ples-2.jpg) |
+| `sportic.webp` | [Sportska aktivnost](https://www.panoramica.rs/wp-content/uploads/2020/06/sportic.jpg) |
+| `eko-sadnja.webp` | [Sadnja u dvorištu](https://www.panoramica.rs/wp-content/uploads/2022/04/slika-1.jpg) |
+| `interaktivna-soba.webp` | [Eko interaktivna soba](https://www.panoramica.rs/wp-content/uploads/2023/01/1-eko-interaktivna-soba.jpg) |
+| `sos-decija-sela.webp` | [Logo SOS Dečija sela Srbija](https://www.panoramica.rs/wp-content/uploads/2021/07/logo-fondacije-negativ-2014.jpg) |
+| `cep-za-hendikep.webp` | [Logo Čep za hendikep](https://www.panoramica.rs/wp-content/uploads/2020/06/cepzahendikep-logo-300x116.png) |
+| `budi-human.webp` | [Logo Budi human](https://www.panoramica.rs/wp-content/uploads/2020/06/logo.png) |
+
+## Kuvar Panoramice — 28. novembar 2026.
+
+Tri nove ilustrativne fotografije jela generisane su ugrađenim `image_gen` alatom, u toplom fotografskom stilu sa svetlom keramikom i prirodnim osvetljenjem. Nisu fotografije obroka pripremljenih u Panoramici. Recepti su novi predlozi za porodičnu pripremu. Fotografije su lokalni WebP fajlovi veličine 960 × 640 px, sa odloženim učitavanjem i podrškom za produkcioni prefiks.
+
+| Lokalna datoteka | Sadržaj |
+| --- | --- |
+| `public/images/recipes/proja.webp` | Proja sa sirom i jogurtom |
+| `public/images/recipes/corba.webp` | Čorba od šargarepe, krompira, graška i tikvice |
+| `public/images/recipes/vocni-kolac.webp` | Kolač sa jabukama |
+
+Kompletni promptovi: [recipe-image-prompts.md](recipe-image-prompts.md).
+
+## Slana soba — 28. novembar 2026.
+
+Prema korisnikovom zahtevu, prilagodjeni su tekstovi i preuzeto je svih šest fotografija sa [izvorne stranice Slana soba](https://www.panoramica.rs/slana-soba/). Fotografije su lokalne WebP datoteke u `public/images/salt-room/`, optimizovane bez uvećavanja, sa širinom do 1.400 px i sačuvanim proporcijama. Ukupna veličina je približno 729 KiB. Galerija prikazuje cele fotografije i čuva izvorne proporcije u uvećanju.
+
+| Lokalna datoteka | Izvorna fotografija |
+| --- | --- |
+| `room-1.webp` | [Deca u slanoj sobi](https://www.panoramica.rs/wp-content/uploads/2024/02/slana-soba-6.jpg) |
+| `room-2.webp` | [Zajednička igra](https://www.panoramica.rs/wp-content/uploads/2024/02/slana-soba-3.jpg) |
+| `room-3.webp` | [Istraživanje i igra](https://www.panoramica.rs/wp-content/uploads/2024/02/slana-soba-2.jpg) |
+| `room-4.webp` | [Igračke na slanoj podlozi](https://www.panoramica.rs/wp-content/uploads/2024/02/slana-soba-1.jpg) |
+| `room-5.webp` | [Ambijent sobe](https://www.panoramica.rs/wp-content/uploads/2024/02/slana-soba.jpg) |
+| `room-6.webp` | [Grupa u slanoj sobi](https://www.panoramica.rs/wp-content/uploads/2024/02/slana-soba-4.jpg) |
+
+Sačuvani su datum otvaranja (5. februar 2024), opis kamene soli, halogeneratora, osvetljenja, igračaka, pratnje vaspitača i potpisane saglasnosti roditelja. Izvorni raspored od 20–45 minuta tokom 10 radnih dana nije predstavljen kao aktuelan. Nisu preneta zdravstvena obećanja, poređenja sa boravkom na moru, procenti efikasnosti, tvrdnje o odsustvu neželjenih efekata ili uputstva o ograničavanju unosa vode. Tekst predstavlja prostor i organizaciju boravka, u skladu sa PRD-om; za zdravstvena pitanja upućuje na pedijatra.

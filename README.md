@@ -1,8 +1,21 @@
-﻿# Vrtić Panoramica
+# Vrtić Panoramica
 
 Radna verzija sajta Panoramice, izrađena u postojećem Next.js projektu prema `PRD.md` i naknadnim korisnikovim odlukama: početna, Naš mali svet, Naša dva objekta, Ishrana, Eko-škola, CLIL način rada, Kontakt i četiri stranice programa.
 
+Po korisnikovoj korekciji od 27. novembra, javni prikaz nema oznake demo sadržaja, statusne trake ili footer napomene o radnoj verziji. Footer sadrži potpis „Made by Chaky Agency”, sa aktivnim linkom na [sajt agencije](https://chaky.agency). Podaci i poreklo fotografija i dalje se dokumentuju interno; uklanjanje oznaka ne aktivira slanje obrazaca ili CMS.
+
+Na `/nas-tim/#postani-deo-naseg-tima`, ispod svih zaposlenih, nalaze se dve kartice za buduće kolege i sekcija „Hajde da se upoznamo” sa uputstvom za CV. Komponenta i stilovi su u `app/nas-tim/careers.tsx` i `careers.module.css`. Sadržaj je prilagođen postojećoj stranici Karijera; konkurs sa isteklim rokom 03.07.2024. nije predstavljen kao aktuelan. Adresa za prijave `nevena.dinic@gmail.com` preuzeta je iz tog izvora i prati postojeći prezentacioni režim e-mail linkova. Za pitanja postoji aktivan interni link ka Kontakt formi.
+
 ## Pokretanje
+
+Važeća struktura od 28. novembra 2026: **O vrtiću · Vaspitno-obrazovni rad · Život u vrtiću · Više od vrtića · Kutak za roditelje · Kontakt**. Glavne kategorije otvaraju podmenije; podteme su sekcije stranica sa direktnim linkovima. Upis je u podmeniju Kutka za roditelje. Dalji opisi ranijih faza predstavljaju istoriju razvoja.
+
+- O vrtiću: `/o-vrticu/` (O nama), `/objekti/` (Objekti i prostor), `/nas-tim/`.
+- Život u vrtiću: `/jedan-dan-u-panoramici/`, `/ishrana/`, `/novosti/` (Aktuelnosti iz vrtića), `/galerija/` (Foto i video galerija).
+- Kutak za roditelje: `/kutak-za-roditelje/`, sa tri celine ovim redom: adaptacija deteta, saradnja i podrška roditeljima, edukacija. Uključuje pet čestih pitanja, savetovalište, radionice i zajedničke aktivnosti, dva povezana teksta i pitanja za prvi susret za preuzimanje. U sve tri sekcije leva kolona prati desni sadržaj pri skrolovanju iznad 750 px i zaustavlja se na kraju sekcije; na telefonu ostaje iznad teksta. Prethodne tri zasebne stranice su uklonjene, a link iz Upisa vodi na `#adaptacija-deteta` objedinjene stranice. Meni i footer prikazuju objedinjeni Kutak i zaseban Upis.
+- `/upis/`: šest sekcija i dve demo forme. Obrasci proveravaju unos bez slanja ili trajnog čuvanja podataka. Za proveru koristiti izmišljene podatke.
+
+Navigacija se deli kroz `app/components/site-pages.ts`. Po korisnikovoj korekciji od 27. novembra, sekcija „Video iz Panoramice” uklonjena je iz galerije; dostavljeni video ostaje u hero sekciji početne. Materijal za preuzimanje je `public/materials/pitanja-za-prvi-susret.txt`. Tekstovi, teme saradnika, plan dana i ideje za kuvar su demo predlozi. CMS i objavljivanje ostaju za kasnije.
 
 ```sh
 npm ci
@@ -37,6 +50,8 @@ npm run build
 Početna stranica: `app/page.tsx`. Kontakt stranica: `app/kontakt/page.tsx`, sa zasebnim stilovima i klijentskom proverom forme.
 Globalni stilovi: `app/globals.css`.
 
+Obični interni linkovi otvaraju stranice od vrha. `data-scroll-behavior="smooth"` na zajedničkom `<html>` omogućava Next.js-u da pri promeni stranice isključi glatko skrolovanje; `SamePageScrollReset` vraća na vrh pri ponovnom izboru već otvorene stranice i za „Nazad na vrh”. Logo uvek vodi na početnu, a namenski linkovi sa `#` zadržavaju skok na svoju sekciju.
+
 Komponente u `app/components/` sadrže navigaciju, ilustracije programa, animacije i galeriju sa pristupačnim uvećanjem fotografija. Fredoka je smeštena lokalno u `app/fonts/`, sa priloženom OFL licencom. Za prikaz nisu potrebni Google Fonts zahtevi.
 
 Galerija ima dva neprekidna reda u suprotnim smerovima, unutar zajedničkog kontejnera, bez posebnog dugmeta za pauzu. Pri smanjenom kretanju prikaz je miran. Osam originalnih fotografija ostaje dostupno tastaturom; vizuelna ponavljanja ne dodaju duple stavke u redosled tabulacije. Logo bez pozadine je `public/images/logo-transparent.png`. Primarna dugmad „Pozovite nas” koriste tirkiznu, a u završnom tirkiznom bloku `#FFD56A`; nemaju strelicu, zaobljenje je 15 px i bočni padding je jednak. Galerija i CLIL imaju sekundarni tekstualni link; na tirkiznoj podlozi on je `#FFD56A`.
@@ -61,20 +76,28 @@ Radna verzija ima `noindex, nofollow`. Pre javnog lansiranja potvrditi materijal
 
 ## Stranice programa
 
-Programi koriste zajedničke podatke u `app/data/programs.ts` i statički generisani šablon `app/programi/[slug]/page.tsx`. Dostupni su `/programi/prvi-mali-koraci/`, `/programi/mali-istrazivaci/`, `/programi/velika-radoznalost/` i `/programi/spremni-za-novi-svet/`. Svaka stranica sadrži opis, uzrast, ciljeve, primere aktivnosti, saradnju sa porodicom, CLIL/Eko blok, preostala tri programa i završni CTA. Nazivi, uzrasti i detaljni tekstovi su predlog do potvrde klijenta. Cela kartica otvara program, uz jedan link u redosledu tabulacije i fokus oko kartice.
+Programi koriste zajedničke podatke u `app/data/programs.ts` i statički generisani šablon `app/programi/[slug]/page.tsx`. Dostupni su `/programi/prvi-mali-koraci/`, `/programi/mali-istrazivaci/`, `/programi/velika-radoznalost/` i `/programi/spremni-za-novi-svet/`. Svaka stranica sadrži opis, uzrast, ciljeve, primere aktivnosti, saradnju sa porodicom, zajedničku sekciju sa pet posebnosti, preostala tri programa i završni CTA. Nazivi, uzrasti i detaljni tekstovi su predlog do potvrde klijenta. Cela kartica otvara program, uz jedan link u redosledu tabulacije i fokus oko kartice.
 
-Zajednički CLIL/Eko blok je u `app/components/learning-features.tsx`. Link „Šta je CLIL?” sa početne i svih programa otvara [CLIL način rada](http://localhost:3000/clil/). Stranica objašnjava pristup, tok aktivnosti kroz četiri koraka, šest koristi, tri ilustrativna primera i četiri česta pitanja roditelja. Završava se zajedničkim CTA-om. Eko link vodi na `/eko-skola/`. Blok govori o pristupu ustanove, bez tvrdnje da CLIL obuhvata sve uzraste. Meni koristi naziv „Programi“ i vraća na `#programi` na početnoj; footer sadrži i zaseban CLIL link.
+Zajednička sekcija `ExperienceFeatures` u `app/components/experience-features.tsx` prikazuje pet kartica ovim redom: CLIL, Eko Škola, Dodatne aktivnosti, Naša biblioteka, Projekti i dogadjaji. Koristi se jednom na početnoj, stranici o vrtiću i svakom programu. Dodatne aktivnosti vode na celu `/dodatne-aktivnosti/`, a projekti na `/projekti-i-dogadjaji/`. Kartice slane sobe, kampova i prespavanjca uklonjene su iz ovog bloka; stranica `/nas-svet/kampovi/` i svi linkovi ka njoj uklonjeni su iz aplikacije. Podaci su u `app/data/experiences.ts`. Ilustracija razgovora za detaljnu CLIL stranicu izdvojena je u `app/components/clil-art.tsx`. Slana soba ostaje dostupna iz menija i footera. Sav tekst sajta, metapodaci, pristupačni opisi i tekstualni materijal za preuzimanje koriste „dj” umesto „đ”, prema korisnikovoj odluci.
 
 CLIL stranica je `app/clil/page.tsx`, a Eko-škola `app/eko-skola/page.tsx`. Obe koriste iste rasporede, kartice, razmake i responzivna pravila u `app/components/learning-page.module.css`; Eko-škola ima mali dodatni modul za prikaz logotipa. Koriste postojeće ilustracije, `ClilArt` i originalni Eco-Schools logo. Neposredno pre pitanja za roditelje imaju po tri demo fotografije aktivnosti, sa kratkim opisima i uvećanjem. FAQ radi izvornim HTML `details`/`summary` elementima, uključujući tastaturu. Primeri i tekstovi namenjeni su pregledu koncepta; aktuelne aktivnosti i konačne materijale potvrđuje vrtić. Četiri koraka Eko-stranice prikazuju primer toka jedne aktivnosti, ne zvaničnu metodologiju programa u sedam koraka. Obe stranice su uključene u statički izvoz sa istim produkcionim prefiksom.
 
 
-Portreti tima su lokalni WebP u `public/images/team-demo/`. Polje `photo` u `app/data/team.ts` zamenjuje se stvarnom fotografijom; `photoPosition` opciono podešava kadar. Fotografija zauzima celu visinu leve strane kartice, uz podatke desno. Stranica o vrtiću koristi isti zajednički CLIL/Eko blok `LearningFeatures` kao početna i programi, sa oba aktivna linka. Na računaru su dve celine jedna pored druge, a na telefonu jedna ispod druge.
+Portreti tima su lokalni WebP u `public/images/team-demo/`. Polje `photo` u `app/data/team.ts` zamenjuje se stvarnom fotografijom; `photoPosition` opciono podešava kadar. Fotografija zauzima celu visinu leve strane kartice, uz podatke desno. Stranica o vrtiću pre tima prikazuje istu sekciju `ExperienceFeatures` kao početna i programi. Na računaru su CLIL i Eko Škola dve široke kartice, a ostale tri popunjavaju naredni red. Na tabletu su dve kolone, na telefonu jedna. Tim ostaje u zasebnoj detaljnoj sekciji.
+
+## Više od vrtića
+
+Grupa menija i footera sadrži međunarodnu Eko-školu, CLIL metodu, slanu sobu, malu biblioteku, dodatne aktivnosti i projekte. Navigacija je u `app/components/site-pages.ts` i prikazuje samo stranice, istim stilom kao ostale grupe. Upis je poslednja podstavka Kutka za roditelje. Svi podmeniji imaju isti zeleni hover.
+
+`/slana-soba/` i biblioteka koriste zajednički prikaz `MoreExperiencePage`; sadržaj je u `app/data/more-experiences.ts`. `/dodatne-aktivnosti/` objedinjuje noćenja, izlete i posete sa svim istraženim dodatnim i izbornim programima, ekološkim aktivnostima i interaktivnom sobom. Svaka od 14 celina ima fotografiju, opis i ključne informacije; podaci su u `app/data/additional-activities.ts`. Odvojene stranice `/izleti-i-ekskurzije/` i `/nas-svet/prespavanjac/` uklonjene su, a zajednička kartica Dodatne aktivnosti vodi na početak objedinjene stranice. `/projekti-i-dogadjaji/` zadržava priredbe i dobija konkretan humanitarni sadržaj za SOS Dečija sela, Čep za hendikep i Budi human; sekcija „Posebni projekti i događaji” uklonjena je. Izvori tekstova i lokalnih WebP materijala evidentirani su u `docs/ASSETS.md`. Aktuelne termine i uslove programa potvrđuje vrtić.
+
+Po korekciji od 27. novembra, sa svih stranica uklonjena su zaobljena dugmad sa strelicom nadole za skok do sekcija, uključujući izbor objekta. Sekcije zadržavaju svoje ID oznake i podršku za direktne linkove.
 
 ## Materijali za potvrdu
 
 - Logo i reference su iz dostavljenog `public/images/` foldera; reference nisu korišćene kao fotografije vrtića.
 - Fotografije prostora, kuhinje i tri arhivske objave preuzete su sa postojećeg sajta. Izvori su evidentirani u `docs/ASSETS.md`.
-- Hero trenutno koristi fotografije prostora. Zameniti ih odobrenim fotografijama aktivnosti i druženja prema odgovoru 7.
+- Hero koristi dostavljeni video `public/videos/panoramica-hero-hq.webm` i poster `public/images/panoramica-hero-poster-hq.webp`. Komponenta `HeroVideo` pokreće tihu petlju i nudi pauzu i uključivanje/isključivanje zvuka u donjem desnom uglu. Uz smanjeno kretanje ostaje poster do korisnikovog pokretanja. Reprodukcija se pauzira van vidljivog dela stranice i u skrivenoj kartici preglednika; putanje podržavaju produkcioni prefiks.
 - Pripadnost fotografija pojedinačnim objektima, konačni kontakt podaci, nazivi i uzrasti programa čekaju potvrdu pre lansiranja. Privremeno zajednička adresa oba objekta potvrđena je za ovaj prikaz.
 - Predlozi kratkih tekstova i kreativnih naslova programa služe za pregled; nisu predstavljeni kao odobreni zvanični nazivi grupa.
 

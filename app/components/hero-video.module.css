@@ -1,0 +1,19 @@
+.background { position: absolute; inset: 0; z-index: 0; pointer-events: none; background: #173c3f; }
+.background::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 65% 60% at 50% 40%, rgb(13 34 36 / .28) 0 50%, transparent 100%), linear-gradient(180deg, rgb(13 34 36 / .42), rgb(13 34 36 / .54) 55%, rgb(13 34 36 / .64)); }
+.poster, .video { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.video { position: absolute; inset: 0; opacity: 0; }
+.video[data-ready="true"] { opacity: 1; }
+.controls { position: absolute; z-index: 3; right: max(32px, calc((100% - 1200px) / 2)); bottom: 78px; display: flex; align-items: center; padding: 5px; border: 1px solid rgb(255 249 232 / .35); border-radius: 16px; background: rgb(13 34 36 / .9); color: var(--cream); box-shadow: 0 4px 18px #0002; }
+.controls button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; background: transparent; border-radius: 11px; color: inherit; transition: background .2s; }
+.controls button:hover { background: rgb(255 249 232 / .13); }
+.controls button:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+.controls :global(.icon) { width: 20px; height: 20px; }
+.playButton { width: 44px; margin-right: 5px; }
+.soundButton { position: relative; width: 44px; margin-left: 5px; }
+.soundButton::before { content: ""; position: absolute; left: -6px; height: 20px; width: 1px; background: rgb(255 249 232 / .25); }
+@media (max-width: 600px) {
+  .controls { right: 20px; bottom: 57px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .controls button { transition: none; }
+}

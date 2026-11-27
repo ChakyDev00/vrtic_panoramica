@@ -6,7 +6,7 @@ import { Icon } from "./icons";
 import { galleryLocationName, type GalleryPhoto } from "../data/gallery";
 import styles from "./photo-lightbox.module.css";
 
-export type LightboxPhoto = Pick<GalleryPhoto, "src" | "alt" | "caption" | "category" | "isDemo"> & {
+export type LightboxPhoto = Pick<GalleryPhoto, "src" | "alt" | "caption" | "category"> & {
   locationId?: GalleryPhoto["locationId"];
   width?: number;
   height?: number;
@@ -50,7 +50,7 @@ export function PhotoLightbox({ photos, selected, onSelect, onClose, showLocatio
       if (event.key === "ArrowRight") { event.preventDefault(); move(1); }
       if (event.key === "ArrowLeft") { event.preventDefault(); move(-1); }
     }}>
-    <div className="lightbox-content"><div className="lightbox-top"><span>Naš mali svet{photo?.isDemo ? " · demo fotografija" : ""}</span><button ref={closeRef} className="lightbox-control" type="button" onClick={() => dialogRef.current?.close()} aria-label="Zatvori uvećanu fotografiju"><Icon name="close" /></button></div>
+    <div className="lightbox-content"><div className="lightbox-top"><span>Naš mali svet</span><button ref={closeRef} className="lightbox-control" type="button" onClick={() => dialogRef.current?.close()} aria-label="Zatvori uvećanu fotografiju"><Icon name="close" /></button></div>
       {photo && <><Image className="lightbox-image" src={photo.src} width={photo.width ?? 1200} height={photo.height ?? 800} sizes="(max-width: 800px) 92vw, 1000px" alt={photo.alt} /><div className="lightbox-bottom"><div className={styles.caption} aria-live="polite" aria-atomic="true"><h2 className={styles.title} id={titleId}>{photo.caption}</h2><span>{selected! + 1} / {photos.length} · {photo.category}{showLocation && photo.locationId ? ` · ${galleryLocationName(photo.locationId)}` : ""}</span></div>{photos.length > 1 && <div className="lightbox-arrows"><button type="button" className="lightbox-control previous" onClick={() => move(-1)} aria-label="Prethodna fotografija"><Icon name="arrow" /></button><button type="button" className="lightbox-control" onClick={() => move(1)} aria-label="Sledeća fotografija"><Icon name="arrow" /></button></div>}</div></>}
     </div>
   </dialog>;

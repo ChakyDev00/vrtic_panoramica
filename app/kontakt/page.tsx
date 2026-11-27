@@ -12,14 +12,13 @@ import styles from "./contact.module.css";
 
 export const metadata: Metadata = {
   title: "Kontakt | Vrtić Panoramica i Panoramica Junior",
-  description: "Kontaktirajte Panoramicu i Panoramicu Junior. Pronađite telefone, e-mail, kontakt formu, radno vreme i lokacije naših objekata na Voždovcu.",
+  description: "Kontaktirajte Panoramicu i Panoramicu Junior. Pronadjite telefone, e-mail, kontakt formu, radno vreme i lokacije naših objekata na Voždovcu.",
   openGraph: { title: "Kontakt | Vrtić Panoramica", description: "Prvi korak je razgovor. Tu smo za vaša pitanja o vrtiću, programima i upisu.", locale: "sr_RS", type: "website" },
 };
 
 export default function ContactPage() {
   return <>
-    <a className="skip-link" href="#kontakt-sadrzaj">Pređi na sadržaj</a>
-    <div id="kontakt-vrh" className="draft-bar" role="region" aria-label="Status radne verzije"><div className="container"><span><span className="status-dot" />Radni prikaz kontakt stranice</span><a href="#kontakt-napomene">Podaci za potvrdu <Icon name="arrow" /></a></div></div>
+    <a className="skip-link" href="#kontakt-sadrzaj">Predji na sadržaj</a>
     <Header page="contact" />
     <main id="kontakt-sadrzaj" className={styles.page}>
       <section className={styles.intro} aria-labelledby="page-title">
@@ -44,7 +43,7 @@ export default function ContactPage() {
             <div className={styles.detail}><span className={`${styles.detailIcon} ${styles.mailIcon}`}><Icon name="mail" /></span><div><h3>Pišite nam</h3><PresentationLink className={styles.email} href="mailto:nevena.dinic@panoramica.rs">nevena.dinic@panoramica.rs</PresentationLink></div></div>
             <div className={styles.detail}><span className={`${styles.detailIcon} ${styles.clockIcon}`}><Icon name="clock" /></span><div><h3>Naše radno vreme</h3><p>Ponedeljak–petak<span className={styles.hours}>07:00–18:00</span></p></div></div>
           </div>
-          <div className={styles.visitNote}><Icon name="pin" /><div><p>Pronađite svoj put do našeg malog sveta.</p><a href="#kontakt-objekti" className="text-link">Pogledajte lokacije<Icon name="arrow" /></a></div></div>
+          <div className={styles.visitNote}><Icon name="pin" /><div><p>Pronadjite svoj put do našeg malog sveta.</p><a href="#kontakt-objekti" className="text-link">Pogledajte lokacije<Icon name="arrow" /></a></div></div>
         </div>
         <ContactForm />
       </div></section>
@@ -52,7 +51,7 @@ export default function ContactPage() {
       <section id="kontakt-objekti" className={styles.locationsSection} aria-labelledby="contact-locations-title">
         <svg className={styles.locationsWave} viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V21Q1260 60 1080 27T720 29T360 25T0 27Z" /></svg>
         <div className="container">
-          <div className={`section-heading ${styles.locationsHeading}`} data-reveal><div><span className="eyebrow">Naši objekti i lokacije</span><h2 id="contact-locations-title">Dva prostora.<br />Ista ljubav, ista pažnja<span className="accent-dot">.</span></h2></div><p>Pronađite Panoramicu i Panoramicu Junior.<br />Radujemo se našem prvom susretu.</p></div>
+          <div className={`section-heading ${styles.locationsHeading}`} data-reveal><div><span className="eyebrow">Naši objekti i lokacije</span><h2 id="contact-locations-title">Dva prostora.<br />Ista ljubav, ista pažnja<span className="accent-dot">.</span></h2></div><p>Pronadjite Panoramicu i Panoramicu Junior.<br />Radujemo se našem prvom susretu.</p></div>
           <div className={styles.locationGrid}>
             {locations.map((location, index) => <article id={location.id} className={styles.locationCard} key={location.id} data-reveal aria-labelledby={`${location.id}-title`}>
               <div className={styles.locationInfo}><span className={styles.locationNumber}>0{index + 1}</span><div><h3 id={`${location.id}-title`}>{location.name}</h3><p><Icon name="pin" /><span>{location.address}<br /><span className={styles.city}>{location.city}</span></span></p></div><Icon name="heart" className={styles.locationHeart} /></div>

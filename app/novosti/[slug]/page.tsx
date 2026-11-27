@@ -30,13 +30,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function NewsPostPage({ params }: Props) {
   const post = findPost((await params).slug);
   const related = newsPosts.filter(other => other.slug !== post.slug).slice(0, 3);
-  return <InnerPage page="news" label="Novosti i priče">
+  return <InnerPage page="news">
     <article className={styles.article}>
-      <header className={styles.articleHeader}><PageIntro label={post.title} parent={{ label: "Novosti i priče", href: "/novosti/" }} eyebrow={post.category} title={post.title}>{post.excerpt}</PageIntro><div className={styles.articleMeta}><time dateTime={post.publishedAt}>{formatNewsDate(post.publishedAt)}</time><span aria-hidden="true">·</span><span>{readingMinutes(post)} min čitanja</span><span className={shared.demoBadge}>Demo tekst</span></div></header>
-      <div className="container"><figure className={styles.cover}><Image src={post.image} alt={post.imageAlt} width={1160} height={750} sizes="(max-width: 750px) 90vw, 1160px" priority /><figcaption>Fotografija iz arhive Panoramice · tekst pripremljen za prikaz koncepta.</figcaption></figure></div>
+      <header className={styles.articleHeader}><PageIntro label={post.title} parent={{ label: "Aktuelnosti iz vrtića", href: "/novosti/" }} eyebrow={post.category} title={post.title}>{post.excerpt}</PageIntro><div className={styles.articleMeta}><time dateTime={post.publishedAt}>{formatNewsDate(post.publishedAt)}</time><span aria-hidden="true">·</span><span>{readingMinutes(post)} min čitanja</span></div></header>
+      <div className="container"><figure className={styles.cover}><Image src={post.image} alt={post.imageAlt} width={1160} height={750} sizes="(max-width: 750px) 90vw, 1160px" priority /><figcaption>Fotografija iz arhive Panoramice.</figcaption></figure></div>
       <div className={`container ${styles.readingLayout}`}>
         <aside className={styles.articleAside}><nav aria-label="Sadržaj priče"><span className="eyebrow">U ovoj priči</span>{post.sections.map(section => <a key={section.id} href={`#${section.id}`}>{section.heading}</a>)}</nav><Link className="text-link" href="/novosti/">Sve novosti i priče<Icon name="arrow" /></Link></aside>
-        <div className={styles.prose}><p className={styles.articleNotice}><strong>Primer blog objave.</strong> Ovo je demo tekst za pregled izgleda sajta. Datum i fotografija prate originalnu arhivsku objavu; konačan sadržaj dostavlja vrtić.</p>
+        <div className={styles.prose}>
           {post.sections.map(section => <section id={section.id} key={section.id} aria-labelledby={`${section.id}-title`}><h2 id={`${section.id}-title`}>{section.heading}</h2>{section.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}{section.items && <ul>{section.items.map(item => <li key={item}>{item}</li>)}</ul>}{section.quote && <blockquote><Icon name="heart" /><p>{section.quote}</p></blockquote>}</section>)}
           <div className={styles.articleEnd}><span>Hvala što delite naš mali svet.</span><Link className="text-link" href="/galerija/">Pogledajte i galeriju<Icon name="arrow" /></Link></div>
         </div>

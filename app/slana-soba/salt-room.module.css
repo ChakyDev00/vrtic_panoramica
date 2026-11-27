@@ -1,0 +1,19 @@
+.introGrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 76px; }
+.roomPhoto { margin: 0; }
+.roomPhoto img { display: block; width: 100%; height: auto; max-height: 580px; object-fit: cover; border-radius: 100px 26px 26px 26px; }
+.roomPhoto figcaption { margin-top: 14px; color: var(--muted); font-size: 14px; }
+.introCopy { min-width: 0; }
+.introCopy h2 { font-size: clamp(35px, 3.6vw, 51px); line-height: 1.16; }
+.introCopy > p { margin-top: 22px; line-height: 1.8; }
+.introCopy > :global(.text-link) { margin-top: 27px; }
+.galleryPhoto { aspect-ratio: 4 / 3; }
+.galleryPhoto img { object-fit: contain; }
+@media (max-width: 1050px) {
+  .introGrid { gap: 40px; }
+}
+@media (max-width: 750px) {
+  .introGrid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .roomPhoto img { max-height: 490px; border-top-left-radius: 70px; }
+  .introCopy h2 { font-size: 36px; }
+  .introCopy > p { font-size: 16px; }
+}

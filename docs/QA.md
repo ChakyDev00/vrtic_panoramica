@@ -244,3 +244,199 @@ Pregledi: [Eko fotografije](previews/eko-skola-activity-gallery-1440.png), [CLIL
 Pregledi: [glavne stavke na telefonu](previews/mobile-menu-390.png) i [otvorene podstavke](previews/mobile-menu-open-390.png).
 
 - Posle dizajnerske korekcije uklonjena je zelena pozadina cele grupe. Na 390 px vizuelno je potvrđena zajednička krem podloga; posle dodira linka i ponovnog otvaranja menija samo aktuelna podstavka ima zelenu pozadinu. Ostale podstavke ostaju bez popune. Pregled otvorenog menija je osvežen. Build i lint prolaze, uz isto ranije postojeće upozorenje.
+
+## Hero i šest posebnosti — 27. novembar 2026.
+
+- Hero koristi doslovno traženi naslov i uvodni tekst. Tri ranije kartice i zajednički tirkizni CLIL/Eko blok zamenjeni su jednom novom sekcijom na početnoj. Ista komponenta prikazuje se na stranici o vrtiću i svim četiri programa, bez ponavljanja sekcije na istoj stranici.
+- Chromium provera statičkog izvoza sa prefiksom `/vrtic_panoramica` obuhvata početnu, stranicu o vrtiću, četiri programa i tri nove uvodne stranice na 360, 390, 768, 1024 i 1440 px: **45 prikaza**. Svi vraćaju 200, imaju jedan glavni naslov, bez dupliranih ID oznaka, horizontalnog preliva, neispravnih slika ili JavaScript grešaka. Svaka zajednička sekcija ima tačno šest kartica i ista odredišta.
+- Proverene su dve široke i četiri manje kartice na računaru, dve kolone na tabletu i jedna na telefonu. Sve četiri demo fotografije imaju vidljivu oznaku; originalni Eco-Schools logo ostaje na Eko kartici. Svih 12 demo članova tima ostaje na stranici o vrtiću.
+- Svih šest odredišta provereno je direktno i otvaranjem tastaturom na 390 i 1440 px, ukupno **12 provera Enter tasterom**, uz vidljiv fokus. CLIL i Eko vode na postojeće detaljne stranice, slana soba na postojeću priču, a biblioteka, kampovi i prespavanjac na nove uvodne stranice. Fotografije novih stranica i tekstovi označeni su kao demo/predlog.
+- Axe-core provere Hero-a i nove sekcije na 390 i 1440 px nemaju prijavljenih kršenja proveravanih WCAG 2 A/AA, WCAG 2.1 AA i best-practice pravila. Ovo je ograničena automatska provera izmenjenih delova. Provereno je otkrivanje kartica pri skrolovanju sa uključenim animacijama i miran raspored uz smanjeno kretanje.
+- Razvojni server dodatno vraća ispravne stranice sa novom sekcijom na svih šest izmenjenih ruta. `npm.cmd run build`, `npm.cmd run lint` i `git diff --check` prolaze. Lint zadržava ranije postojeće upozorenje za neiskorišćen `assert` u lokalnom `.work/about-learning-shots.mjs`; nema novih grešaka. CMS i objava nisu pokrenuti.
+
+Pregledi: [nova sekcija na računaru](previews/experiences-1440.png), [nova sekcija na telefonu](previews/experiences-390.png), [Hero na računaru](previews/hero-welcome-1440.png) i [Hero na telefonu](previews/hero-welcome-390.png).
+
+- Naknadna korekcija istog dana: svih šest kartica ima belu pozadinu `#FFFFFF` kroz zajednički stil. Izračunata boja proverena je na početnoj, stranici o vrtiću i četiri programa, na 390 i 1440 px (12 prikaza). Fotografije, raspored i sekundarni linkovi ostaju isti. Pregledi kartica su osveženi; build i lint prolaze, uz isto ranije postojeće lint upozorenje.
+
+## Hero video — 27. novembar 2026.
+
+- Dostavljeni WebM zamenjuje tri hero fotografije; poster ostaje tokom učitavanja i pri grešci snimka. Snimak ima VP9 video 1280 × 720 i Opus audio zapis, u trajanju od 11,042 sekunde.
+- Chromium provere razvoja na `localhost:3000` i statičkog izvoza sa prefiksom `/vrtic_panoramica` prošle su na 360, 390, 768, 1024 i 1440 px. Potvrđeni su tiha automatska reprodukcija, ispravno dekodiranje videa, uključivanje i isključivanje zvuka, pauza/nastavak klikom i tastaturom i pauza/nastavak pri izlasku hero sekcije iz vidljivog dela stranice. Kontrole nemaju vidljiv tekst i ne prekrivaju sadržaj.
+- Izračunate boje reči „Panoramica” i eyebrow-a proverene su kao `rgb(37, 180, 188)` u oba okruženja, prema poslednjoj korekciji. Razvojni server je restartovan jer je vraćao ranije keširane globalne stilove. Tamni preliv je dodatno ojačan iza teksta radi čitljivosti primarne tirkizne.
+- Provereni su ponavljanje snimka, poster bez automatskog pokretanja uz smanjeno kretanje, pokretanje korisnikovom radnjom i pauziranje pri promeni sistemske postavke na smanjeno kretanje. Pri simuliranom neuspehu učitavanja ostaju poster i hero sadržaj, a neupotrebljive kontrole se uklanjaju. Obuhvaćena je i greška koja nastaje pre povezivanja React događaja.
+- Nema horizontalnog preliva ili JavaScript grešaka u pregledanim tokovima. Ograničene axe-core provere hero sekcije na 390 i 1440 px nemaju prijavljenih kršenja proveravanih WCAG 2 A/AA, WCAG 2.1 AA i best-practice pravila. Ovo nije provera svih mogućih kadrova ili svih preglednika.
+- `npm.cmd run build`, `npm.cmd run lint` i `git diff --check` prolaze. Lint zadržava ranije upozorenje za neiskorišćeni `assert` u `.work/about-learning-shots.mjs`; izmenjena komponenta nema novih upozorenja. Objavljivanje nije pokrenuto.
+
+Pregledi: [hero sa videom na računaru](previews/hero-video-1440.png) i [hero sa videom na telefonu](previews/hero-video-390.png).
+
+## Nova struktura stranica i Upis — 27. novembar 2026.
+
+- `npm.cmd run build` prolazi sa svim novim statičkim rutama. `npm.cmd run lint` prolazi bez grešaka; ostaje jedno ranije upozorenje za neiskorišćen `assert` u `.work/about-learning-shots.mjs`. `git diff --check` nema prijavljenih grešaka. Razvojni `/upis/` vraća HTTP 200.
+- Chromium provera produkcionog izvoza sa prefiksom `/vrtic_panoramica` pokriva 11 novih ili reorganizovanih stranica na 360, 390, 768, 1024, 1280 i 1440 px: **66 prikaza**. Svaki ima HTTP 200 i jedan glavni naslov; svi traženi fragmenti su prisutni, bez dupliranih ID oznaka, horizontalnog preliva ili JavaScript grešaka.
+- Provereno je **1.390 internih linkova** kroz kompletan izvoz, uključujući odredišne stranice, fragmente i novi materijal za preuzimanje. Sačuvani su stari URL-ovi, obe lokacije i uvodni fragment o timu. Nova stranica tima prikazuje svih 12 demo zaposlenih.
+- Meni je proveren klikom i tastaturom: Enter, razmak, Escape, vraćanje fokusa na burger, automatsko sklapanje druge grupe i zatvaranje pri izboru linka. Na 1280 i 1440 px nema preklapanja desktop stavki; do 1240 px koristi se sklopivi meni. FAQ se otvara tasterom Enter.
+- Obe forme su proverene na svim navedenim širinama: obavezna polja, neispravan e-mail i telefon, datum u prošlosti, ispravan unos, fokus na prvoj grešci, očuvan unos i jasno obaveštenje da ništa nije poslato ili rezervisano. Tokom provera nema POST zahteva. Bez JavaScript-a oba dugmeta ostaju onemogućena.
+- Vizuelno pregledani snimci menija i forme na 390 i 1440 px i Edukativnog kutka potvrđuju postojeće boje, Fredoka font, responzivan raspored, zajednički CTA i novu strukturu footera. Skripta i izveštaj su u lokalnom `.work/structure-qa.mjs` i `.work/structure-qa-production.json`.
+- Provera je lokalna i odnosi se na demo fazu. Slanje e-maila, rezervacije, CMS i produkciono objavljivanje nisu aktivirani.
+
+Pregledi: [desktop meni](previews/navigation-new-1440.png), [mobilni meni](previews/navigation-new-390.png), [demo prijava na računaru](previews/enrollment-form-1440.png), [demo prijava na telefonu](previews/enrollment-form-390.png), [Edukativni kutak na računaru](previews/parents-new-1440.png) i [Edukativni kutak na telefonu](previews/parents-new-390.png).
+
+## Više od vrtića — 27. novembar 2026.
+
+- Produkcioni build uključuje sve tražene stranice. Zadržani su CLIL, Eko-škola, stare adrese biblioteke i prespavanjca, kampovi i arhivska priča o slanoj sobi. Nova tematska Slana soba ima zasebnu rutu, a zajedničke kartice posebnosti sada vode na nju.
+- Chromium provera statičkog izvoza sa prefiksom `/vrtic_panoramica` pokriva sedam tematskih stranica, početnu i staru priču o slanoj sobi na 360, 390, 768, 1024, 1280 i 1440 px: **54 prikaza**. Svi vraćaju HTTP 200 i imaju jedan glavni naslov, bez dupliranih ID oznaka, horizontalnog preliva ili JavaScript grešaka. Fotografije pet novih ili proširenih stranica uspešno se dekodiraju.
+- Meni sadrži svih sedam stranica i pet podsekcija sa dostavljene slike. Provereni su otvaranje klikom, Enter i razmak, automatsko sklapanje druge grupe, Escape i povratak fokusa, oznake aktuelne stranice, izbor fragmenta na istoj stranici i zatvaranje menija pri navigaciji. Na visini ekrana od 500 px poslednja podstavka ostaje dostupna pomeranjem menija. Desktop zaglavlje nema preklapanja na 1280 i 1440 px.
+- Provereno je **2.366 internih linkova** kroz ceo statički izvoz, uključujući odredišne stranice i fragmente. Footer svake proverene stranice prikazuje svih sedam tematskih linkova. Pitanja roditelja na proširenim stranicama otvaraju se tastaturom.
+- **16 ograničenih axe-core provera** na 390 i 1440 px nema prijavljenih kršenja proveravanih WCAG 2 A/AA, WCAG 2.1 AA i best-practice pravila: pet novih/proširenih stranica u celini, zaglavlje/footer postojećih CLIL i Eko stranica i otvoreni podmeni. Kontrast aktuelne stavke mobilnog menija popravljen je tamnijom tirkiznom `#09686D` na postojećoj zelenoj podlozi.
+- Tokom početne šire probe zabeležen je ranije postojeći nedovoljan kontrast žutog linka ka `#kako-funkcionise` u Eko sadržaju. Taj sadržaj i prethodno potvrđena boja nisu menjani; navedene ograničene provere ne predstavljaju proveru celih ranijih CLIL/Eko stranica. Video reprodukcija nije deo ove provere navigacije; njene zasebne ranije provere ostaju dokumentovane iznad.
+- Vizuelno pregledani mobilni i desktop meni, biblioteka, projekti, izleti i slana soba potvrđuju postojeći dizajn, font, boje, kartice, raspored i zajednički CTA. `npm.cmd run build` prolazi, a lint ima samo ranije upozorenje za neiskorišćeni `assert` u `.work/about-learning-shots.mjs`. Lokalna skripta i izveštaj: `.work/more-than-qa.mjs` i `.work/more-than-qa-production.json`.
+- Novi tekstovi i fotografije označeni su kao demo gde je primenljivo. CMS, slanje i objavljivanje nisu aktivirani.
+
+Pregledi: [desktop meni](previews/more-menu-1440.png), [mobilni meni](previews/more-menu-390.png), [slana soba](previews/more-slana-soba-1440.png), [biblioteka](previews/more-biblioteka-390.png), [noćenja](previews/more-prespavanjac-390.png), [izleti](previews/more-izleti-i-ekskurzije-1440.png) i [projekti](previews/more-projekti-i-dogadjaji-1440.png).
+
+### Korekcija hovera i strukture podmenija
+
+- „Više od vrtića” sada prikazuje samo sedam stranica. Sekcije izleta i projekata ostaju dostupne na samim stranicama. Uklonjeni su posebna širina podmenija, uvučeni linkovi, dodatni razdelnici i posebne klase; sve četiri grupe koriste isti prikaz.
+- Hover svih podstavki koristi zelenu `#EAF0E2` i tamnu tirkiznu `#09686D`, na računaru i u sklopivom meniju. Razvojni server je restartovan jer je isporučivao prethodni CSS i nakon izmene izvora.
+- Chromium poređenje razvoja na portu 3000 i produkcionog izvoza na 390 i 1440 px obuhvata **16 prikaza grupa i 68 hover provera**. Potvrđeni su ista širina, font, padding i zaobljenje, direktni linkovi samo ka stranicama, isti zeleni hover, Escape i vraćanje fokusa, zatvaranje menija pri navigaciji i očuvane sekcije izleta. Nema JavaScript grešaka u ovim proverama. Build prolazi; lint ima samo ranije postojeće upozorenje za `.work/about-learning-shots.mjs`.
+- Skripta i izveštaj: `.work/menu-consistency-qa.mjs` i `.work/menu-consistency-results.json`. Ranija šira skripta je usklađena sa sedam linkova u ovoj grupi.
+
+Ispravljeni pregledi: [računar](previews/menu-corrected-production-1440.png) i [telefon](previews/menu-corrected-production-390.png).
+
+## Uklanjanje prečica i oznaka radne verzije — 27. novembar 2026.
+
+- Uklonjeni su redovi dugmadi za skok do sekcija sa svih 15 stranica na kojima su postojali, uključujući izbor objekta. Uklonjeni su zajednička komponenta i njeni stilovi.
+- Sa svih stranica uklonjene su gornje statusne trake, oznake demo sadržaja i fotografija, napomene o konceptu i footer odeljak o radnoj verziji. Potpis „Made by Chaky Agency” ima aktivan link na `https://chaky.agency`, sa otvaranjem u novoj kartici.
+- Chromium provera obuhvata svih **28 stranica na 390 i 1440 px, ukupno 56 prikaza**. Nema preostalih demo/koncept oznaka u tekstu, metapodacima i pristupačnim opisima, uklonjenih kontrola, horizontalnog preliva ili JavaScript grešaka. Svaka stranica ima jedan glavni naslov i ispravan potpis agencije.
+- Provereno je **2.009 internih linkova i fragmenata**, uključujući povratak na vrh posle premeštanja ID oznaka na zaglavlje. Četiri provere uvećanih fotografija nemaju demo oznake; dve provere obrasca potvrđuju da se za neposlatu prijavu ne prikazuje uspešno slanje. Razvojna početna, Ishrana i Kontakt takođe prikazuju nove izmene.
+- Vizuelno pregledani početna, Ishrana i footer na telefonu i računaru. Build i lint prolaze; ostaje ranije postojeće lint upozorenje za neiskorišćeni `assert` u `.work/about-learning-shots.mjs`. Lokalni izveštaji i pregledi su u `.work/section-nav-removal-results.json`, `.work/clean-site-results.json` i `.work/clean-site-*.png`.
+
+## Instant navigacija dinamičkih stranica — 27. novembar 2026.
+
+- Reprodukovano upozorenje `instant-shell-url-data` na šablonima `/nas-svet/[slug]`, `/programi/[slug]` i `/novosti/[slug]`. Dodati su `loading.tsx` fajlovi, kojima Next.js obuhvata čitanje `params` Suspense granicom. Zajednički prikaz učitavanja koristi postojeće zaglavlje, stilove, CTA i footer.
+- Chromium provera svih deset detaljnih stranica na 390 i 1440 px obuhvata 20 direktnih poseta i šest navigacija preko internih linkova. Nema Instant upozorenja, JavaScript grešaka ili horizontalnog preliva; sadržaj i glavni naslov se pravilno prikazuju. Navigacije su potvrđene bez ponovnog učitavanja dokumenta.
+- `npm.cmd run build` prolazi; svih deset detaljnih stranica ostaje statički izvezeno sa prefiksom `/vrtic_panoramica`. `npm.cmd run lint` prolazi uz postojeće upozorenje za `.work/about-learning-shots.mjs`.
+- Lokalna provera i izveštaj: `.work/instant-route-qa.mjs` i `.work/instant-route-results.json`.
+
+## Otvaranje stranica od vrha — 27. novembar 2026.
+
+- Reprodukovano zadržavanje skrola pri dnu nakon klika na obične linkove, na računaru i telefonu. Zajednički HTML sada označava glatko skrolovanje atributom `data-scroll-behavior="smooth"`, kako bi ga Next.js privremeno isključio pri promeni stranice.
+- `SamePageScrollReset` obrađuje ponovni izbor već otvorene stranice i eksplicitni `#top`, bez ponovnog učitavanja dokumenta. Logo u zaglavlju i footer-u uvek vodi na početnu. Provereno je da promena visine zaglavlja ne ostavlja mali pomeraj nakon povratka na vrh.
+- Chromium provera pokriva svih **28 stranica na 390 i 1440 px**, u razvoju i statičkom izvozu sa prefiksom `/vrtic_panoramica`: ukupno **120 provera otvaranja stranice**, osam izbora iz desktop/mobilnog menija, osam prelaza preko programskih kartica i osam namenskih linkova ka sekcijama. Obični prelazi završavaju na `scrollY = 0`; namenski linkovi zadržavaju odredišnu sekciju. Provereni su i ponovni klik, Enter, putanja stranice, oba načina povratka na početnu i „Nazad na vrh”. Nema JavaScript grešaka ili Instant upozorenja u ovim proverama.
+- `npm.cmd run build` prolazi. `npm.cmd run lint` prolazi bez grešaka, uz ranije postojeće upozorenje za neiskorišćeni `assert` u `.work/about-learning-shots.mjs`.
+- Skripta: `.work/scroll-navigation-qa.mjs`; izveštaji: `.work/scroll-navigation-development.json` i `.work/scroll-navigation-production.json`.
+
+## Misija, vizija i vrednosti — 27. novembar 2026.
+
+- Tekst sekcije na `/o-vrticu/` usklađen je sa misijom i vizijom postojećeg sajta Panoramice. Zadržane su tri kartice i postojeći stilovi.
+- Produkcioni izvoz pregledan je na 390 i 1440 px. Obe širine prikazuju sve tri kartice bez horizontalnog preliva.
+- `npm.cmd run build` prolazi. `npm.cmd run lint` nema grešaka; ostaje ranije upozorenje za neiskorišćeni `assert` u `.work/about-learning-shots.mjs`.
+
+Pregledi: [računar](previews/mission-values-1440.png) i [telefon](previews/mission-values-390.png).
+
+## Postani deo našeg tima — 27. novembar 2026.
+
+- „Rastemo i kao tim” sada sadrži uvod i dve kartice: očekivanja od kandidata i podršku za profesionalni razvoj. Ispod je sekcija za elektronsku prijavu i CV. Sadržaj prati [izvorni Karijera sadržaj](https://www.panoramica.rs/karijera/); konkurs sa rokom 03.07.2024. i njegovi vremenski osetljivi uslovi nisu predstavljeni kao aktuelan oglas.
+- Produkcioni statički izvoz sa prefiksom `/vrtic_panoramica` proveren je u Chromium-u na 360, 390, 768, 1024 i 1440 px; razvojni prikaz dodatno na 390 i 1440 px. Svuda su prisutni jedan glavni naslov, svih 12 zaposlenih, dve kartice i odgovarajući redosled sekcija. Nema horizontalnog preliva, dupliranih ID oznaka ili JavaScript grešaka.
+- Link „Imaš pitanje? Javi nam se” proveren je tasterom Enter na svih sedam prikaza: otvara Kontakt stranicu na fragmentu `#kontakt-forma`. Adresa za CV ostaje `nevena.dinic@gmail.com`, odvojena od opšteg kontakta, sa isključenim izlaznim linkom prema postojećoj prezentacionoj postavci.
+- Dve ograničene axe-core provere novih sekcija na 390 i 1440 px nemaju prijavljenih kršenja proveravanih WCAG 2 A/AA, WCAG 2.1 AA i best-practice pravila. Vizuelno pregledani snimci potvrđuju raspored kartica, prelamanje e-mail adrese, tipografiju i paletu; na telefonu su kartice jedna ispod druge.
+- `npm.cmd run build` i `npm.cmd run lint` prolaze; lint ima samo postojeće upozorenje za neiskorišćeni `assert` u `.work/about-learning-shots.mjs`. CMS, slanje prijava i objavljivanje nisu aktivirani. Lokalna provera i izveštaji su u `.work/careers-qa.mjs`, `.work/careers-qa-production.json` i `.work/careers-qa-development.json`.
+
+Pregledi: [računar](previews/team-careers-1440.png) i [telefon](previews/team-careers-390.png).
+
+## Doktori i logopedi — 27. novembar 2026.
+
+- Na `/nas-tim/` su proverene dve medicinske kartice sa nedeljnim posetama pedijatra iz Doma zdravlja Vizim i godišnjim pregledima fizijatara i stomatologa. Prethodni demo profil doktora zamenjen je ovim sadržajem; ostalih 11 portreta i kartica zaposlenih ostaje.
+- Logopedska sekcija sadrži tri nove informativne kartice o pravovremenoj podršci, kreativnom radu sa detetom i saradnji sa roditeljima, iznad postojećih portreta. Izvori su [Doktor](https://www.panoramica.rs/doktor/) i [Logoped u vrtiću](https://www.panoramica.rs/logoped-u-vrticu/).
+- Chromium je proverio statički izvoz sa prefiksom `/vrtic_panoramica` na 360, 390, 768, 1024 i 1440 px i razvojni prikaz na 390 i 1440 px. Nema horizontalnog preliva, elemenata novih sekcija van ekrana ili JavaScript grešaka. Potvrđeni su sadržaj, broj kartica, jedan glavni naslov i odsustvo demo imena i portreta doktora. Novi sadržaj ostaje vidljiv sa uključenim i smanjenim animacijama.
+- Vizuelno su pregledane obe sekcije na 390 i 1440 px. Build prolazi; lint nema greške, uz ranije postojeće upozorenje za neiskorišćeni `assert` u `.work/about-learning-shots.mjs`. Provera i izveštaj su u `.work/team-support-qa.mjs` i `.work/team-support-results.json`.
+
+Pregledi doktora: [računar](previews/team-doctors-1440.png), [telefon](previews/team-doctors-390.png). Pregledi logopeda: [računar](previews/team-speech-1440.png), [telefon](previews/team-speech-390.png).
+
+## PDF sertifikat Eko-škole — 27. novembar 2026.
+
+- Razvojna `/eko-skola/` vraća HTTP 200 i prikazuje „Dokaz o sertifikatu”, sa direktnim PDF linkom, `target="_blank"` i `rel="noopener noreferrer"`. Prethodni naziv linka više nije prisutan na ovoj stranici.
+- PDF vraća HTTP 200 i `application/pdf`; svih 274.405 bajtova odgovara originalnom dostavljenom fajlu. Produkcioni izvoz sadrži isti PDF i link sa prefiksom `/vrtic_panoramica`.
+- `npm.cmd run build` i `npm.cmd run lint` prolaze. Lint prijavljuje samo ranije postojeće upozorenje za neiskorišćeni `assert` u `.work/about-learning-shots.mjs`.
+
+## Objedinjeni plavi panel logopeda — 27. novembar 2026.
+
+- Naslov, uvod i tri tekstualne celine logopeda sada dele jednu svetloplavu površinu. Bele kartice zamenjene su kolonama sa tankim razdelnicima; na telefonu se sadržaj ređa vertikalno. Tekstovi, ikonice i dva portreta su sačuvani.
+- Postojeća Chromium provera ponovljena je za statički izvoz na 360, 390, 768, 1024 i 1440 px i razvoj na 390 i 1440 px. Nema horizontalnog preliva ili JavaScript grešaka; sadržaj je dostupan uz uključene i smanjene animacije. Vizuelno pregledani ažurirani [računar](previews/team-speech-1440.png) i [telefon](previews/team-speech-390.png).
+- Build prolazi. Lint nema greške, uz ranije postojeće upozorenje u `.work/about-learning-shots.mjs`.
+
+## Stavka „Postani deo tima” — 27. novembar 2026.
+
+- Podmeni „O vrtiću” i footer prikazuju novi link odmah ispod „Naš tim”; odredište je `/nas-tim/#postani-deo-naseg-tima`, sekcija „Rastemo i kao tim”. Oznaka aktuelne stranice ostaje samo na „Naš tim”.
+- Chromium provera na 390 i 1440 px u razvoju i produkcionom izvozu sa prefiksom `/vrtic_panoramica` potvrđuje redosled, klik iz druge stranice, navigaciju do sekcije unutar iste stranice, ponovni izbor tasterom Enter i ponovni izbor iz footer-a. Meni se zatvara, sekcija ostaje ispod zaglavlja i nema horizontalnog preliva, JavaScript grešaka ili upozorenja o dupliranim React ključevima.
+- Provereni su i „Nazad na vrh” i običan link „Naš tim”: oba vraćaju na vrh. Build i lint prolaze, uz postojeće lint upozorenje u `.work/about-learning-shots.mjs`. Rezultati: `.work/team-menu-link-results.json`.
+
+## Svetlija hero pozadina — 27. novembar 2026.
+
+- Smanjen je intenzitet oba sloja preliva: centralni sa 68% na 28%, a vertikalni sa 64–80% na 42–64%. Video je vidljiviji; senka oko naslova, eyebrow-a, uvoda i sekundarnog linka podržava čitljivost preko svetlijih kadrova. Tirkizna boja i kontrole sa ikonicama su sačuvane.
+- Vizuelno je pregledano šest prikaza: kadrovi na 0, 4 i 8 sekundi na 390 i 1440 px. Izračunati stilovi potvrđuju novi preliv i senke; nema horizontalnog preliva ni JavaScript grešaka. Osveženi su [računarski](previews/hero-video-1440.png) i [mobilni pregled](previews/hero-video-390.png). Rezultati su u `.work/hero-lighter-qa.json`.
+- Build i lint prolaze, uz postojeće upozorenje za neiskorišćeni `assert` u `.work/about-learning-shots.mjs`. `git diff --check` prolazi.
+
+## Upis, dodatne aktivnosti i humanitarni rad — 28. novembar 2026.
+
+- Produkcioni statički izvoz sa prefiksom `/vrtic_panoramica` proveren je u Chromium-u na 360, 390, 768, 1024 i 1440 px, a razvojni prikaz na 390 i 1440 px. Na obe izmenjene stranice nema horizontalnog preliva, dupliranih ID oznaka, sadržaja izvan ekrana ili JavaScript grešaka. Svih 14 fotografskih celina i tri humanitarna logotipa uspešno se učitavaju.
+- Tastaturom su provereni podmeniji, poslednja pozicija stavke „Upis” u Kutku za roditelje i prelazak na `/upis/`, uključujući zatvaranje mobilnog menija i oznaku aktuelne grupe. Upis više nije na glavnom nivou. Footer ima samo jedan Upis link, a Više od vrtića samo jednu objedinjenu stavku Dodatne aktivnosti umesto noćenja i izleta.
+- FAQ nove stranice otvara se tasterom Enter. Postojeća kartica prespavanjca na početnoj proverena je na 390 i 1440 px: vodi direktno do `/dodatne-aktivnosti/#nocenja-u-vrticu`. Uklonjene adrese noćenja i izleta više nisu generisane niti povezane iz aplikacije. Provera svih 2.425 internih linkova i njihovih odredišnih sekcija u izvozu nema grešaka.
+- Na projektima su provereni SOS Dečija sela Srbija, Čep za hendikep i Budi human, kao i potpuno odsustvo sekcije `#posebni-projekti-i-dogadjaji`. Vizuelno su pregledani humanitarni prikaz i aktivnosti na 390 i 1440 px. Kvadratni prikaz interaktivne sobe čuva ceo izvorni poster bez odsecanja teksta.
+- `npm.cmd run build` prolazi. `npm.cmd run lint` nema grešaka; ostaje ranije postojeće upozorenje za neiskorišćeni `assert` u `.work/about-learning-shots.mjs`. `git diff --check` prolazi. Skripta i rezultati: `.work/additional-activities-qa.mjs` i `.work/additional-activities-results.json`.
+
+Pregledi aktivnosti: [računar](previews/additional-activities-1440.png), [telefon](previews/additional-activities-390.png). Humanitarna sekcija: [računar](previews/charity-1440.png), [telefon](previews/charity-390.png).
+
+## Praćenje naslova humanitarne sekcije — 28. novembar 2026.
+
+- Chromium provera produkcionog izvoza na 360, 390, 750, 751, 768, 1024 i 1440 px i razvoja na 390 i 1440 px potvrđuje da nadnaslov i naslov prate desnu kolonu na širinama iznad 750 px. Ostaju na 110 px od vrha prozora, ispod zaglavlja, i zaustavljaju se tačno na donjoj ivici sadržaja sekcije.
+- Do 750 px naslov se pomera u redovnom toku iznad sadržaja. Nema horizontalnog preliva ni JavaScript grešaka. Prethodna sekcija ostaje bez lepljivog naslova. Vizuelno su pregledani [računar tokom skrolovanja](previews/charity-sticky-1440.png) i [telefon](previews/charity-sticky-390.png). Rezultati: `.work/charity-sticky-results.json`.
+- Build prolazi; lint nema grešaka, uz ranije postojeće upozorenje za neiskorišćeni `assert` u `.work/about-learning-shots.mjs`. `git diff --check` prolazi.
+
+## Slana soba — 28. novembar 2026.
+
+- `/slana-soba/` sada koristi sadržaj sa izvorne stranice: datum otvaranja, opis ambijenta i halogeneratora, igračke, pratnju vaspitača i saglasnost roditelja. Svih šest izvornih fotografija je preuzeto, optimizovano u WebP i prikazano u galeriji. Arhivski raspored nije predstavljen kao aktuelan; nisu preneta zdravstvena obećanja i uputstva o ograničenju unosa vode.
+- Chromium provera statičkog izvoza sa prefiksom `/vrtic_panoramica` na 360, 390, 768, 1024 i 1440 px i razvoja na 390 i 1440 px prolazi. Nema horizontalnog preliva, sadržaja van ekrana, dupliranih ID oznaka ili JavaScript grešaka. Sve fotografije se učitavaju, postoji jedan glavni naslov i četiri funkcionalna FAQ pitanja.
+- Tastaturom su provereni otvaranje fotografije tasterom Enter, kružno listanje strelicama, Tab/Shift+Tab unutar dijaloga, Escape i povratak fokusa na fotografiju. Dugme za sledeću fotografiju i interni link do Kontakt forme rade. Cele portretne i horizontalne fotografije ostaju vidljive u galeriji; uvećanje koristi njihove stvarne dimenzije.
+- Vizuelno su pregledani uvod, fotografija prostora i galerija na telefonu i računaru. `npm.cmd run build` prolazi; `npm.cmd run lint` nema grešaka, uz postojeće upozorenje u `.work/about-learning-shots.mjs`. Skripta i rezultati: `.work/salt-room-qa.mjs` i `.work/salt-room-results.json`. Nema objavljivanja ili CMS povezivanja.
+
+Pregledi: [računar](previews/salt-room-1440.png), [telefon](previews/salt-room-390.png).
+
+## Pet posebnosti i uklanjanje kampova — 28. novembar 2026.
+
+- Zajednički blok na početnoj, stranici o vrtiću i sve četiri stranice programa proveren je u Chromium-u na 360, 390, 768, 1024 i 1440 px. Svuda ima pet kartica redom: CLIL, Eko Škola, Dodatne aktivnosti, Naša biblioteka, Projekti i dogadjaji. Na računaru su raspoređene u dva reda sa dve i tri kartice; na telefonu u jednoj koloni, bez horizontalnog preliva. Fotografije se uspešno učitavaju.
+- Deset provera tasterom Enter na 390 i 1440 px potvrđuje vidljiv fokus i ispravna odredišta svih pet kartica. Dodatne aktivnosti vode na početak objedinjene stranice; postojeće noćenje i ostalih 13 aktivnosti ostaju dostupni. Sekcija izleta nema link za kampove.
+- `/nas-svet/kampovi/` nije u statičkom izvozu i u razvoju vraća HTTP 404. Biblioteka sada koristi zasebnu statičku rutu; stari dinamički šablon i neiskorišćeni uvodni tekstovi uklonjeni su. Sva 29 generisanih HTML dokumenata nemaju sadržaj/linkove kampova ni slova „đ”/„Đ”. Tekstualni materijal za preuzimanje takođe koristi „dj”.
+- Razvojna početna proverena je na 390 i 1440 px. Ukupno su prošle 34 provere rasporeda i 10 provera linkova tastaturom, bez JavaScript grešaka. Vizuelno su pregledani [računar](previews/experiences-1440.png), [telefon](previews/experiences-390.png) i izleti bez dugmeta na [računaru](previews/excursions-without-camps-1440.png) i [telefonu](previews/excursions-without-camps-390.png).
+- `npm.cmd run build` i `git diff --check` prolaze. Lint nema grešaka; ostaje isto ranije postojeće upozorenje za neiskorišćeni `assert` u `.work/about-learning-shots.mjs`. Lokalna skripta i rezultati: `.work/experience-refresh-qa.mjs` i `.work/experience-refresh-results.json`.
+
+## Sekcija „Dobro je da znate” — 28. novembar 2026.
+
+- Naslov i uvod dele levu kolonu, tri pitanja desnu, a dva odvojena tekstualna linka zajednički donji red. Na telefonu se sve celine redjaju vertikalno. Svetle kartice, kružne strelice i tirkizni otvoreni odgovor vizuelno su pregledani u zatvorenom i otvorenom stanju.
+- Chromium provera produkcionog izvoza sa prefiksom `/vrtic_panoramica` na 360, 390, 768, 1024 i 1440 px i razvojnog prikaza na 390 i 1440 px nema horizontalnog preliva, sadržaja van ekrana ili JavaScript grešaka. Sva tri odgovora otvaraju se i zatvaraju tasterom Enter, uz vidljiv fokus. Potvrdjeni su razmaci izmedju linkova, njihova odredišta i prelazak na Kontakt.
+- `npm.cmd run build` prolazi; lint nema grešaka, uz postojeće upozorenje u `.work/about-learning-shots.mjs`. Skripta i rezultati su `.work/activities-faq-review.mjs` i `.work/activities-faq-results.json`.
+
+Pregledi: [računar](previews/activities-faq-1440.png), [telefon](previews/activities-faq-390.png).
+
+## Kuvar sa fotografijama i receptima — 28. novembar 2026.
+
+- Produkcioni statički izvoz proveren je u lokalnom Chromium-u na 360, 390, 768, 1024 i 1440 px. Nadnaslov, naslov i uvod su centrirani; ispod su tri kartice, u jednoj, dve ili tri kolone prema širini ekrana. Na tabletu je poslednja kartica centrirana u drugom redu.
+- Sve tri lokalne WebP fotografije uspešno se učitavaju sa produkcionim prefiksom `/vrtic_panoramica`. Imaju alt opise, rezervisane dimenzije i odloženo učitavanje. Svaka kartica sadrži opis, sastojke i kratku pripremu. Nema horizontalnog preliva, teksta izvan ekrana ili JavaScript grešaka.
+- Vizuelno su pregledani [računar](previews/recipes-1440.png) i [telefon](previews/recipes-390.png). Razvojna stranica `http://localhost:3000/ishrana/` vraća HTTP 200 sa novom sekcijom i sve tri slike. Direktno otvaranje korisničkog pregleda kroz CUA nije bilo dostupno zbog nedostupne native pipe veze; vizuelna provera završena je kroz postojeći lokalni Chromium.
+- `npm.cmd run build` prolazi. `npm.cmd run lint` nema grešaka; ostaje jedno ranije postojeće upozorenje za neiskorišćeni `assert` u `.work/about-learning-shots.mjs`. `git diff --check` prolazi. Rezultati rasporeda: `.work/recipe-layout-results.json`.
+
+## Praćenje naslova sekcije „Ritam dana” — 28. novembar 2026.
+
+- Produkcioni izvoz sa prefiksom `/vrtic_panoramica` proveren je u Chromium-u na 360, 390, 750, 751, 768, 1024 i 1440 px, a razvojni prikaz na 390 i 1440 px. Iznad 750 px nadnaslov i naslov ostaju na 110 px od vrha, ispod zaglavlja, tokom skrolovanja desnog sadržaja i zaustavljaju se tačno na njegovoj donjoj ivici. Do 750 px ostaju u redovnom toku iznad sadržaja.
+- Nema horizontalnog preliva ni JavaScript grešaka; naredna sekcija ostaje bez lepljivog naslova. Pregledi: [računar tokom skrolovanja](previews/day-sticky-1440.png), [telefon](previews/day-sticky-390.png). Rezultati: `.work/day-sticky-results.json`.
+- Build i `git diff --check` prolaze. Lint nema grešaka, uz ranije postojeće upozorenje za neiskorišćeni `assert` u `.work/about-learning-shots.mjs`.
+
+## Objedinjeni Kutak za roditelje i praćenje levog sadržaja — 28. novembar 2026.
+
+- Nova `/kutak-za-roditelje/` objedinjuje adaptaciju, saradnju i podršku roditeljima i edukaciju, tim redom. Sačuvani su tri koraka adaptacije, pet odgovora, savetovalište, radionice, zajedničke aktivnosti, dva postojeća teksta za roditelje, stručne teme i materijal za preuzimanje. Meni i footer imaju link na objedinjenu stranicu i Upis; iz Upisa se dolazi direktno do adaptacije.
+- Sve tri stare stranice su uklonjene iz izvornog koda i produkcionog izvoza. Njihove adrese vraćaju HTTP 404 u razvoju i u lokalnom pregledu statičkog izvoza. Linkovi na nove stranice i njihove fragmente provereni su prema izvezenim fajlovima; materijal `.txt` uspešno se preuzima sa ispravnim produkcionim prefiksom.
+- Produkcioni Chromium pregled na 360, 390, 750, 751, 768, 1024 i 1440 px i razvojni pregled na 390 i 1440 px prolaze bez horizontalnog preliva, sadržaja van ekrana i JavaScript grešaka. Svih pet pitanja otvara se i zatvara tasterom Enter uz vidljiv fokus. Provereni su meni na telefonu i računaru, aktivna stranica, očuvan Upis i link nazad do adaptacije.
+- Iznad 750 px cela leva kolona svake od tri sekcije prati desni sadržaj na 110 px od vrha prozora. Merenjem u sredini i na kraju svake sekcije potvrdjeni su položaj pri skrolovanju i zaustavljanje na donjoj ivici sadržaja. Na 750 px i užim ekranima leva kolona ostaje u redovnom toku. Vizuelno su pregledana sva tri stanja na računaru i mobilni raspored.
+- `npm.cmd run build` prolazi i generiše objedinjenu rutu. Lint nema grešaka; ostaje prethodno upozorenje za neiskorišćeni `assert` u `.work/about-learning-shots.mjs`. Skripta i rezultati su `.work/parents-merged-qa.mjs` i `.work/parents-merged-results.json`. Korisnički pregled kroz CUA nije mogao da se otvori jer native pipe nije dostupan; vizuelna provera završena je kroz postojeći lokalni Chromium. Postojeći razvojni server je zadržan.
+
+Pregledi: [stranica na računaru](previews/parents-merged-1440.png), [stranica na telefonu](previews/parents-merged-390.png), [adaptacija pri skrolovanju](previews/parents-sticky-adaptacija-deteta-1440.png), [saradnja pri skrolovanju](previews/parents-sticky-saradnja-i-podrska-1440.png) i [edukacija pri skrolovanju](previews/parents-sticky-edukacija-1440.png).

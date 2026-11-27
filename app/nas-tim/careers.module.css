@@ -1,0 +1,44 @@
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.4fr);
+  gap: 76px;
+  align-items: center;
+  margin-bottom: 38px;
+}
+
+.intro h2 { font-size: clamp(32px, 3.4vw, 47px); line-height: 1.16; }
+.intro > p { max-width: 620px; line-height: 1.8; }
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.card { padding: 34px; border: 1px solid var(--line); border-radius: 26px; background: var(--cream); }
+.card:nth-child(2) { background: #edf2e6; }
+.cardIcon, .mailIcon { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 18px; color: #09686d; }
+.cardIcon { margin-bottom: 22px; background: #f9dcc5; }
+.card:nth-child(2) .cardIcon { background: #dce9c8; }
+.cardIcon svg { width: 27px; height: 27px; }
+.card h3, .application h3 { font-size: 28px; line-height: 1.2; }
+.list { display: grid; gap: 17px; margin: 25px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: 16px; line-height: 1.7; }
+.list li { display: flex; align-items: flex-start; gap: 12px; }
+.list svg { width: 19px; height: 19px; margin-top: 4px; color: #09686d; }
+.application { position: relative; padding: 32px; border: 1px solid #cbd8c4; border-radius: 26px; background: var(--cream); }
+.mailIcon { float: right; margin: 0 0 15px 18px; background: #ffe6a0; }
+.application > p { margin-top: 16px; font-size: 16px; line-height: 1.75; }
+.email { display: inline-block; max-width: 100%; margin-top: 10px; padding-bottom: 5px; border-bottom: 1px solid currentColor; color: #09686d; font-size: clamp(18px, 2.2vw, 26px); font-weight: 500; line-height: 1.5; overflow-wrap: anywhere; }
+.application .applicationNote { clear: both; margin-top: 25px; padding-top: 21px; border-top: 1px solid var(--line); }
+
+@media (max-width: 1050px) {
+  .intro { grid-template-columns: minmax(0, .85fr) minmax(0, 1.2fr); gap: 40px; }
+  .card { padding: 28px; }
+  .card h3 { font-size: 25px; }
+}
+
+@media (max-width: 750px) {
+  .intro { grid-template-columns: minmax(0, 1fr); gap: 24px; margin-bottom: 30px; }
+  .intro h2 { font-size: 36px; }
+  .intro > p { font-size: 16px; }
+  .cards { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .card { padding: 26px; }
+  .card h3, .application h3 { font-size: 25px; }
+  .list { margin-top: 22px; gap: 15px; }
+  .application { padding: 25px; }
+  .mailIcon { width: 44px; height: 44px; border-radius: 15px; margin-left: 12px; }
+}

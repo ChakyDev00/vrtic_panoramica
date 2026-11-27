@@ -6,7 +6,6 @@ import Image from "../components/site-image";
 import { Icon } from "../components/icons";
 import { PhotoLightbox } from "../components/photo-lightbox";
 import { galleryCategories, galleryLocations, galleryLocationName, learningActivities, type GalleryLocation, type GalleryCategory, type GalleryPhoto } from "../data/gallery";
-import shared from "../components/inner-page.module.css";
 import styles from "./gallery.module.css";
 
 export function GalleryGrid({ photos }: { photos: GalleryPhoto[] }) {
@@ -43,10 +42,9 @@ export function GalleryGrid({ photos }: { photos: GalleryPhoto[] }) {
       <div className={styles.filterSummary} role="status" aria-live="polite" aria-atomic="true"><p className={styles.selection}>{location === "all" ? "Svi objekti" : galleryLocationName(location)}<span aria-hidden="true"> · </span>{filter === "Sve" ? "Svi sadržaji" : filter}</p><p className={styles.count}>Prikazano {filtered.length} od {photos.length} fotografija</p></div>
       </div>
     </section>
-    <div className={styles.demoNote}><span className={shared.demoBadge}>Demo galerija</span><p>Fotografije prostora su iz arhive; raspodela po objektima je demo. Aktivnosti i događaji su ilustrativni primeri, označeni sa „Demo”, do dostavljanja vaših materijala.</p></div>
-    <div id="gallery-results" className={styles.grid}>{filtered.map((photo, index) => <button type="button" className={styles.photo} key={photo.id} data-photo-id={photo.id} data-location={photo.locationId} aria-label={`Uvećaj fotografiju ${index + 1} od ${filtered.length}: ${photo.caption}, ${galleryLocationName(photo.locationId)}${photo.isDemo ? ", demo fotografija" : ""}`} aria-haspopup="dialog" onClick={event => { triggerRef.current = event.currentTarget; setSelected(index); }}>
+    <div id="gallery-results" className={styles.grid}>{filtered.map((photo, index) => <button type="button" className={styles.photo} key={photo.id} data-photo-id={photo.id} data-location={photo.locationId} aria-label={`Uvećaj fotografiju ${index + 1} od ${filtered.length}: ${photo.caption}, ${galleryLocationName(photo.locationId)}`} aria-haspopup="dialog" onClick={event => { triggerRef.current = event.currentTarget; setSelected(index); }}>
       <Image src={photo.src} alt={photo.alt} width={photo.width ?? 1200} height={photo.height ?? 800} style={{ objectPosition: photo.imagePosition }} sizes="(max-width: 600px) 44vw, (max-width: 1000px) 44vw, 380px" />
-      <span className={styles.photoTags}><span>{photo.category}</span>{photo.activityIds?.map(id => <span key={id}>{learningActivities.find(activity => activity.id === id)!.label}</span>)}{photo.isDemo && <span className={styles.demoTag}>Demo</span>}</span><span className={styles.expand}><Icon name="expand" /></span><span className={styles.caption}><span><small>{galleryLocationName(photo.locationId)}</small>{photo.caption}</span><Icon name="arrow" /></span>
+      <span className={styles.photoTags}><span>{photo.category}</span>{photo.activityIds?.map(id => <span key={id}>{learningActivities.find(activity => activity.id === id)!.label}</span>)}</span><span className={styles.expand}><Icon name="expand" /></span><span className={styles.caption}><span><small>{galleryLocationName(photo.locationId)}</small>{photo.caption}</span><Icon name="arrow" /></span>
     </button>)}</div>
     {!filtered.length && <p className={styles.empty}>Fotografije tek stižu. Zavirite ponovo uskoro.</p>}
     <div className={styles.bottom}><span>Fotografije čuvaju trenutke. Priče im daju glas.</span><Link className="text-link" href="/novosti/">Pročitajte naše priče<Icon name="arrow" /></Link></div>

@@ -4,14 +4,13 @@ import { Header } from "./header";
 import { Footer } from "./footer";
 import { ContactCta } from "./contact-cta";
 import { HomeMotion } from "./motion";
-import { Icon, LeafDoodle, SunDoodle } from "./icons";
+import { LeafDoodle, SunDoodle } from "./icons";
 import type { SitePage } from "./site-pages";
 import styles from "./inner-page.module.css";
 
-export function InnerPage({ page, label, children }: { page: Exclude<SitePage, "home" | "contact">; label: string; children: ReactNode }) {
+export function InnerPage({ page, children }: { page: Exclude<SitePage, "home" | "contact">; children: ReactNode }) {
   return <>
-    <a className="skip-link" href="#page-content">Pređi na sadržaj</a>
-    <div id="page-top" className="draft-bar" role="region" aria-label="Status radne verzije"><div className="container"><span><span className="status-dot" />{label} · koncept stranice</span><a href="#page-notes">Demo sadržaj<Icon name="arrow" /></a></div></div>
+    <a className="skip-link" href="#page-content">Predji na sadržaj</a>
     <Header page={page} />
     <main id="page-content" className={styles.page}>
       {children}
@@ -20,6 +19,17 @@ export function InnerPage({ page, label, children }: { page: Exclude<SitePage, "
     <Footer page={page} />
     <HomeMotion />
   </>;
+}
+
+export function InnerPageLoading({ page }: { page: Exclude<SitePage, "home" | "contact"> }) {
+  return <InnerPage page={page}>
+    <section className={styles.intro} aria-busy="true" aria-label="Učitavanje stranice">
+      <div className="container"><div className={styles.heading}>
+        <h1>Učitavanje stranice…</h1>
+        <p role="status">Sadržaj će uskoro biti prikazan.</p>
+      </div></div>
+    </section>
+  </InnerPage>;
 }
 
 export function PageIntro({ label, eyebrow, title, children, parent }: { label: string; eyebrow: string; title: ReactNode; children: ReactNode; parent?: { label: string; href: string } }) {

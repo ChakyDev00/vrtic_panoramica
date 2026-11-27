@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { SamePageScrollReset } from "./components/same-page-scroll-reset";
 import "./globals.css";
 
 const fredoka = localFont({
@@ -27,8 +28,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="sr-Latn" className={fredoka.variable}>
-      <body>{children}</body>
+    <html lang="sr-Latn" className={fredoka.variable} data-scroll-behavior="smooth">
+      <body><SamePageScrollReset />{children}</body>
     </html>
   );
 }

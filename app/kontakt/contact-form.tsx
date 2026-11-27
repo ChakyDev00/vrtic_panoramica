@@ -40,7 +40,7 @@ export function ContactForm() {
       return;
     }
     // This GitHub Pages preview has no mail backend. Never imply a message was sent.
-    setNotice("Slanje poruka još nije uključeno u radnoj verziji. Vaša poruka nije poslata, a uneti podaci su sačuvani u formi.");
+    setNotice("Slanje poruka trenutno nije dostupno. Vaša poruka nije poslata. Molimo vas da nas pozovete.");
     requestAnimationFrame(() => noticeRef.current?.focus());
   }
 
@@ -50,7 +50,7 @@ export function ContactForm() {
   }
 
   return (
-    <form id="kontakt-forma" className={styles.form} method="post" onSubmit={onSubmit} noValidate aria-labelledby="form-title" aria-describedby="form-intro form-preview">
+    <form id="kontakt-forma" className={styles.form} method="post" onSubmit={onSubmit} noValidate aria-labelledby="form-title" aria-describedby="form-intro">
       <span className={styles.formIcon}><Icon name="chat" /></span>
       <h2 id="form-title">Pišite nam<span className="accent-dot">.</span></h2>
       <p id="form-intro" className={styles.formIntro}>Svako veliko poznanstvo počinje malim „zdravo”.</p>
@@ -70,7 +70,7 @@ export function ContactForm() {
       <div className={styles.honeypot} aria-hidden="true"><label htmlFor="contact-website">Ostavite ovo polje prazno</label><input id="contact-website" name="website" type="text" tabIndex={-1} autoComplete="off" /></div>
       <p className={styles.privacy}>Podatke iz forme koristimo za odgovor na vaš upit. Molimo vas da ne šaljete dokumentaciju ili osetljive podatke o detetu.</p>
       <button type="submit" className={`button button-primary ${styles.submit}`}>Pošaljite poruku<Icon name="arrow" /></button>
-      <p id="form-preview" className={styles.previewNote}>Radni prikaz · slanje poruka još nije uključeno.</p>
+
       <noscript><p className={styles.previewNote}>Za proveru unosa u formi uključite JavaScript u svom pregledaču.</p></noscript>
       <p ref={noticeRef} tabIndex={-1} role="status" className={notice ? styles.formNotice : "sr-only"}>{notice}</p>
     </form>

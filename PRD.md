@@ -638,3 +638,167 @@ Ove novije korisnikove odluke imaju prednost u odnosu na ranije predloge:
 - Podstavke su početno skrivene. Klik, Enter ili razmak na „O vrtiću” ili „Život u vrtiću” otvara sve pripadajuće linkove naniže, unutar toka menija. Ponovni klik zatvara grupu; otvaranje druge grupe zatvara prethodnu.
 - Izbor linka ili zatvaranje mobilnog menija sklapa podstavke. Escape prvo zatvara otvorenu grupu i vraća fokus na njen naslov, a zatim zatvara ceo meni i vraća fokus na burger dugme. Aktuelna stranica označena je i na glavnoj stavci i na njenom linku.
 - Prema naknadnoj dizajnerskoj korekciji, podstavke imaju istu krem podlogu kao glavne stavke. Zelena pozadina prikazuje se samo na pritisnutoj podstavci i linku aktuelne stranice, umesto na celoj otvorenoj grupi.
+
+## 37. Hero i šest posebnosti Panoramice — 27. novembar 2026.
+
+- Glavni naslov početne menja se u **„Dobro došli u Vrtić Panoramica”**, a uvodni tekst u **„Naš vrtić pruža sigurno i podsticajno okruženje u kome se dete razvija, uči, istražuje i stvara, kroz savremene programe i bogate aktivnosti.”** Ovo zamenjuje ranije hero tekstove; postojeći stil, ukrasi, fotografije i CTA ostaju.
+- Tri kartice prednosti ispod hero sekcije zamenjuju se novom sekcijom sa tačno šest stavki: **CLIL metoda učenja, Slana soba, Naša biblioteka, Eko-škola, Naši kampovi, Prespavanjac u vrtiću**. Korisnik je dodatno potvrdio da stručni tim ne ulazi u ovu sekciju; njegova detaljna sekcija na stranici o vrtiću ostaje.
+- Svaka stavka ima odgovarajuću fotografiju, naziv, kratak opis i postojeći sekundarni tekstualni link sa strelicom i donjom linijom. Prema naknadnoj korekciji, pozadina svih šest kartica je bela `#FFFFFF`, na svim stranicama gde se pojavljuju. Čuvaju se Fredoka, zaobljenja i postojeći kontejner. Na računaru su dve široke kartice iznad reda sa četiri manje, na tabletu dve kolone i na telefonu jedna.
+- Raniji zajednički tirkizni CLIL/Eko blok uklanja se sa početne, stranice o vrtiću i svih četiri programa. Njegova mesta koriste istu komponentu `ExperienceFeatures`; na početnoj se ona prikazuje samo jednom, neposredno ispod hero sekcije. Samostalni uvodni blokovi detaljnih CLIL i Eko stranica ostaju.
+- CLIL, Eko i slana soba vode na postojeće lokalne stranice. Biblioteka, kampovi i prespavanjac imaju kratke uvodne stranice `/nas-svet/biblioteka/`, `/nas-svet/kampovi/` i `/nas-svet/prespavanjac/`, sa predlogom teksta, fotografijom i linkom ka Kontakt stranici. Konkretni termini, uzrast i organizacioni uslovi se ne izmišljaju.
+- CLIL i slana soba koriste fotografije iz postojeće lokalne arhive. Biblioteka i Eko ponovo koriste odobrene demo fotografije; kampovi i prespavanjac dobijaju dve lokalne Pexels demo fotografije. Sve četiri demo kartice, alt opisi i nove uvodne stranice označavaju taj status. Izvori su u `docs/ASSETS.md`.
+- Statički izvoz, prefiks `/vrtic_panoramica` i prezentaciona postavka kontakta ostaju. Ova izmena ne povezuje CMS i ne objavljuje sajt.
+
+## 38. Video pozadina hero sekcije — 27. novembar 2026.
+
+- Korisnik je dostavio `panoramica-hero-hq.webm` i `panoramica-hero-poster-hq.webp` i zatražio video kao pozadinu hero sekcije. Ovo zamenjuje raniju kompoziciju sa tri preklopljene fotografije.
+- Naslov, uvodni tekst i postojeća dugmad ostaju iznad videa. Tamni preliv, svetao tekst i žuti akcenti čuvaju čitljivost i na svetlim kadrovima. Video popunjava sekciju na svim širinama; talasasti prelaz i ukrasi ostaju.
+- Snimak se automatski ponavlja bez zvuka, uz reprodukciju unutar stranice na telefonu. Dugme u donjem desnom uglu uključuje i isključuje muziku iz videa; zvuk se uključuje samo korisnikovom radnjom. Pored njega je pristupačna kontrola pauze i nastavka.
+- Poster se prikazuje pre reprodukcije i ako video ne može da se učita. Uz sistemski smanjeno kretanje nema automatske reprodukcije; korisnik je može pokrenuti dugmetom. Video se privremeno pauzira kada izađe iz vidljivog dela stranice ili je kartica preglednika skrivena.
+- Oba fajla su lokalna, sa ispravnim produkcionim prefiksom pri statičkom izvozu. Postojeći režim kontakt linkova ostaje; objavljivanje nije zatraženo.
+- Po naknadnom zahtevu pozadina je posvetljena radi boljeg prikaza snimka. Slabiji preliv zadržava blago zatamnjenje iza sadržaja, a tamna senka oko teksta čuva čitljivost. Primarna tirkizna naslova i eyebrow-a i kontrole sa ikonicama ostaju.
+- Po poslednjoj korisnikovoj korekciji od 28. novembra 2026. uklanja se `text-shadow` sa celog sadržaja hero sekcije: naslova, istaknute reči, nadnaslova, uvodnog teksta i sekundarnog linka.
+
+## 39. Nova struktura stranica i navigacije — 27. novembar 2026.
+
+- Potvrđena struktura sa slika: „O vrtiću”, „Život u vrtiću” i „Kutak za roditelje” su podmeniji bez preglednih stranica. Stavke sa ikonicom dokumenta su zasebne stranice; njihove podstavke su sekcije. „Upis” je jedna stranica.
+- Redosled glavnog menija: O vrtiću, **Vaspitno-obrazovni rad** (ranije Programi), Život u vrtiću, Kutak za roditelje, Upis, Kontakt. Vaspitno-obrazovni rad zadržava `/#programi` i postojeće četiri stranice programa. „Pozovite nas” ostaje glavno dugme.
+- O vrtiću: **O nama** (`/o-vrticu/`) — predstavljanje, misija/vizija/vrednosti, sertifikati/priznanja; **Objekti i prostor** (`/objekti/`) — predstavljanje objekata, prostor/opremljenost, kapaciteti/uzrasti; **Naš tim** (`/nas-tim/`) — svi postojeći demo zaposleni po profesijama i poziv budućim saradnicima. Stari `/o-vrticu/#tim` ostaje uvod sa linkom ka timu.
+- Život u vrtiću: **Jedan dan u Panoramici** (`/jedan-dan-u-panoramici/`) — ritam dana, boravak napolju, igra/druženje/stvaralaštvo i proslave; **Ishrana u vrtiću** (`/ishrana/`) — navike, postojeći demo nedeljni jelovnik, Kuvar Panoramice; **Aktuelnosti iz vrtića** zadržavaju `/novosti/` i postojeće pojedinačne objave; **Foto i video galerija** zadržava `/galerija/`, filtere i uvećanje i dodaje dostavljeni video sa ručnim pokretanjem.
+- Kutak za roditelje: **Adaptacija deteta** (`/kutak-za-roditelje/adaptacija-deteta/`) — adaptacija i FAQ; **Saradnja i podrška roditeljima** (`/kutak-za-roditelje/saradnja-i-podrska/`) — porodica, savetovalište, radionice/predavanja i zajedničke aktivnosti; **Edukativni kutak** (`/kutak-za-roditelje/edukativni-kutak/`) — postojeći povezani demo tekstovi, predlozi tema saradnika i demo lista pitanja za preuzimanje. Termini i dostupnost novih usluga se ne pretpostavljaju.
+- `/upis/` ima informacije, uslove/proceduru, dokumentaciju, cenu/subvencije, zakazivanje posete i online prijavu. Dokumentacija, cene, kapaciteti i pravila subvencija ne izmišljaju se. Obe forme su **demo sa proverom unosa**, bez slanja, priloga, trajnog čuvanja, evidencije ili rezervacije. Ispravan unos izričito kaže da ništa nije poslato. Greške su povezane sa poljima i fokus ide na prvo neispravno polje; unos ostaje u formi. Bez JavaScript-a provera je onemogućena.
+- Zadržavaju se postojeći stil, Fredoka, boje, zajednički CTA, prethodni sadržaji i produkcioni prefiks. Footer ponavlja novu strukturu. Meni prelazi na sklopivi prikaz do 1240 px zbog dužih naziva. Novi sadržaj je označen demo predlog, prema odgovoru 3A. Sanity i objavljivanje nisu deo ove faze.
+- Po naknadnoj korisnikovoj korekciji, obe kontrole prikazuju samo ikonice, bez vidljivog teksta. Opisi radnji ostaju dostupni preko pristupačnih naziva i pri pokazivanju mišem.
+- Istaknuta reč „Panoramica” u naslovu i eyebrow koriste primarnu tirkiznu `#25B4BC`, prema poslednjoj korisnikovoj korekciji.
+
+## 40. Više od vrtića — 27. novembar 2026.
+
+- Nova grupa **Više od vrtića** dodaje se između „Život u vrtiću” i „Kutak za roditelje”, bez zasebne pregledne stranice. Desktop i mobilni meni sadrže celu dostavljenu strukturu; footer ponavlja svih sedam stranica.
+- Stranice: **Međunarodna Eko-škola** (`/eko-skola/`), **CLIL metoda** (`/clil/`), **Slana soba** (`/slana-soba/`), **Naša mala biblioteka** (`/nas-svet/biblioteka/`), **Noćenja u vrtiću** (`/nas-svet/prespavanjac/`), **Izleti i ekskurzije** (`/izleti-i-ekskurzije/`) i **Projekti i događaji** (`/projekti-i-dogadjaji/`). Postojeće adrese biblioteke i prespavanjca su sačuvane; kratki uvodi prošireni su u pune stranice sa primerima i pitanjima roditelja.
+- Izleti imaju sekcije `#izleti-i-ekskurzije` i `#posete-kulturnim-ustanovama`. Projekti imaju `#priredbe-i-manifestacije`, `#humanitarne-akcije` i `#posebni-projekti-i-dogadjaji`. Ove sekcije dostupne su iz sadržaja samih stranica; glavni meni prikazuje samo sedam stranica, kao i ostali podmeniji.
+- Slana soba dobija samostalnu tematsku stranicu; kartice posebnosti vode na nju. Postojeća arhivska priča `/novosti/slana-soba/` ostaje dostupna. Stranica kampova i postojeće kartice posebnosti se čuvaju.
+- Nove stranice koriste zajednički dizajn: Fredoka, krem i zelene površine, tirkizni akcenti, zaobljene fotografije i kartice, navigaciju kroz sekcije, završni CTA i footer. Postojeći CLIL i Eko sadržaji su sačuvani.
+- Novi tekstovi i aktivnosti su označeni demo predlozi. Termini, destinacije, uzrasti, troškovi, partneri i rezultati akcija se ne izmišljaju. Fotografije su iz postojeće lokalne arhive i prethodno označenih demo materijala. Slana soba se predstavlja kroz prostor i organizaciju boravka, bez zdravstvenih obećanja.
+- Duži podmeni može da se pomera unutar visine ekrana. Zadržani su otvaranje klikom i tastaturom, sklapanje drugih grupa, Escape, povratak fokusa i oznake aktuelne stranice. Statički izvoz, produkcioni prefiks i prezentaciona postavka kontakt linkova ostaju; CMS i objavljivanje nisu deo ove izmene.
+
+### Korekcija menija nakon pregleda
+
+- „Više od vrtića” koristi potpuno isti prikaz, širinu, razmake i stilove kao ostale grupe. Uklonjen je dodatni nivo linkova ka sekcijama i zasebna obrada ove grupe.
+- Hover podstavki je zelen `#EAF0E2`, uz tamnu tirkiznu `#09686D`, dosledno u svim desktop i mobilnim podmenijima. Krem/žuti hover se uklanja.
+
+## 41. Uklanjanje dugmadi za skok do sekcija — 27. novembar 2026.
+
+- Na korisnikov zahtev uklanjaju se svi redovi zaobljenih dugmadi sa strelicom nadole za skok do sekcija, poput „Ishrana i zdrave navike”, „Nedeljni jelovnik” i „Kuvar Panoramice”. Odluka važi za sve stranice i zamenjuje ranije zahteve za ovu navigaciju kroz sekcije.
+- Uklanjaju se i dugmad istog tipa za izbor objekta na `/objekti/`, zajednička komponenta `SectionNav` i stilovi namenjeni samo ovim dugmadima.
+- Sekcije i njihove postojeće ID oznake ostaju dostupne direktnim linkovima. Sadržaj stranica, glavni meni, tekstualni linkovi, filteri i ostale kontrole zadržavaju svoje funkcije.
+
+## 42. Uklanjanje oznaka radne verzije i potpis agencije — 27. novembar 2026.
+
+- Po korisnikovoj odluci, sa celog sajta uklanjaju se vidljive oznake demo sadržaja i fotografija, napomene za pregled koncepta, gornje statusne trake i footer odeljak „Radna verzija”. Ovo zamenjuje ranije zahteve za prikaz tih oznaka.
+- Oznake se uklanjaju i iz galerije, uvećanih fotografija, kartica, tekstova, metapodataka, pristupačnih opisa i materijala za preuzimanje. Interna evidencija porekla materijala ostaje u projektnim dokumentima.
+- Footer svih stranica dobija potpis „Made by Chaky Agency”; naziv agencije je aktivan link ka `https://chaky.agency`, koji se otvara u novoj kartici, prema korisnikovom naknadnom zahtevu.
+- ID oznake vrha stranica premeštaju se na zaglavlje, pa postojeći povratak na vrh i logo nastavljaju da rade nakon uklanjanja statusnih traka.
+- Obrasci zadržavaju proveru unosa. Uklanjanje demo oznaka ne uključuje slanje poruka ili prijava; ako slanje nije dostupno, poruka posle provere to jasno navodi bez lažne potvrde.
+
+## 43. Otvaranje stranica od vrha — 27. novembar 2026.
+
+- Svaki običan interni link otvara odredišnu stranicu na vrhu, nezavisno od prethodne pozicije ili mesta klika: glavni i mobilni meni, footer, kartice i tekstualni linkovi. Ponovni izbor već otvorene stranice takođe vraća na vrh.
+- Namenski linkovi sa fragmentom (`#programi`, sekcije objekata, sadržaj objava i slično) zadržavaju odlazak do navedene sekcije i postojeći razmak ispod zaglavlja. Povratak na vrh i logo ostaju funkcionalni.
+- Zajednički HTML označava postojeće glatko skrolovanje atributom koji Next.js koristi da ga privremeno isključi pri prelasku između stranica. Ponovni izbor iste stranice i „Nazad na vrh” obrađuje zajednička klijentska komponenta; logo uvek vodi na `/`, a povratak na vrh koristi `#top`. Promena visine lepljivog zaglavlja ne sme ostaviti stranicu pomerenu nakon povratka na vrh.
+
+## 44. Uklanjanje sekcije „Prostor i opremljenost” — 27. novembar 2026.
+
+- Sa stranice `/objekti/` uklanja se cela sekcija „Prostor i opremljenost”: nadnaslov, naslov, fotografija, oba pasusa i link „Zavirite u naše prostore”, prema korisnikovoj slici. Ova odluka zamenjuje raniji zahtev za zasebnu sekciju o prostoru i opremljenosti.
+
+## 45. Poziv budućim članovima tima — 27. novembar 2026.
+
+- Sekcija „Rastemo i kao tim” na `/nas-tim/`, ispod svih zaposlenih, prilagođava sadržaj sa [postojeće stranice Karijera](https://www.panoramica.rs/karijera/). Prikazuje poziv „Postani deo našeg tima”, očekivanja od kandidata i podršku kroz mentorstvo, usavršavanje i timsku saradnju, u dve responzivne kartice.
+- Ispod je „Hajde da se upoznamo”: uputstvo za elektronsku prijavu, kompletan CV, kratak opis iskustva i željene pozicije, kao i naredni korak za odgovarajuće kandidate. Adresa za CV je `nevena.dinic@gmail.com`, prema izvornoj stranici; ne zamenjuje opšti kontakt e-mail ustanove. Za pitanja ostaje interni link ka Kontakt formi.
+- Izvorni konkurs sa rokom 03.07.2024. ne predstavlja se kao otvoren. Datum, ugovor na neodređeno, tačan broj dana odmora i drugi vremenski osetljivi uslovi ne prenose se kao aktuelno obećanje. Mogućnosti i uslovi potvrđuju se prilikom kontakta.
+- Fredoka, postojeća paleta, kontejneri, zaobljenja, svi zaposleni i zajednički završni CTA ostaju. E-mail prati postojeći prezentacioni režim bez izlaznog `href`; nema novog obrasca, slanja prijava, CMS povezivanja ili objavljivanja.
+
+## 46. Misija, vizija i vrednosti prema izvornom sajtu — 27. novembar 2026.
+
+- Sekcija `#misija-vizija-i-vrednosti` na `/o-vrticu/` dobija tekst prilagođen [misiji i viziji sa postojećeg sajta](https://www.panoramica.rs/), prema korisnikovom zahtevu i dostavljenoj slici. Izvor je proveren 27. novembra 2026.
+- Novi naslov je „Sigurnost za odrastanje. Sloboda za istraživanje.” Misija sažima bezbednost i podsticajno okruženje za razvoj potencijala, dok vizija naglašava stalno unapređivanje kvaliteta rada i saradnju sa porodicom i zajednicom.
+- Tri kartice predstavljaju individualni razvoj, uvažavanje različitosti i brigu o prirodi, kao i partnerstvo sa porodicom. Zadržani su raspored sekcije, ikonice i postojeći vizuelni stil.
+
+## 47. Doktori i logopedi prema izvornom sajtu — 27. novembar 2026.
+
+- Sekcija „Doktori” na `/nas-tim/#tim-doktori` prilagođava sadržaj sa [postojeće stranice Doktor](https://www.panoramica.rs/doktor/): nedeljni dolazak stručnog lica pedijatrije u saradnji sa Domom zdravlja Vizim i godišnje specijalističke preglede fizijatara i stomatologa. Dve informativne kartice zamenjuju demo ime i portret doktora, jer izvor ne navodi pojedinačnog lekara.
+- Sekcija „Logopedi” na `/nas-tim/#tim-logopedi` sažima izabrane delove [teksta Logoped u vrtiću](https://www.panoramica.rs/logoped-u-vrticu/): pravovremeno prepoznavanje potrebe za podrškom, kreativne aktivnosti prilagođene detetu i saradnju sa roditeljima kroz razgovor, priče i ohrabrivanje. Postojeći portreti i kartice logopeda ostaju ispod tri kratke informativne celine.
+- Izvori su pregledani 27. novembra 2026. Sačuvani su postojeća paleta, Fredoka, zaobljenja i stabilni fragmenti sekcija. Kartice se prilagođavaju širini ekrana; nema novih fotografija, zavisnosti, CMS povezivanja ili objavljivanja.
+- Po naknadnoj korisnikovoj korekciji, uvod i tri tekstualne celine logopeda objedinjeni su u jedan svetloplavi panel. Zasebne bele površine i okviri uklonjeni su; na računaru sadržaj ostaje u tri kolone sa diskretnim vertikalnim razdelnicima, a na telefonu u jednoj koloni sa horizontalnim razdelnicima. Sav tekst je sačuvan, a portreti logopeda ostaju ispod panela.
+
+## 48. PDF sertifikat Eko-škole — 27. novembar 2026.
+
+- U uvodnom tirkiznom bloku na `/eko-skola/` link „Kako to izgleda u praksi?” menja naziv u „Dokaz o sertifikatu” i otvara dostavljeni `Sertifikat-o-statusu-PU-Panoramica.pdf` u novoj kartici.
+- Originalni PDF čuva se bez izmena u `public/materials/`. Link podržava lokalni prikaz i produkcioni prefiks `/vrtic_panoramica`, uz postojeći žuti tekstualni stil, strelicu i donju liniju.
+
+## 49. Direktan link za buduće članove tima — 27. novembar 2026.
+
+- U podmeniju „O vrtiću”, odmah ispod „Naš tim”, dodaje se „Postani deo tima”. Stavka vodi na `/nas-tim/#postani-deo-naseg-tima`, direktno do postojeće sekcije „Rastemo i kao tim”.
+- Isti link dostupan je u desktop i mobilnom meniju i u footer-u, uz postojeći stil, zatvaranje menija nakon izbora i podršku za produkcioni prefiks.
+- Ponovni izbor istog linka vraća do sekcije i kada adresa već sadrži njen fragment, a posetilac je u međuvremenu skrolovao dalje.
+
+## 50. Uklanjanje video sekcije iz galerije — 27. novembar 2026.
+
+- Sa stranice `/galerija/` uklanja se cela sekcija „Video iz Panoramice”: nadnaslov „Naš svet u pokretu”, naslov, oba pasusa i video plejer, prema korisnikovoj slici. Ova odluka zamenjuje zahtev za zaseban video prikaz u galeriji iz odeljka 39.
+- Fotografije, filteri, uvećavanje i zajednički završni CTA ostaju. Dostavljeni video i njegov poster ostaju u hero sekciji početne stranice.
+
+## 51. Upis, humanitarni rad i objedinjene aktivnosti — 28. novembar 2026.
+
+- „Upis” se uklanja sa glavnog nivoa menija i postaje poslednja podstavka „Kutka za roditelje”, na računaru i telefonu. Footer koristi isti skup podstavki, bez dupliranja upisa.
+- Podmeni „Više od vrtića” zamenjuje „Noćenja u vrtiću” i „Izleti i ekskurzije” jednom stavkom **Dodatne aktivnosti**, na `/dodatne-aktivnosti/`. Odvojena stranica izleta i dinamička stranica prespavanjca uklanjaju se; kartice prespavanjca vode na novu sekciju `#nocenja-u-vrticu`.
+- Nova stranica sadrži 14 zasebnih fotografskih celina: noćenja; izleti i ekskurzije; posete kulturnim ustanovama; Montessori program; ritmika; U svetu pesama; engleski jezik; korektivna gimnastika; Muzikanti; Veseli prstići; ples; Sportić; ekološke aktivnosti; interaktivna soba. Svaka ima fotografiju, sažet opis i ključne informacije. Na dnu su praktična pitanja za porodice i zajednički CTA. Ne vraćaju se ranije uklonjena dugmad za skok do sekcija.
+- Istraženi su [pregled aktivnosti](https://www.panoramica.rs/aktivnosti/), svih pet pojedinačnih programa, [izborne aktivnosti](https://www.panoramica.rs/izborne-aktivnosti/) i njihove četiri pojedinačne stranice, [posete i izleti](https://www.panoramica.rs/posete-i-izleti/) i [ekološke aktivnosti](https://www.panoramica.rs/ekoloske-aktivnost/). Izborne aktivnosti su jasno opisane kao zavisne od interesovanja. Arhivski dani, satnice i učestalost ne predstavljaju se kao važeći raspored; aktuelnu organizaciju potvrđuje tim vrtića.
+- Sekcija `#humanitarne-akcije` na `/projekti-i-dogadjaji/` koristi sadržaj i originalne logotipe sa [izvorne humanitarne stranice](https://www.panoramica.rs/humanitarne-akcije/): bazare za SOS Dečija sela Srbija, prikupljanje plastičnih čepova u akciji „Čep za hendikep” i podršku fondaciji „Budi human”.
+- Cela sekcija `#posebni-projekti-i-dogadjaji` sa korisnikove prve slike uklanja se, zajedno sa naslovom, fotografijom, karticama i linkovima. Priredbe i humanitarna sekcija ostaju.
+- Novi izvorni vizuelni materijali čuvaju se lokalno kao optimizovani WebP, sa poreklom u `docs/ASSETS.md`. Postojeće fotografije noćenja, izleta i kulturnih poseta ostaju ilustracije. Zadržani su vizuelni sistem, statički izvoz, produkcioni prefiks i postojeći režim kontakta. Objavljivanje nije zatraženo.
+
+## 52. Praćenje naslova humanitarne sekcije pri skrolovanju — 28. novembar 2026.
+
+- Levi nadnaslov „Pažnja koja se širi” i naslov „Humanitarne akcije” na `/projekti-i-dogadjaji/` prate desni sadržaj pri skrolovanju, uz razmak ispod zaglavlja, i zaustavljaju se na donjoj ivici sadržaja sekcije.
+- Praćenje je uključeno samo za ovu sekciju u rasporedu sa dve kolone. Do širine 750 px naslov ostaje u redovnom toku iznad sadržaja.
+
+## 53. Pet posebnosti i uklanjanje kampova — 28. novembar 2026.
+
+- Uklanjaju se link „Upoznajte i naše kampove” iz sekcije izleta na `/dodatne-aktivnosti/` i cela stranica `/nas-svet/kampovi/`. Ruta se više ne generiše i nijedan link aplikacije ne vodi na nju. Ovo zamenjuje prethodne odluke o čuvanju kampova.
+- Zajednička sekcija posebnosti na početnoj, stranici o vrtiću i sve četiri stranice programa ima tačno pet kartica ovim redom: **CLIL, Eko Škola, Dodatne aktivnosti, Naša biblioteka, Projekti i dogadjaji**. Slana soba, kampovi i prespavanjac uklanjaju se iz ovog bloka. Slana soba ostaje zasebna stranica u navigaciji.
+- Dodatne aktivnosti vode na početak `/dodatne-aktivnosti/`, sa svim postojećim aktivnostima i noćenjima; projekti vode na `/projekti-i-dogadjaji/`. Koriste se postojeće lokalne fotografije kreativnih aktivnosti i proslave.
+- Na računaru su dve široke kartice u prvom i tri ravnomerne kartice u drugom redu. Na tabletu ostaju dve kolone, a na telefonu jedna. Zadržani su bela podloga, Fredoka, boje, fotografije, zaobljenja i tekstualni linkovi.
+- Svuda u tekstu sajta „đ” se zamenjuje sa „dj”, a „Đ” sa „Dj”, uključujući naslove, navigaciju, footer, tekstove, metapodatke, alt opise i tekstualni materijal za preuzimanje. Ostala slova srpske latinice ostaju. Originalni dostavljeni PDF i slikovni materijali ne menjaju se.
+- Statički izvoz, produkcioni prefiks i postojeći režim kontakta ostaju; objavljivanje nije zatraženo.
+
+## 54. Dorada sekcije „Dobro je da znate” — 28. novembar 2026.
+
+- Sekcija `#dogovor-sa-porodicom` na `/dodatne-aktivnosti/` dobija uravnotežen raspored: nadnaslov, naslov i objašnjenje levo, a tri česta pitanja desno. Na telefonu se celine redjaju vertikalno.
+- Pitanja imaju svetlu podlogu, zaobljene uglove i kružni indikator otvaranja. Otvoren odgovor je dodatno istaknut tirkiznim okvirom i naslovom; izvorni `details`/`summary` elementi čuvaju rad tastaturom.
+- Dva postojeća linka prikazuju se u zasebnom redu ispod sadržaja, sa dovoljnim razmakom i strelicama uz desnu ivicu. Na telefonu su jedan ispod drugog. Tekstovi, odredišta, Fredoka i postojeća paleta su sačuvani; stilovi su ograničeni na ovu sekciju.
+
+## 55. Kuvar sa fotografijama i kratkim receptima — 28. novembar 2026.
+
+- Sekcija `#kuvar-panoramice` na `/ishrana/` ima centriran nadnaslov, naslov „Kuvar Panoramice” i kratak uvod. Ispod su tačno tri kartice: proja sa sirom, šarena čorba od povrća i voćni kolač sa jabukama.
+- Svaka kartica prikazuje fotografiju jela, naziv, kratak opis, sastojke sa količinama i sažetu pripremu. Recepti su porodične ideje; ne predstavljaju potvrdjene recepte kuhinje ustanove.
+- Na računaru su tri kolone, na tabletu dve uz treću karticu centriranu u sledećem redu, a na telefonu jedna. Fotografije imaju odnos 3:2, smislene alt opise i odloženo učitavanje.
+- Tri ilustrativne fotografije generisane su ugrađenim `image_gen` alatom i čuvaju se lokalno kao WebP u `public/images/recipes/`. Poreklo i upotrebljeni promptovi evidentirani su u `docs/ASSETS.md` i `docs/recipe-image-prompts.md`. Postojeći vizuelni sistem i produkcioni prefiks ostaju; objavljivanje nije zatraženo.
+
+## 56. Praćenje naslova sekcije „Ritam dana” — 28. novembar 2026.
+
+- Nadnaslov „Poznati koraci, nova iskustva” i naslov „Ritam dana” na `/jedan-dan-u-panoramici/#ritam-dana` prate skrolovanje desnog sadržaja, sa razmakom od 110 px od vrha prozora, ispod zaglavlja. Zaustavljaju se na donjoj ivici desne kolone.
+- Koristi se postojeće ponašanje `stickyLead` samo za ovu sekciju stranice. Do širine 750 px nadnaslov i naslov ostaju u redovnom toku iznad sadržaja.
+
+## 57. Slana soba prema izvornom sajtu — 28. novembar 2026.
+
+- Stranica `/slana-soba/` popunjava se prilagodjenim tekstovima i sa svih šest fotografija sa [postojeće stranice Slana soba](https://www.panoramica.rs/slana-soba/), prema korisnikovom zahtevu. Kratak generički prikaz zamenjuju predstavljanje sobe, ambijent i oprema, igra i druženje, organizacija boravka, galerija i četiri pitanja roditelja.
+- Koriste se izvorni datum otvaranja, zidovi od kamene soli, halogenerator, osvetljenje i dečji motivi, igračke, pratnja vaspitača i potpisana saglasnost roditelja. Aktuelni raspored i trajanje potvrdjuje tim; arhivske satnice i ciklusi nisu predstavljeni kao važeći. U skladu sa odeljkom 40 ne prenose se zdravstvena obećanja ili izvorna uputstva o unosu vode.
+- Fotografije su lokalni optimizovani WebP materijali, sa poreklom u `docs/ASSETS.md`. Galerija omogućava uvećavanje, kružno listanje dugmadima i strelicama, zatvaranje tasterom Escape i povratak fokusa. Čuvaju se cele fotografije, bez odsecanja portretnih kadrova u galeriji.
+- Ostaju zajednički dizajn, Fredoka, srpska latinica sa „dj”, navigacija, završni CTA, postojeći režim kontakta, statički izvoz i produkcioni prefiks. Stranica biblioteke i arhivska novost o slanoj sobi ostaju dostupne. Objavljivanje i CMS povezivanje nisu deo ove izmene.
+
+## 58. Objedinjeni Kutak za roditelje — 28. novembar 2026.
+
+- Tri stranice iz roditeljskog podmenija objedinjuju se u jednu `/kutak-za-roditelje/`, sa naslovom **Kutak za roditelje**. Redosled glavnih sekcija je: **Adaptacija deteta**, **Saradnja i podrška roditeljima**, **Edukacija za roditelje**.
+- Zadržavaju se najvažnije informacije: individualno dogovaranje adaptacije, tri koraka i pet čestih pitanja; svakodnevna razmena, individualni razgovori, savetovalište, radionice/predavanja i zajedničke aktivnosti; postojeći povezani tekstovi za roditelje, teme za stručni razgovor i lista pitanja za prvi susret za preuzimanje.
+- Tri prethodne rute `/kutak-za-roditelje/adaptacija-deteta/`, `/kutak-za-roditelje/saradnja-i-podrska/` i `/kutak-za-roditelje/edukativni-kutak/` uklanjaju se iz aplikacije i statičkog izvoza. Njihove stavke menija i footera zamenjuje link na objedinjeni Kutak; Upis ostaje poslednja podstavka. Link o adaptaciji sa Upisa vodi na novu sekciju `#adaptacija-deteta`.
+- Zadržani su zajednički dizajn, fotografije iz lokalne arhive, Fredoka, srpska latinica sa „dj”, FAQ sa radom tastaturom, završni CTA, statički izvoz, produkcioni prefiks i postojeći režim kontakta. CMS povezivanje i objavljivanje nisu deo izmene.
+- Po naknadnoj korisnikovoj korekciji, levi sadržaj sve tri sekcije (nadnaslov, naslov i fotografija kada postoji) prati desnu kolonu pri skrolovanju, sa razmakom od 110 px ispod vrha prozora, i zaustavlja se na kraju svoje sekcije. Koristi se zajednički `stickyLead`; do širine 750 px sadržaj ostaje u redovnom toku iznad teksta.
