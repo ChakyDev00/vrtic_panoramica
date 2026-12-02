@@ -37,6 +37,9 @@ jobs:
 
       - name: Build static site
         run: npm run build
+        env:
+          DEPLOY_TARGET: pages
+          CONTENT_SOURCE: demo
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

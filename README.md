@@ -1,5 +1,15 @@
 # Vrtić Panoramica
 
+## Sanity CMS — aktuelna integracija
+
+Sajt je povezan sa Sanity projektom `l5bwhvuy`, dataset `production`. [Sanity Studio](https://panoramica-l5bwhvuy.sanity.studio/) obuhvata fotografije (uključujući CLIL/Eko i izbor početne), novosti/blog, zaposlene, nedeljni jelovnik i **Panoramica kuvar**. Njegov kod je u `studio/`. Sajt čita samo objavljene dokumente. Prvobitni uvoz je uneo 31 nacrt; dodatna tri recepta unose se komandom `npm run studio:seed:recipes`. Lokalni primeri se ne vraćaju automatski kada je CMS prazan.
+
+Razvoj: `npm run dev` i u drugom terminalu `npm run studio:dev`. Instalacija Studija: `npm --prefix studio ci`. Serverski build: `npm run build:server`, zatim `npm start`; na Vercelu to podešava `vercel.json`. Postojeći `npm run build` i GitHub Pages workflow zadržavaju lokalni prezentacioni sadržaj i prefiks `/vrtic_panoramica`.
+
+Detaljna konfiguracija, rad urednika, uvoz, CORS, webhook, hosting i provere: [docs/SANITY.md](docs/SANITY.md). `.env.example` sadrži primere promenljivih; token nije potreban za javno čitanje. Slanje formulara i javno lansiranje ostaju zasebni koraci. Opisi prethodnih faza ispod predstavljaju istoriju razvoja; navodi da CMS još nije uveden zamenjeni su ovim odeljkom.
+
+U serverskoj verziji i na Vercelu `/studio` služi kao ulaz koji preusmerava na objavljeni Sanity Studio, uz očuvanje unutrašnjih putanja. Kada se poveže konačni domen, klijent može koristiti `https://www.panoramica.rs/studio`. GitHub Pages koristi direktnu Sanity adresu.
+
 Radna verzija sajta Panoramice, izrađena u postojećem Next.js projektu prema `PRD.md` i naknadnim korisnikovim odlukama: početna, Naš mali svet, Naša dva objekta, Ishrana, Eko-škola, CLIL način rada, Kontakt i četiri stranice programa.
 
 Po korisnikovoj korekciji od 27. novembra, javni prikaz nema oznake demo sadržaja, statusne trake ili footer napomene o radnoj verziji. Footer sadrži potpis „Made by Chaky Agency”, sa aktivnim linkom na [sajt agencije](https://chaky.agency). Podaci i poreklo fotografija i dalje se dokumentuju interno; uklanjanje oznaka ne aktivira slanje obrazaca ili CMS.
@@ -89,7 +99,7 @@ Portreti tima su lokalni WebP u `public/images/team-demo/`. Polje `photo` u `app
 
 Grupa menija i footera sadrži međunarodnu Eko-školu, CLIL metodu, slanu sobu, malu biblioteku, dodatne aktivnosti i projekte. Navigacija je u `app/components/site-pages.ts` i prikazuje samo stranice, istim stilom kao ostale grupe. Upis je poslednja podstavka Kutka za roditelje. Svi podmeniji imaju isti zeleni hover.
 
-`/slana-soba/` i biblioteka koriste zajednički prikaz `MoreExperiencePage`; sadržaj je u `app/data/more-experiences.ts`. `/dodatne-aktivnosti/` objedinjuje noćenja, izlete i posete sa svim istraženim dodatnim i izbornim programima, ekološkim aktivnostima i interaktivnom sobom. Svaka od 14 celina ima fotografiju, opis i ključne informacije; podaci su u `app/data/additional-activities.ts`. Odvojene stranice `/izleti-i-ekskurzije/` i `/nas-svet/prespavanjac/` uklonjene su, a zajednička kartica Dodatne aktivnosti vodi na početak objedinjene stranice. `/projekti-i-dogadjaji/` zadržava priredbe i dobija konkretan humanitarni sadržaj za SOS Dečija sela, Čep za hendikep i Budi human; sekcija „Posebni projekti i događaji” uklonjena je. Izvori tekstova i lokalnih WebP materijala evidentirani su u `docs/ASSETS.md`. Aktuelne termine i uslove programa potvrđuje vrtić.
+`/slana-soba/` i biblioteka koriste zajednički prikaz `MoreExperiencePage`; sadržaj je u `app/data/more-experiences.ts`. `/dodatne-aktivnosti/` sada prvo prikazuje pet redovnih aktivnosti (engleski po CLIL metodi, ritmika, muzičke radionice, korektivna gimnastika, emocionalni razvoj), zatim tri dodatne/izborne (Veseli prstići, Sportić, folklor). Šest opisa i učestalost radionica preneti su sa korisnikovih slika od 2. decembra. Noćenja, izleti, kulturne posete, Montessori, ekološke aktivnosti i interaktivna soba ostaju ispod, u celini „Druženja i istraživanje”. Podaci su u `app/data/additional-activities.ts`. Odvojene stranice `/izleti-i-ekskurzije/` i `/nas-svet/prespavanjac/` uklonjene su, a zajednička kartica Dodatne aktivnosti vodi na početak objedinjene stranice. `/projekti-i-dogadjaji/` zadržava priredbe i dobija konkretan humanitarni sadržaj za SOS Dečija sela, Čep za hendikep i Budi human; sekcija „Posebni projekti i događaji” uklonjena je. Izvori arhivskih tekstova i lokalnih WebP materijala evidentirani su u `docs/ASSETS.md`.
 
 Po korekciji od 27. novembra, sa svih stranica uklonjena su zaobljena dugmad sa strelicom nadole za skok do sekcija, uključujući izbor objekta. Sekcije zadržavaju svoje ID oznake i podršku za direktne linkove.
 
@@ -99,6 +109,7 @@ Po korekciji od 27. novembra, sa svih stranica uklonjena su zaobljena dugmad sa 
 - Fotografije prostora, kuhinje i tri arhivske objave preuzete su sa postojećeg sajta. Izvori su evidentirani u `docs/ASSETS.md`.
 - Hero koristi dostavljeni video `public/videos/panoramica-hero-hq.webm` i poster `public/images/panoramica-hero-poster-hq.webp`. Komponenta `HeroVideo` pokreće tihu petlju i nudi pauzu i uključivanje/isključivanje zvuka u donjem desnom uglu. Uz smanjeno kretanje ostaje poster do korisnikovog pokretanja. Reprodukcija se pauzira van vidljivog dela stranice i u skrivenoj kartici preglednika; putanje podržavaju produkcioni prefiks.
 - Pripadnost fotografija pojedinačnim objektima, konačni kontakt podaci, nazivi i uzrasti programa čekaju potvrdu pre lansiranja. Privremeno zajednička adresa oba objekta potvrđena je za ovaj prikaz.
+- Sekcija „Veliki svet počinje malim koracima” koristi novu montažu `public/videos/panoramica-about-tour.mp4` iz dva dostavljena originala: 15,3 sekunde, šest kadrova, blagi prelazi i kadar 576 × 640 koji čuva izvornu širinu. Zaobljeni okvir i zasebne kontrole ostaju; poster je `panoramica-about-tour-poster.webp`. Ponovljiva montaža je u `scripts/build-about-video.mjs`, a izvori i podešavanja u `docs/ASSETS.md`.
 - Predlozi kratkih tekstova i kreativnih naslova programa služe za pregled; nisu predstavljeni kao odobreni zvanični nazivi grupa.
 
 ## Provere interakcija

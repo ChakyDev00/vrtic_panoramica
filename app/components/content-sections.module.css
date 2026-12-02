@@ -1,6 +1,6 @@
 
 .contentSplit { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.4fr); gap: 76px; align-items: start; }
-.sectionLead h2 { font-size: clamp(32px, 3.4vw, 47px); line-height: 1.16; overflow-wrap: anywhere; }
+.sectionLead h2, .sectionLead h3 { font-size: clamp(32px, 3.4vw, 47px); line-height: 1.16; overflow-wrap: anywhere; }
 .prose { min-width: 0; }
 .prose > p { line-height: 1.8; }
 .prose > * + * { margin-top: 24px; }
@@ -28,13 +28,10 @@
 .steps p { font-size: 16px; line-height: 1.75; }
 .download { display: inline-flex; align-items: center; gap: 14px; padding: 15px 20px; border: 1px solid #b3c4ac; border-radius: 15px; background: var(--cream); font-weight: 500; }
 .download:hover { background: #eaf0e2; }
-@media (min-width: 751px) {
-  .stickyLead { position: sticky; top: 110px; align-self: start; }
-}
 @media (max-width: 1050px) { .contentSplit { gap: 40px; grid-template-columns: minmax(0, .85fr) minmax(0, 1.2fr); } }
 @media (max-width: 750px) {
   .contentSplit { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-  .sectionLead h2 { max-width: 600px; font-size: 36px; }
+  .sectionLead h2, .sectionLead h3 { max-width: 600px; font-size: 36px; }
   .sectionPhoto { margin-top: 25px; }
   .sectionPhoto img { height: 260px; }
   .prose > p, .prose li { font-size: 16px; }

@@ -1,3 +1,4 @@
+import follow from "../components/scroll-follow.module.css";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "../components/site-image";
@@ -5,7 +6,7 @@ import { InnerPage, PageIntro, Underline } from "../components/inner-page";
 import { Icon, type IconName } from "../components/icons";
 import { ProgramArt } from "../components/program-art";
 import { ActivityGallery } from "../components/activity-gallery";
-import { getActivityPhotos } from "../data/gallery";
+import { getGalleryContent } from "../../lib/sanity/content";
 import shared from "../components/inner-page.module.css";
 import styles from "../components/learning-page.module.css";
 import eco from "./eco-school.module.css";
@@ -45,7 +46,8 @@ const questions = [
   { question: "Kako porodica može da se uključi?", answer: "Počnite od malih zajedničkih trenutaka: primetite biljku u šetnji, brinite o jednoj saksiji ili pronadjite novu upotrebu za kutiju. Pitajte dete šta je otkrilo i saslušajte njegovu ideju. Tako se radoznalost iz vrtića nastavlja kod kuće, bez pritiska da svaka aktivnost mora da ima veliki rezultat." },
 ];
 
-export default function EcoSchoolPage() {
+export default async function EcoSchoolPage() {
+  const { data: gallery } = await getGalleryContent();
   return <InnerPage page="eco">
     <PageIntro label="Naša Eko-škola" parent={{ label: "Naš mali svet", href: "/o-vrticu/" }} eyebrow="Male navike, velika promena" title={<>Mali koraci.<br /><Underline>Za zeleniji svet</Underline></>}>Briga o prirodi počinje radoznalošću i malim dobrim navikama.<br className="desktop-break" /> U Panoramici ih upoznajemo kroz igru, istraživanje i zajedništvo.</PageIntro>
 
@@ -55,7 +57,7 @@ export default function EcoSchoolPage() {
     </div></div></section>
 
     <section id="kako-funkcionise" className={`${shared.section} ${shared.sage}`} aria-labelledby="how-eco-works-title"><div className={`container ${styles.processLayout}`}>
-      <div className={shared.copy} data-reveal><span className="eyebrow">Od pitanja do male promene</span><h2 id="how-eco-works-title">Velika briga o svetu<br />počinje malim korakom<span className="accent-dot">.</span></h2><p>Polazimo od dečjih pitanja i onoga što možemo da doživimo. Istraživanje povezujemo sa postupkom koji dete razume i u kome može da učestvuje.</p><p>Ovako može da izgleda jedna eko-aktivnost, uz podršku vaspitača i prilagodjavanje interesovanjima grupe.</p></div>
+      <div className={`${shared.copy} ${follow.wideLead}`} data-reveal><span className="eyebrow">Od pitanja do male promene</span><h2 id="how-eco-works-title">Velika briga o svetu<br />počinje malim korakom<span className="accent-dot">.</span></h2><p>Polazimo od dečjih pitanja i onoga što možemo da doživimo. Istraživanje povezujemo sa postupkom koji dete razume i u kome može da učestvuje.</p><p>Ovako može da izgleda jedna eko-aktivnost, uz podršku vaspitača i prilagodjavanje interesovanjima grupe.</p></div>
       <ol className={styles.steps}>{steps.map((step, index) => <li key={step.title} data-reveal><span className={styles.stepNumber} aria-hidden="true">0{index + 1}</span><div><h3>{step.title}</h3><p>{step.text}</p></div></li>)}</ol>
     </div></section>
 
@@ -70,10 +72,10 @@ export default function EcoSchoolPage() {
       <div className={styles.exampleGrid}>{examples.map(example => <article className={styles.exampleCard} key={example.title} data-reveal><div className={styles.exampleArt}><ProgramArt kind={example.art} /></div><h3>{example.title}</h3><p>{example.content}</p><span className={styles.phraseLabel}>Pitanje koje nas vodi</span><p className={styles.phrase}>{example.prompt}</p><p className={styles.exampleLearning}><Icon name="leaf" />{example.learning}</p></article>)}</div>
     </div></section>
 
-    <ActivityGallery title="Eko-aktivnosti u slikama" description="Sadnja, istraživanje prirode i male navike za zeleniji svet. Zavirite u primere aktivnosti koje približavaju brigu o okruženju." photos={getActivityPhotos("eko-skola")} />
+    <ActivityGallery title="Eko-aktivnosti u slikama" description="Sadnja, istraživanje prirode i male navike za zeleniji svet. Zavirite u primere aktivnosti koje približavaju brigu o okruženju." photos={gallery.photos.filter(photo => photo.activityIds?.includes("eko-skola"))} />
 
     <section id="pitanja" className={`${shared.section} ${shared.sage}`} aria-labelledby="eco-questions-title"><div className={`container ${styles.faqLayout}`}>
-      <div className={shared.copy} data-reveal><span className="eyebrow">Za roditelje</span><h2 id="eco-questions-title">Mala pitanja,<br />važni odgovori<span className="accent-dot">.</span></h2><p>Briga o prirodi lepša je kada je delimo. Tu smo za pitanja o pristupu i malim navikama koje putuju i sa nama kući.</p><Link href="/kontakt/" className="text-link">Razgovarajte sa nama<Icon name="arrow" /></Link></div>
+      <div className={`${shared.copy} ${follow.wideLead}`} data-reveal><span className="eyebrow">Za roditelje</span><h2 id="eco-questions-title">Mala pitanja,<br />važni odgovori<span className="accent-dot">.</span></h2><p>Briga o prirodi lepša je kada je delimo. Tu smo za pitanja o pristupu i malim navikama koje putuju i sa nama kući.</p><Link href="/kontakt/" className="text-link">Razgovarajte sa nama<Icon name="arrow" /></Link></div>
       <div className={styles.questions}>{questions.map(item => <details className={styles.question} key={item.question} data-reveal><summary>{item.question}<Icon name="chevron" /></summary><p>{item.answer}</p></details>)}</div>
     </div></section>
   </InnerPage>;

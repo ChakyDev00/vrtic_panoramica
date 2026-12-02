@@ -2,7 +2,7 @@ export const experiences = [
   {
     id: "clil",
     title: "CLIL metoda učenja",
-    description: "Engleski jezik povezujemo sa igrom, istraživanjem i svakodnevnim aktivnostima.",
+    description: "Za decu od 4 do 6 godina: engleski učimo kroz igru, istraživanje i svakodnevne situacije, uz razumevanje i praktičnu upotrebu.",
     image: "/images/panoramica/news-adaptation.webp",
     imageAlt: "Dečje ruke istražuju šarena slova na tirkiznoj podlozi",
     href: "/clil/",
@@ -32,12 +32,12 @@ export const experiences = [
   {
     id: "biblioteka",
     title: "Naša biblioteka",
-    description: "Listamo, slušamo i maštamo. Uz knjige otkrivamo nove svetove i radost zajedničkog čitanja.",
-    image: "/images/gallery-demo/storytime.webp",
-    imageAlt: "Zajedničko čitanje knjige sa decom",
+    description: "U oba objekta naša mala biblioteka raste sa decom. Biramo i pozajmljujemo knjige za čitanje sa roditeljima, darujemo nove naslove i učimo da ih čuvamo.",
+    image: "/images/library/biblioteka-1.webp",
+    imageAlt: "Polica naše male biblioteke sa dečjim knjigama i slikovnicama",
     href: "/nas-svet/biblioteka/",
     color: "yellow",
-    isDemo: true,
+    isDemo: false,
   },
   {
     id: "projekti-i-dogadjaji",

@@ -1,3 +1,22 @@
+.groupHeader {
+  padding-block: 64px;
+  border-block: 1px solid var(--line);
+  background: var(--cream);
+  text-align: center;
+}
+
+.groupHeader h2 {
+  font-size: clamp(36px, 4vw, 54px);
+  line-height: 1.16;
+  text-wrap: balance;
+}
+
+.groupHeader p {
+  max-width: 740px;
+  margin: 22px auto 0;
+  line-height: 1.8;
+}
+
 .practicalLayout {
   display: grid;
   grid-template-columns: minmax(0, .85fr) minmax(0, 1.4fr);
@@ -50,7 +69,7 @@
 .questions details > p { max-width: 58ch; }
 
 .practicalLinks {
-  grid-column: 1 / -1;
+  margin-top: 36px;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 40px;
@@ -74,12 +93,14 @@
 }
 
 @media (max-width: 750px) {
+  .groupHeader { padding-block: 44px; }
+  .groupHeader p { margin-top: 18px; font-size: 16px; }
   .practicalLayout { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .practicalIntro h2 { font-size: 36px; }
   .practicalIntro p { max-width: 600px; margin-top: 20px; font-size: 16px; line-height: 1.75; }
   .questions details { padding-inline: 20px; border-radius: 18px; }
   .questions summary { min-height: 84px; gap: 16px; padding-block: 20px; font-size: 17px; }
   .questions summary svg { width: 30px; height: 30px; padding: 6px; }
-  .practicalLinks { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .practicalLinks { grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 28px; }
   .practicalLinks > a { min-height: 54px; font-size: 16px; }
 }

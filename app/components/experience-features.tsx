@@ -14,7 +14,7 @@ export function ExperienceFeatures({ home = false }: { home?: boolean }) {
       </div>
       <div className={styles.grid}>
         {experiences.map((experience, index) => <article id={experience.id} className={`${styles.card} ${styles[experience.color]}${index < 2 ? ` ${styles.featured}` : ""}`} key={experience.id} aria-labelledby={`${experience.id}-title`} data-reveal>
-          <div className={styles.photo}>
+          <div className={`${styles.photo}${experience.id === "biblioteka" ? ` ${styles.libraryPhoto}` : ""}`}>
             <Image src={experience.image} alt={experience.imageAlt} fill sizes="(max-width: 600px) 90vw, (max-width: 960px) 45vw, 300px" />
             {experience.id === "eko-skola" && <span className={styles.ecoLogo}><Image src="/images/eco-schools-logo.png" alt="Eco-Schools" width={500} height={500} sizes="64px" /></span>}
           </div>

@@ -1,5 +1,34 @@
 # Materijali početne stranice
 
+## Fotografije na stranici objekata — 2. decembar 2026.
+
+Prema novim korisnikovim prilozima, `/objekti/` ponovo koristi svih osam fotografija prostora iz zajedničkog lokalnog `galleryPhotos` skupa: `gallery-1`, `gallery-9`, `gallery-4`, `gallery-8`, `gallery-5`, `room-2`, `gallery-7` i `gallery-6`. Poreklo iz stare galerije evidentirano je ispod. Fotografije kuhinje i doktorske sobe nisu uključene. Postojeća ilustrativna raspodela po objektima nije menjana niti predstavlja novu potvrdu pripadnosti; klijent je finalno proverava pre objave. Nisu preuzimani novi materijali. Najavljene fotografije i klipovi tima iz priloga nisu dostavljeni ovom izmenom.
+
+## Montaža za predstavljanje vrtića — 2. decembar 2026.
+
+Na korisnikov zahtev video u sekciji „Veliki svet počinje malim koracima” ponovo je montiran direktno iz dostavljenih `WhatsApp Video 2026-11-26 at 15.11.11.mp4` i `WhatsApp Video 2026-11-26 at 15.14.03.mp4`. Oba izvora imaju 576 × 1024 px i 30 fps. Nova montaža koristi punu izvornu širinu i kadar 576 × 640, bez prethodnog pretvaranja u široki video i dodatnog gubitka detalja pri popunjavanju okvira. Nije dodavana veštačka HD rezolucija.
+
+- `public/videos/panoramica-about-tour.mp4`: H.264 High/Level 3.1, 576 × 640, 30 fps, AAC 128 kb/s, 15,3 sekunde, 4.913.602 bajta. CRF 18, preset `slow`, `yuv420p`, `+faststart`; blaga korekcija kontrasta, boje i oštrine.
+- Šest kadrova iz oba izvora ima prelaze od 0,3 sekunde, uključujući povratak na početni kadar radi neprekidne petlje. Iz drugog snimka sačuvan je jedan kontinuirani deo originalnog zvuka, sa tihim početkom i krajem; reprodukcija na sajtu ostaje početno bez zvuka.
+- `public/images/panoramica-about-tour-poster.webp`: kadar iz nove montaže, 576 × 640, 53.632 bajta. Poster odgovara novom snimku.
+- Ponovljiva montaža i izbor vremenskih intervala su u `scripts/build-about-video.mjs`; pokretanje: `node scripts/build-about-video.mjs "putanja/do/15.11.11.mp4" "putanja/do/15.14.03.mp4"`. Potreban je lokalni FFmpeg.
+
+Ovo zamenjuje kratki WebM samo u predstavljanju vrtića. Izvorni snimci ostaju neizmenjeni, a zasebni originalni Hero video ostaje u svom bloku. Ograničenja kompresovanih izvora ostaju vidljiva pri većim uvećanjima.
+
+## Originalni Hero video sa starog sajta — 2. decembar 2026.
+
+Preuzet je [Panoramica promo video](https://www.youtube.com/watch?v=ZGUOZCijO4E), YouTube ID `ZGUOZCijO4E`, koji stara početna stranica povezuje kroz `data-ytid`. Izvor preuzet u 1920 × 1080, 25 fps, H.264/AAC formatu ima 51.465.725 bajtova i traje 113,128 sekundi. Zadržani su ceo snimak, proporcije, broj kadrova u sekundi i originalni zvuk.
+
+| Lokalni materijal | Optimizacija i veličina |
+| --- | --- |
+| `public/videos/panoramica-original-1080.mp4` | H.264/AAC, 1920 × 1080, 25 fps; 39.865.367 bajtova, oko 23% manje od izvora |
+| `public/videos/panoramica-original-720.mp4` | H.264/AAC, 1280 × 720, 25 fps; 20.918.491 bajt, oko 59% manje od izvora; bira se do 750 px |
+| `public/images/panoramica-original-poster.webp` | Kadar na 18. sekundi originala, 1920 × 1080 WebP; 64.734 bajta |
+
+Video je kodiran pomoću FFmpeg-a: `libx264`, preset `medium`, CRF 27, `yuv420p`, ključni kadar na 50 frejmova, AAC 96 kb/s i `+faststart`. Desktop koristi High/Level 4.0, mobilni High/Level 3.1. `moov` podaci su na početku radi reprodukcije pre završetka preuzimanja. Poređenje desktop verzije sa izvorom, uz uzorak jednog kadra u sekundi, daje SSIM 0,988667; vizuelno su pregledani različiti kadrovi na mobilnoj i desktop širini. Ranije dostavljeni kratki WebM i poster ostaju za zaseban video u predstavljanju vrtića.
+
+## Početni materijali — 18. novembar 2026.
+
 Izvor: postojeći javni sajt [PU Panoramica](https://www.panoramica.rs/), preuzeto 18. novembra 2026. Fotografije su lokalno optimizovane u WebP bez dodavanja ili menjanja prikazanih sadržaja. Konačan izbor i dozvole proveravaju se pre objave.
 
 U radnoj verziji nema fotografija iz dizajnerskih referenci niti generisanih fotografija dece. Fotografije prostora nisu pouzdano povezane sa pojedinačnim objektima i tako su označene. Fotografije blog objava koriste se samo uz odgovarajuće arhivske tekstove.
@@ -208,3 +237,19 @@ Prema korisnikovom zahtevu, prilagodjeni su tekstovi i preuzeto je svih šest fo
 | `room-6.webp` | [Grupa u slanoj sobi](https://www.panoramica.rs/wp-content/uploads/2024/02/slana-soba-4.jpg) |
 
 Sačuvani su datum otvaranja (5. februar 2024), opis kamene soli, halogeneratora, osvetljenja, igračaka, pratnje vaspitača i potpisane saglasnosti roditelja. Izvorni raspored od 20–45 minuta tokom 10 radnih dana nije predstavljen kao aktuelan. Nisu preneta zdravstvena obećanja, poređenja sa boravkom na moru, procenti efikasnosti, tvrdnje o odsustvu neželjenih efekata ili uputstva o ograničavanju unosa vode. Tekst predstavlja prostor i organizaciju boravka, u skladu sa PRD-om; za zdravstvena pitanja upućuje na pedijatra.
+
+## Biblioteka — 2. decembar 2026.
+
+- Korisnik je dostavio tekst „Naša mala biblioteka raste zajedno sa našom decom” i dve autentične fotografije polica sa knjigama. Tekst je prenet na stranicu biblioteke, uz postojeće pravilo „dj”; zajednička kartica koristi sažetak.
+- `public/images/library/biblioteka-1.webp` i `biblioteka-2.webp` potiču iz dostavljenih `biblioteka 1.jpeg` i `biblioteka 2.jpeg`. WebP kvalitet 85 čuva pune kadrove 1152 × 2048 px, bez uvećavanja, izmene sadržaja ili dodeljivanja objekta.
+- Prva fotografija koristi se u zajedničkoj kartici i predstavljanju biblioteke. Obe su u galeriji biblioteke i uvećanom prikazu, u celom portretnom formatu. Prethodna `gallery-demo/storytime.webp` ostaje za druge postojeće prikaze.
+
+## CLIL partner — English Club — 2. decembar 2026.
+
+- `public/images/english-club-logo.png`: [zvanični logo](https://englishclub.rs/wp-content/uploads/english-club-logo.png) preuzet iz zaglavlja [stranice Ko smo mi?](https://englishclub.rs/ko-smo-mi/), prema korisnikovom zahtevu za partnersku sekciju. Originalni PNG, 240 × 89 px, 3.348 bajtova; sačuvani su transparentnost, proporcije i izvorne boje, bez uvećavanja.
+- Kratak partnerski tekst na `/clil/#partner` prilagodjen je istoj stranici: škola engleskog za decu i mlade, CLIL i Storytelling, aktivno učešće i razvoj kreativnog i logičkog razmišljanja. Ne prenose se izvorne tvrdnje o ekskluzivnosti ili garantovanim rezultatima. Tekstualni link otvara izvornu stranicu u novoj kartici.
+
+## Dom zdravlja Vizim — 2. decembar 2026.
+
+- `public/images/vizim-logo.png`: [zvanični logo](https://www.vizim.co.rs/wp-content/uploads/2022/11/vizim-logo-sajt.png), naveden u strukturiranim podacima [zvaničnog sajta Vizima](https://www.vizim.co.rs/). Originalni PNG, 500 × 188 px, 16.755 bajtova, sa transparentnom pozadinom; boje i proporcije su sačuvane. Prikazuje se na beloj podlozi u odeljku `/nas-tim/#tim-doktori`.
+- Oba pasusa o nedeljnim dolascima pedijatrije i godišnjim pregledima dostavio je korisnik. Partnerski blok zamenjuje dve prethodne kartice, a naziv Vizim i zaseban tekstualni link vode na čistu zvaničnu adresu u novoj kartici.

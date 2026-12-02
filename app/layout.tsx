@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { SamePageScrollReset } from "./components/same-page-scroll-reset";
 import "./globals.css";
+import { isStaticExport } from "../lib/sanity/config";
 
 const fredoka = localFont({
   src: [
@@ -15,6 +16,7 @@ const fredoka = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || (isStaticExport ? "https://chakydev00.github.io/vrtic_panoramica/" : process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3000")),
   title: "Panoramica | Lepši pogled na detinjstvo",
   description: "Upoznajte Panoramicu i Panoramicu Junior na Voždovcu. Programi od jaslenog do predškolskog uzrasta, CLIL, sopstvena kuhinja i pažnja posvećena svakom detetu.",
   robots: { index: false, follow: false },

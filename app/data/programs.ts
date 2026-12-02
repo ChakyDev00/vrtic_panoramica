@@ -95,10 +95,11 @@ export const programs: Program[] = [
     description: "Gradimo samopouzdanje i samostalnost za korak ka školi.",
     className: "program-green",
     intro: "Novi svet je pred nama, a igra je i dalje naš važan saputnik. Negujemo radoznalost, samostalnost i poverenje u sebe za naredni veliki korak.",
-    heading: "U školu sa radoznalošću i poverenjem",
+    heading: "Pripremni predškolski program",
     paragraphs: [
-      "Priprema za školu obuhvata mnogo više od susreta sa slovima i brojevima. Važno nam je da dete ume da pita, sasluša, izrazi ideju, saradjuje i sa poverenjem pristupi novom izazovu.",
-      "Kroz igru, istraživanje i zajedničke zadatke negujemo pažnju, istrajnost i samostalnost. Podstičemo decu da planiraju, isprobavaju i govore o svojim otkrićima, uz prostor za različita interesovanja i tempo razvoja.",
+      "Pripremu za polazak u školu posmatramo kao kontinuiran proces koji se odvija tokom čitavog predškolskog perioda. U skladu sa Osnovama programa „Godine uzleta“, podstičemo celovit razvoj deteta, proširivanje iskustava i sticanje novih znanja o sebi, drugima i svetu koji ga okružuje.",
+      "Posebnu pažnju posvećujemo razvoju samostalnosti, samopouzdanja, socio-emocionalnih kompetencija, fizičkih i saznajnih sposobnosti, negujući radoznalost, kreativnost i individualnost svakog deteta.",
+      "Kroz igru, istraživanje i neposredno iskustvo razvijamo motivaciju za učenje i stvaramo temelje za uspešan i siguran prelazak iz vrtića u školu.",
     ],
     goals: ["Samopouzdanje i samostalnost u novim situacijama", "Pažnja, istrajnost i rešavanje problema", "Govor, slušanje i početna jezička i matematička iskustva", "Saradnja, dogovor i odgovornost prema grupi"],
     activities: [

@@ -1,3 +1,4 @@
+import follow from "../../components/scroll-follow.module.css";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -43,7 +44,7 @@ export default async function ProgramPage({ params }: Props) {
     </div></section>
 
     <section className={`${shared.section} ${shared.white}`} aria-labelledby="program-goals-title"><div className={`container ${styles.goalsGrid}`}>
-      <div className={shared.copy} data-reveal><span className="eyebrow">Mali koraci, važni pomaci</span><h2 id="program-goals-title">Šta negujemo<br />kroz ovaj program<span className="accent-dot">.</span></h2><p>Pratimo dete i njegove mogućnosti. Podršku prilagodjavamo interesovanjima i ritmu, bez požurivanja i poredjenja.</p></div>
+      <div className={`${shared.copy} ${follow.lead}`} data-reveal><span className="eyebrow">Mali koraci, važni pomaci</span><h2 id="program-goals-title">Šta negujemo<br />kroz ovaj program<span className="accent-dot">.</span></h2><p>Pratimo dete i njegove mogućnosti. Podršku prilagodjavamo interesovanjima i ritmu, bez požurivanja i poredjenja.</p></div>
       <ul className={styles.goals}>{program.goals.map((goal, index) => <li key={goal} data-reveal><span className={styles.goalNumber} aria-hidden="true">0{index + 1}</span><span>{goal}</span><Icon name="check" /></li>)}</ul>
     </div></section>
 

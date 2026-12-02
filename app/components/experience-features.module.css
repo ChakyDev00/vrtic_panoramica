@@ -11,6 +11,7 @@
 .featured { grid-column: span 3; display: grid; grid-template-columns: 45% minmax(0, 1fr); }
 .photo { position: relative; aspect-ratio: 1.55; overflow: hidden; background: #dce4d8; }
 .photo > img { object-fit: cover; transition: transform .55s ease; }
+.libraryPhoto > img { object-position: center 65%; }
 .featured .photo { aspect-ratio: auto; min-height: 290px; }
 .ecoLogo { position: absolute; top: 12px; right: 12px; display: grid; place-items: center; width: 68px; height: 77px; padding: 8px; border-radius: 13px; background: var(--cream); }
 .ecoLogo img { width: 100%; height: 100%; object-fit: contain; }

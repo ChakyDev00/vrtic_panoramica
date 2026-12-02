@@ -1,0 +1,18 @@
+.purposeGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+.purposeCard { min-width: 0; padding: clamp(25px, 3vw, 40px); border: 1px solid var(--line); border-radius: 26px; background: var(--cream); }
+.purposeCard:nth-child(2) { background: #eaf0e2; }
+.purposeCard h3 { font-size: 32px; }
+.purposeCard > p { margin-top: 20px; font-size: 17px; line-height: 1.75; }
+.purposeCard .statement { color: var(--ink); font-size: 21px; font-weight: 500; line-height: 1.5; }
+.purposeCard h4 { margin: 28px 0 18px; font-size: 17px; font-weight: 500; line-height: 1.6; }
+.purposeList { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; font-size: 16px; line-height: 1.7; color: var(--muted); }
+.purposeList li { display: flex; align-items: flex-start; gap: 12px; }
+.purposeList svg { width: 20px; height: 20px; margin-top: 4px; color: var(--teal-dark); }
+.closing { max-width: 700px; margin: 34px auto 0; text-align: center; color: var(--ink); font-size: 22px; font-weight: 500; line-height: 1.5; }
+@media (max-width: 750px) {
+  .purposeGrid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .purposeCard h3 { font-size: 28px; }
+  .purposeCard > p { font-size: 16px; }
+  .purposeCard .statement { font-size: 20px; }
+  .closing { font-size: 20px; }
+}

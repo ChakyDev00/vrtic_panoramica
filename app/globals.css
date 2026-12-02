@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+.content-notice { padding: 28px; margin-block: 28px; border: 1px dashed #bbcdb8; border-radius: 20px; text-align: center; line-height: 1.7; }
+
 :root {
   --cream: #fff9e8;
   --teal: #25b4bc;
@@ -133,7 +135,7 @@ summary::-webkit-details-marker { display: none; }
 .about-section .eyebrow, .gallery-section .eyebrow { color: #086a72; }
 .about-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 90px; }
 .about-visual { position: relative; padding: 25px 0 40px; }
-.about-image { height: 465px; border-radius: 180px 180px 28px 28px; overflow: hidden; transform: rotate(-3deg); border: 10px solid var(--cream); }
+.about-image { position: relative; height: 465px; border-radius: 180px 180px 28px 28px; overflow: hidden; transform: rotate(-3deg); border: 10px solid var(--cream); }
 .about-image img { height: 100%; width: 100%; object-fit: cover; }
 .about-note { position: absolute; right: -24px; top: -10px; color: var(--teal-dark); font-size: 20px; line-height: 1.2; transform: rotate(9deg); text-align: center; }
 .about-note svg { display: block; width: 110px; height: 55px; margin-left: 15px; }
@@ -150,6 +152,14 @@ summary::-webkit-details-marker { display: none; }
 .programs-section { background: #fffdf7; }
 .center-heading { text-align: center; margin: 0 auto 48px; max-width: 850px; }
 .center-heading p { margin-top: 22px; font-size: 17px; }
+.programs-heading { margin-bottom: 28px; }
+.programs-heading .programs-intro-lead { font-size: clamp(20px, 2.2vw, 26px); font-weight: 500; line-height: 1.4; color: var(--ink); }
+.programs-intro { max-width: 900px; margin: 0 auto 48px; }
+.programs-intro > p { font-size: 17px; line-height: 1.8; }
+.programs-intro > p + p { margin-top: 20px; }
+.programs-intro .programs-resource { margin-top: 26px; }
+.programs-resource strong { display: block; font-weight: 500; color: var(--ink); }
+.programs-resource .text-link { margin-top: 12px; }
 .program-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
 .program-card { padding: 23px 22px 27px; border-radius: 26px; min-width: 0; display: flex; flex-direction: column; position: relative; }
 .program-yellow { background: #fcf0c6; } .program-mint { background: #def0e9; } .program-peach { background: #fbe1d4; } .program-green { background: #e8edcf; }
@@ -379,6 +389,7 @@ summary::-webkit-details-marker { display: none; }
   .about-grid { gap: 31px; } .about-visual { padding: 20px 10px 25px; max-width: 410px; } .about-image { height: 365px; border-radius: 150px 150px 22px 22px; } .about-note { font-size: 16px; top: -4px; right: 3px; } .about-note svg { width: 85px; height: 38px; } .eco-stamp { padding: 12px 16px; font-size: 12px; border-radius: 15px; left: 13px; } .eco-stamp strong { font-size: 15px; } .eco-stamp > .icon { width: 29px; height: 29px; }
   .about-copy h2 { font-size: 38px; letter-spacing: -1.3px; } .about-copy p { font-size: 15px; line-height: 1.65; } .check-list { font-size: 12px; margin: 23px 0 26px; } .check-list li { gap: 10px; } .about-copy .text-link { font-size: 14px; }
   .center-heading { margin-bottom: 30px; } .center-heading h2 { font-size: 38px; letter-spacing: -1.2px; } .center-heading p { font-size: 14px; margin-top: 17px; }
+  .programs-heading { margin-bottom: 24px; } .programs-heading .programs-intro-lead { font-size: 20px; } .programs-intro { margin-bottom: 32px; } .programs-intro > p { font-size: 15px; line-height: 1.7; } .programs-resource .text-link { font-size: 14px; }
   .program-grid { gap: 13px; } .program-card { padding: 17px 15px 21px; border-radius: 21px; } .age-pill { font-size: 9px; padding: 5px 9px; letter-spacing: .2px; } .program-art { height: auto; max-height: none; margin: 15px 0 18px; } .program-label { font-size: 8px; letter-spacing: .5px; min-height: 24px; margin-bottom: 6px; } .program-card h3 { font-size: 21px; line-height: 1.15; letter-spacing: -.45px; min-height: 49px; } .program-card p { font-size: 12px; line-height: 1.55; margin: 13px 0 22px; } .program-card .text-link { font-size: 11px; gap: 6px; } .program-card .text-link > .icon { width: 15px; height: 15px; }
   .clil-banner { padding: 30px 25px; border-radius: 23px; margin-top: 22px; gap: 32px; } .learning-feature { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; row-gap: 22px; justify-items: center; } .clil-art, .eco-art { grid-row: 1; } .learning-copy { grid-row: 2; text-align: center; } .learning-copy :is(h2, h3) { font-size: 30px; } .learning-copy .eyebrow { font-size: 9px; letter-spacing: 1.2px; margin-bottom: 12px; } .learning-copy p { font-size: 14px; max-width: 350px; margin: 16px auto 0; } .learning-feature > .text-link { grid-column: 1; grid-row: 3; justify-self: center; font-size: 14px; }
   .locations-section .section-heading-aside { font-size: 14px; line-height: 1.55; margin-top: 18px; } .location-photo { height: 250px; } .location-body { padding: 24px; } .location-body h3 { font-size: 28px; } .location-body p { font-size: 14px; margin: 16px 0 21px; } .location-number { width: 37px; height: 37px; font-size: 12px; left: 16px; top: 16px; } .location-body .text-link { font-size: 13px; }

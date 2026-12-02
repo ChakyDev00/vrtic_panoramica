@@ -17,3 +17,5 @@
 @media (prefers-reduced-motion: reduce) {
   .controls button { transition: none; }
 }
+.framedBackground::after { display: none; }
+.controls.framedControls { right: 14px; bottom: 14px; }

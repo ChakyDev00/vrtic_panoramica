@@ -4,10 +4,12 @@ import Image from "./site-image";
 import { Icon, type IconName } from "./icons";
 import shared from "./inner-page.module.css";
 import styles from "./content-sections.module.css";
+import follow from "./scroll-follow.module.css";
 
-export function ContentSection({ id, eyebrow, title, children, sage = false, image, stickyLead = false }: { id: string; eyebrow?: string; title: string; children: ReactNode; sage?: boolean; image?: { src: string; alt: string; fit?: "contain" }; stickyLead?: boolean }) {
+export function ContentSection({ id, eyebrow, title, children, sage = false, image, stickyLead = true, headingLevel = 2 }: { id: string; eyebrow?: string; title: string; children: ReactNode; sage?: boolean; image?: { src: string; alt: string; fit?: "contain" }; stickyLead?: boolean; headingLevel?: 2 | 3 }) {
+  const Heading = headingLevel === 3 ? "h3" : "h2";
   return <section id={id} className={`${shared.section} ${sage ? shared.sage : shared.white}`} aria-labelledby={`${id}-title`}><div className={`container ${styles.contentSplit}`}>
-    <div className={`${styles.sectionLead}${stickyLead ? ` ${styles.stickyLead}` : ""}`}><span className="eyebrow">{eyebrow ?? "Naši mali, veliki koraci"}</span><h2 id={`${id}-title`}>{title}<span className="accent-dot">.</span></h2>{image && <figure className={styles.sectionPhoto}><Image src={image.src} alt={image.alt} width={1000} height={667} sizes="(max-width: 750px) 90vw, 400px" style={image.fit ? { objectFit: image.fit } : undefined} /></figure>}</div>
+    <div className={`${styles.sectionLead}${stickyLead ? ` ${follow.lead}` : ""}`}><span className="eyebrow">{eyebrow ?? "Naši mali, veliki koraci"}</span><Heading id={`${id}-title`}>{title}<span className="accent-dot">.</span></Heading>{image && <figure className={styles.sectionPhoto}><Image src={image.src} alt={image.alt} width={1000} height={667} sizes="(max-width: 750px) 90vw, 400px" style={image.fit ? { objectFit: image.fit } : undefined} /></figure>}</div>
     <div className={styles.prose}>{children}</div>
   </div></section>;
 }

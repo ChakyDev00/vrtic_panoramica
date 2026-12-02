@@ -7,7 +7,9 @@ import styles from "./hero-video.module.css";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
-export function HeroVideo() {
+export function HeroVideo({ framed = false }: { framed?: boolean }) {
+  const videoId = framed ? "about-panoramica-video" : "hero-background-video";
+  const posterSrc = framed ? "/images/panoramica-about-tour-poster.webp" : "/images/panoramica-original-poster.webp";
   const videoRef = useRef<HTMLVideoElement>(null);
   const wantsPlayback = useRef(true);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -18,7 +20,7 @@ export function HeroVideo() {
   const attachVideo = useCallback((video: HTMLVideoElement | null) => {
     videoRef.current = video;
     // A failed request may finish before React attaches the error handler.
-    if (video?.error) setUnavailable(true);
+    if (video && (video.error || video.networkState === video.NETWORK_NO_SOURCE)) setUnavailable(true);
   }, []);
 
   useEffect(() => {
@@ -26,7 +28,7 @@ export function HeroVideo() {
     if (!video) return;
 
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let isVisible = true;
+    let isVisible = false;
     video.muted = true;
 
     const syncPlayback = () => {
@@ -91,34 +93,40 @@ export function HeroVideo() {
   }
 
   return <>
-    <div className={styles.background} aria-hidden="true">
-      <Image src="/images/panoramica-hero-poster-hq.webp" alt="" fill sizes="100vw" priority className={styles.poster} />
+    <div className={`${styles.background}${framed ? ` ${styles.framedBackground}` : ""}`} aria-hidden="true">
+      <Image src={posterSrc} alt="" fill sizes={framed ? "(max-width: 750px) 90vw, 540px" : "100vw"} priority={!framed} className={styles.poster} />
       <video
-        id="hero-background-video"
+        id={videoId}
         ref={attachVideo}
         className={styles.video}
         data-ready={hasPlayed && !unavailable}
-        src={`${basePath}/videos/panoramica-hero-hq.webm`}
-        poster={`${basePath}/images/panoramica-hero-poster-hq.webp`}
-        width={1280}
-        height={720}
+        src={framed ? `${basePath}/videos/panoramica-about-tour.mp4` : undefined}
+        poster={`${basePath}${posterSrc}`}
+        width={framed ? 576 : 1920}
+        height={framed ? 640 : 1080}
         muted
         loop
         playsInline
-        preload="metadata"
+        preload={framed ? "none" : "metadata"}
         tabIndex={-1}
         onPlay={() => setIsPlaying(true)}
         onPlaying={() => setHasPlayed(true)}
         onPause={() => setIsPlaying(false)}
         onVolumeChange={(event) => setIsMuted(event.currentTarget.muted)}
         onError={() => setUnavailable(true)}
-      />
+      >
+        {!framed && <>
+          <source src={`${basePath}/videos/panoramica-original-720.mp4`} type="video/mp4" media="(max-width: 750px)" />
+          {/* Source errors do not bubble to the video; the final source handles failure. */}
+          <source src={`${basePath}/videos/panoramica-original-1080.mp4`} type="video/mp4" onError={() => setUnavailable(true)} />
+        </>}
+      </video>
     </div>
-    {!unavailable && <div className={styles.controls} role="group" aria-label="Kontrole pozadinskog videa">
-      <button type="button" className={styles.playButton} onClick={togglePlayback} aria-controls="hero-background-video" aria-label={isPlaying ? "Pauziraj video" : "Pokreni video"} title={isPlaying ? "Pauziraj video" : "Pokreni video"}>
+    {!unavailable && <div className={`${styles.controls}${framed ? ` ${styles.framedControls}` : ""}`} role="group" aria-label={framed ? "Kontrole videa iz Panoramice" : "Kontrole pozadinskog videa"}>
+      <button type="button" className={styles.playButton} onClick={togglePlayback} aria-controls={videoId} aria-label={isPlaying ? "Pauziraj video" : "Pokreni video"} title={isPlaying ? "Pauziraj video" : "Pokreni video"}>
         <Icon name={isPlaying ? "pause" : "play"} />
       </button>
-      <button type="button" className={styles.soundButton} onClick={toggleSound} aria-controls="hero-background-video" aria-label={isMuted ? "Uključi zvuk" : "Isključi zvuk"} aria-pressed={!isMuted} title={isMuted ? "Uključi zvuk" : "Isključi zvuk"}>
+      <button type="button" className={styles.soundButton} onClick={toggleSound} aria-controls={videoId} aria-label={isMuted ? "Uključi zvuk" : "Isključi zvuk"} aria-pressed={!isMuted} title={isMuted ? "Uključi zvuk" : "Isključi zvuk"}>
         <Icon name={isMuted ? "volume-off" : "volume"} />
       </button>
     </div>}

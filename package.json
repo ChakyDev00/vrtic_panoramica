@@ -5,13 +5,27 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
+    "build:server": "node scripts/build-server.mjs",
+    "start": "node scripts/start-server.mjs",
+    "lint": "eslint",
+    "test:cms": "node --conditions=react-server --import tsx --test tests/sanity.test.mts",
+    "studio:dev": "npm --prefix studio run dev",
+    "studio:build": "npm --prefix studio run build",
+    "studio:deploy": "npm --prefix studio run deploy",
+    "studio:seed": "npm --prefix studio run seed",
+    "studio:seed:recipes": "npm --prefix studio run seed:recipes",
+    "studio:verify": "npm --prefix studio run verify"
   },
   "dependencies": {
+    "@portabletext/react": "^8.0.2",
+    "@portabletext/types": "^4.0.3",
+    "@sanity/client": "^8.17.0",
+    "@sanity/image-url": "^2.2.0",
+    "@sanity/webhook": "^4.0.4",
     "next": "16.4.6",
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-dom": "19.3.0",
+    "server-only": "^0.0.1"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
@@ -21,6 +35,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "tailwindcss": "4.3.3",
+    "tsx": "^4.23.15",
     "typescript": "^5"
   }
 }

@@ -1,3 +1,8 @@
+import type { PortableTextBlock } from "@portabletext/types";
+import type { SanityImage } from "../../lib/sanity/image";
+
+export type ArticleBlock = PortableTextBlock | (SanityImage & { _type: "contentImage"; _key: string });
+
 export type NewsSection = {
   id: string;
   heading: string;
@@ -15,6 +20,8 @@ export type NewsPost = {
   imageAlt: string;
   excerpt: string;
   sections: NewsSection[];
+  body?: ArticleBlock[];
+  imageCaption?: string;
 };
 
 // Presentation content. Dates and cover images retain the original archive's
@@ -119,6 +126,7 @@ export function formatNewsDate(date: string) {
 }
 
 export function readingMinutes(post: NewsPost) {
-  const text = [post.excerpt, ...post.sections.flatMap(section => [section.heading, ...section.paragraphs, ...(section.items ?? []), section.quote ?? ""])].join(" ");
+  const bodyText = post.body?.flatMap(block => "children" in block ? block.children.map(child => child.text) : []).join(" ");
+  const text = bodyText || [post.excerpt, ...post.sections.flatMap(section => [section.heading, ...section.paragraphs, ...(section.items ?? []), section.quote ?? ""])].join(" ");
   return Math.max(1, Math.ceil(text.split(/\s+/).length / 180));
 }

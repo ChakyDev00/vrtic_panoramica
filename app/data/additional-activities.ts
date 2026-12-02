@@ -1,16 +1,15 @@
-type AdditionalActivity = {
+export type AdditionalActivity = {
   id: string;
   title: string;
   eyebrow: string;
-  image: { src: string; alt: string; fit?: "contain" };
+  image?: { src: string; alt: string; fit?: "contain" };
   paragraphs: string[];
-  highlights: string[];
+  highlights?: string[];
   link?: { href: string; label: string };
 };
 
-// Adapted from Panoramica's activity pages; sources are recorded in docs/ASSETS.md.
-// Timetables from the archive are intentionally not presented as current schedules.
-export const additionalActivities: AdditionalActivity[] = [
+// These descriptions are adapted from the archive; sources are in docs/ASSETS.md.
+export const otherActivities: AdditionalActivity[] = [
   {
     id: "nocenja-u-vrticu",
     title: "Noćenja u vrtiću",
@@ -57,95 +56,6 @@ export const additionalActivities: AdditionalActivity[] = [
     highlights: ["Okruženje uredjeno po meri deteta.", "Izbor aktivnosti u skladu sa interesovanjima.", "Veštine za svakodnevni život, saradnju i samostalnost."],
   },
   {
-    id: "ritmika",
-    title: "Ritmika",
-    eyebrow: "Ritam koji pokreće igru",
-    image: { src: "/images/activities/ritmika.webp", alt: "Dete se igra na travi i visi naglavačke" },
-    paragraphs: [
-      "Kroz pokret uz muziku deca istražuju ritam i povezuju ono što čuju sa načinom na koji se kreću. Ritmika spaja ples, koordinaciju i uživanje u zajedničkoj aktivnosti.",
-      "Igre pokreta pružaju priliku za razvijanje osećaja za ritam, uskladjivanje pokreta i pažnju prema držanju tela, u opuštenoj i razigranoj atmosferi.",
-    ],
-    highlights: ["Povezivanje muzike i pokreta.", "Razvijanje koordinacije i osećaja za ritam.", "Druženje, opuštanje i radost zajedničkog plesa."],
-  },
-  {
-    id: "u-svetu-pesama",
-    title: "U svetu pesama",
-    eyebrow: "Slušamo, pevamo, otkrivamo",
-    image: { src: "/images/activities/u-svetu-pesama.webp", alt: "Odrasla osoba svira gitaru dok deca učestvuju u muzičkoj aktivnosti" },
-    paragraphs: [
-      "Muzičke radionice uvode decu u svet melodija, zvukova i zajedničkog pevanja. Deca upoznaju različite vrste muzike, instrumente i prve muzičke pojmove kroz iskustvo i igru.",
-      "Pevanje u grupi i horu pruža priliku da slušamo jedni druge, istražujemo sopstveni glas i razvijamo muzikalnost i sluh.",
-    ],
-    highlights: ["Zajedničko pevanje i iskustvo hora.", "Upoznavanje instrumenata i različitih muzičkih stilova.", "Prvi muzički pojmovi kroz slušanje i igru."],
-  },
-  {
-    id: "casovi-engleskog-jezika",
-    title: "Časovi engleskog jezika",
-    eyebrow: "Nove reči u poznatim situacijama",
-    image: { src: "/images/activities/engleski.webp", alt: "Dete uz podršku odrasle osobe piše u svesci pored knjiga i pribora" },
-    paragraphs: [
-      "Rano upoznavanje engleskog jezika odvija se po uzrasnim grupama, uz saradnika za nastavu jezika. Polazimo od srpskog i postepeno povećavamo prisustvo engleskog u komunikaciji sa decom.",
-      "Pesmice, brojalice, brzalice i kratki dijalozi povezuju nove reči sa situacijama koje su deci bliske. Jezik se upoznaje kroz učestvovanje, ponavljanje i igru.",
-    ],
-    highlights: ["Rad prilagodjen uzrasnoj grupi.", "Reči i izrazi iz svakodnevnog dečjeg iskustva.", "Pesme, razgovor i igre kao podrška učenju."],
-    link: { href: "/clil/", label: "Upoznajte i našu CLIL metodu" },
-  },
-  {
-    id: "korektivna-gimnastika",
-    title: "Korektivna gimnastika",
-    eyebrow: "Prostor za pokret i zdrave navike",
-    image: { src: "/images/activities/gimnastika.webp", alt: "Dvoje dece vežba čučnjeve na prostirkama sa ispruženim rukama" },
-    paragraphs: [
-      "Sportske aktivnosti u sali vrtića usmerene su na razvoj motoričkih veština, koordinacije i snalaženja u prostoru. Kroz telesno izražavanje deca upoznaju mogućnosti svog tela i uživaju u kretanju.",
-      "Program obuhvata i saradnju u grupi i razvijanje navika aktivnog života. Praćenje telesnih sposobnosti pomaže da se sagledaju potrebe dece i planira dalji rad.",
-    ],
-    highlights: ["Vežbe i kretanje u prostoru namenjenom sportskim aktivnostima.", "Razvijanje motorike i prostorne orijentacije.", "Podrška saradnji, telesnom izražavanju i aktivnim navikama."],
-  },
-  {
-    id: "muzikanti",
-    title: "Muzikanti",
-    eyebrow: "Izborni muzičko-scenski program",
-    image: { src: "/images/activities/u-svetu-pesama.webp", alt: "Deca istražuju muziku i zvuk gitare u zajedničkoj igri" },
-    paragraphs: [
-      "Muzičko-scenski program povezuje muziku, scenski izraz i dečju maštu. Organizuje se po uzrasnim grupama, uz vaspitače sa iskustvom u ovoj oblasti i stručnog saradnika za muziku.",
-      "Dete dobija prostor da spontano izrazi doživljaje i interesovanja. Zajedničko stvaranje podstiče kreativnost, samopouzdanje i pozitivan odnos prema sebi.",
-    ],
-    highlights: ["Spajanje muzike i scenskog izražavanja.", "Prostor za lične ideje i dečju kreativnost.", "Uključivanje prema interesovanju porodica i organizaciji programa."],
-  },
-  {
-    id: "veseli-prstici",
-    title: "Likovna radionica „Veseli prstići”",
-    eyebrow: "Izborna radionica malih stvaralaca",
-    image: { src: "/images/activities/veseli-prstici.webp", alt: "Crtež kuće okružen flomasterima, bojicama i priborom za likovno stvaranje" },
-    paragraphs: [
-      "Različiti materijali i likovne tehnike otvaraju mnogo načina da dete pokaže svoju ideju. Kroz istraživanje boja, oblika i tekstura deca razvijaju likovni izraz i radost stvaranja.",
-      "Radionica ostavlja prostor za individualan doživljaj i kreativnost. Organizacija izbornog programa prati interesovanje porodica.",
-    ],
-    highlights: ["Istraživanje različitih materijala i tehnika.", "Sloboda da se ideja izrazi na svoj način.", "Razvijanje likovnih sposobnosti kroz stvaralački proces."],
-  },
-  {
-    id: "ples",
-    title: "Ples",
-    eyebrow: "Izborni program za ljubitelje pokreta",
-    image: { src: "/images/activities/ples.webp", alt: "Grupa dece izvodi plesne pokrete uz muziku" },
-    paragraphs: [
-      "Deca koja pokazuju posebno interesovanje za muziku i ples upoznaju različite plesne stilove i jednostavne koreografije. Pokret postaje način da se izraze, stvaraju i dele radost sa grupom.",
-      "Plesne aktivnosti prate različite vrste muzike i pružaju dodatnu podršku dečjem interesovanju i talentu. Program se organizuje u saradnji sa spoljnim saradnicima, prema interesovanju porodica.",
-    ],
-    highlights: ["Upoznavanje različitih vrsta plesova.", "Učenje koreografija uz raznovrsnu muziku.", "Podrška interesovanju za ples i zajedničkom izražavanju."],
-  },
-  {
-    id: "sportic",
-    title: "Sportić",
-    eyebrow: "Izborni program, mnogo dobre energije",
-    image: { src: "/images/activities/sportic.webp", alt: "Deca zajedno vežbaju na otvorenom sportskom terenu" },
-    paragraphs: [
-      "Sportske igre, poligoni, vežbe i mala takmičenja pretvaraju kretanje u zabavno iskustvo. Deca isprobavaju različite zadatke i razvijaju motoriku i koordinaciju pokreta.",
-      "Zajednička igra pruža priliku za druženje, dogovaranje i upoznavanje pravila. Sportić se organizuje kao izborni program, u skladu sa interesovanjem porodica.",
-    ],
-    highlights: ["Raznovrsne sportske igre i poligoni.", "Vežbanje motorike i uskladjivanja pokreta.", "Druženje, pravila igre i sportski duh."],
-  },
-  {
     id: "ekoloske-aktivnosti",
     title: "Ekološke aktivnosti",
     eyebrow: "Mali koraci za prirodu",
@@ -167,5 +77,102 @@ export const additionalActivities: AdditionalActivity[] = [
       "Sadržaje i način korišćenja prilagodjavamo grupi i dečjim interesovanjima. Naš tim može da vam predstavi prostor i objasni kako se uključuje u aktivnosti dece.",
     ],
     highlights: ["Tematski prostor za igru i istraživanje.", "Zajednički doživljaji sa drugarima.", "Aktivnosti koje prate interesovanja grupe."],
+  },
+];
+
+// Supplied by the user on 2 December 2026; the third image defines this split.
+export const regularActivities: AdditionalActivity[] = [
+  {
+    id: "casovi-engleskog-jezika",
+    title: "Radionice engleskog po CLIL metodi",
+    eyebrow: "Nove reči u poznatim situacijama",
+    image: { src: "/images/activities/engleski.webp", alt: "Dete uz podršku odrasle osobe piše u svesci pored knjiga i pribora" },
+    paragraphs: [
+      "Kroz CLIL metodu povezujemo engleski jezik sa igrom, istraživanjem i svakodnevnim aktivnostima. Nove reči i izrazi dobijaju smisao kroz iskustva i teme koje su deci bliske.",
+      "Pesmice, priče, pokret i stvaralačke aktivnosti pružaju priliku da deca slušaju, razumeju i postepeno koriste engleski. Sadržaj i podršku prilagodjavamo uzrastu, interesovanjima i razvojnim mogućnostima dece.",
+    ],
+    link: { href: "/clil/", label: "Upoznajte našu CLIL metodu" },
+  },
+  {
+    id: "ritmika",
+    title: "Ritmika",
+    eyebrow: "Ritam koji pokreće igru",
+    image: { src: "/images/activities/ritmika.webp", alt: "Dete se igra na travi i visi naglavačke" },
+    paragraphs: [
+      "Kroz pokret uz muziku deca istražuju ritam i povezuju ono što čuju sa načinom na koji se kreću. Ritmika spaja ples, koordinaciju i uživanje u zajedničkoj aktivnosti.",
+      "Igre pokreta pružaju priliku za razvijanje osećaja za ritam, uskladjivanje pokreta i pažnju prema držanju tela, u opuštenoj i razigranoj atmosferi.",
+    ],
+    highlights: ["Povezivanje muzike i pokreta.", "Razvijanje koordinacije i osećaja za ritam.", "Druženje, opuštanje i radost zajedničkog plesa."],
+  },
+  {
+    id: "u-svetu-pesama",
+    title: "Muzičke radionice",
+    eyebrow: "Slušamo, pevamo, otkrivamo",
+    image: { src: "/images/activities/u-svetu-pesama.webp", alt: "Odrasla osoba svira gitaru dok deca učestvuju u muzičkoj aktivnosti" },
+    paragraphs: [
+      "Muzičko obrazovanje od najranijeg uzrasta ima značajnu ulogu u celovitom razvoju deteta. Kroz pevanje, slušanje muzike i muzičke igre podstičemo razvoj muzikalnosti, sluha, osećaja za ritam, pažnje i kreativnosti.",
+      "Muzičke radionice realizuju se u okviru celodnevnog boravka, dva puta nedeljno u vrtićkim grupama i jednom nedeljno u starijim jaslenim grupama. Aktivnosti su prilagodjene uzrastu, interesovanjima i razvojnim mogućnostima dece.",
+      "Deca imaju priliku da pevaju u horu, upoznaju različite muzičke žanrove i instrumente, usvajaju osnovne muzičke pojmove i istražuju svet zvukova.",
+      "Kroz zajedničko muziciranje negujemo slobodu izražavanja, razvijamo samopouzdanje, saradnju i osećaj pripadnosti grupi, stvarajući temelje za trajnu ljubav prema muzici i umetnosti.",
+    ],
+  },
+  {
+    id: "korektivna-gimnastika",
+    title: "Korektivna gimnastika",
+    eyebrow: "Prostor za pokret i zdrave navike",
+    image: { src: "/images/activities/gimnastika.webp", alt: "Dvoje dece vežba čučnjeve na prostirkama sa ispruženim rukama" },
+    paragraphs: [
+      "U vrtiću Panoramica posebnu pažnju posvećujemo fizičkom razvoju dece i usvajanju zdravih životnih navika od najranijeg uzrasta.",
+      "Korektivna gimnastika realizuje se dva puta nedeljno, u prostranoj i adekvatno opremljenoj sportskoj sali našeg vrtića.",
+      "Kroz pažljivo osmišljene vežbe i motoričke aktivnosti podstičemo pravilno držanje tela, jačanje muskulature, razvoj koordinacije, ravnoteže, fleksibilnosti i prostorne orijentacije.",
+      "Aktivnosti su prilagodjene uzrastu i razvojnim mogućnostima dece, sa posebnim akcentom na prevenciju posturalnih nepravilnosti, razvoj motoričkih sposobnosti i negovanje ljubavi prema fizičkoj aktivnosti.",
+      "Kroz zajedničko vežbanje deca razvijaju samopouzdanje, istrajnost, socijalne veštine i timski duh, stvarajući temelje za zdrav i aktivan način života.",
+    ],
+  },
+  {
+    id: "emocionalni-razvoj",
+    title: "Radionice za podsticanje emocionalnog razvoja",
+    eyebrow: "Razumemo osećanja, gradimo sigurnost",
+    paragraphs: [
+      "U našem vrtiću posebnu pažnju posvećujemo emocionalnom razvoju deteta, jer verujemo da su samopouzdanje i unutrašnja sigurnost temelj srećnog odrastanja. Kroz redovne radionice koje vodi pedagog vrtića, pomažemo deci da prepoznaju, razumeju i na zdrav način izraze svoja osećanja, razvijajući empatiju i veštine za uspešno funkcionisanje u grupi.",
+      "Sve to deca usvajaju spontano – kroz terapeutske priče, glumu, dramatizaciju, interaktivne igre i crtanje. U sigurnom i podsticajnom okruženju, mališani uče kako da grade zdrave odnose sa vršnjacima i spremno dočekaju sve izazove odrastanja.",
+    ],
+  },
+];
+
+export const electiveActivities: AdditionalActivity[] = [
+  {
+    id: "veseli-prstici",
+    title: "Likovna radionica „Veseli prstići”",
+    eyebrow: "Izborna radionica malih stvaralaca",
+    image: { src: "/images/activities/veseli-prstici.webp", alt: "Crtež kuće okružen flomasterima, bojicama i priborom za likovno stvaranje" },
+    paragraphs: [
+      "Likovna radionica „Veseli prstići” realizuje se jednom nedeljno i pruža deci priliku da kroz različite materijale i likovne tehnike razvijaju svoje umetničke sposobnosti, maštu i kreativnost.",
+      "Kroz crtanje, slikanje, modelovanje i istraživanje različitih materijala podstičemo razvoj fine motorike, koordinacije oka i ruke, koncentracije i estetskog senzibiliteta.",
+      "Poseban akcenat stavljamo na slobodu likovnog izražavanja, originalnost i uvažavanje individualnosti svakog deteta. Negujemo radost stvaranja i ohrabrujemo decu da istražuju, eksperimentišu i na autentičan način izražavaju svoje ideje, osećanja i doživljaje sveta koji ih okružuje.",
+    ],
+  },
+  {
+    id: "sportic",
+    title: "Sportić",
+    eyebrow: "Izborni program, mnogo dobre energije",
+    image: { src: "/images/activities/sportic.webp", alt: "Deca zajedno vežbaju na otvorenom sportskom terenu" },
+    paragraphs: [
+      "Sportske aktivnosti u okviru programa „Sportić” realizuju se dva puta nedeljno, sa ciljem podsticanja pravilnog fizičkog razvoja i negovanja ljubavi prema sportu od najranijeg uzrasta.",
+      "Kroz raznovrsne sportske igre, poligone, takmičenja i vežbe, deca na zabavan način razvijaju krupnu motoriku, koordinaciju pokreta, spretnost, brzinu, ravnotežu i izdržljivost.",
+      "Posebnu pažnju posvećujemo razvoju timskog i sportskog duha, poštovanju pravila, medjusobnoj saradnji i prihvatanju pobede i poraza.",
+      "Aktivnosti su prilagodjene uzrastu i razvojnim mogućnostima dece, a njihov cilj je da kroz igru i radost pokreta deca razvijaju samopouzdanje, istrajnost i zdrave životne navike.",
+    ],
+  },
+  {
+    id: "folklor",
+    title: "Folklor",
+    eyebrow: "Tradicija kroz muziku i pokret",
+    paragraphs: [
+      "Folklorne radionice realizuju se dva puta nedeljno i pružaju deci priliku da se upoznaju sa bogatstvom naše tradicije, narodnim igrama, muzikom i običajima, razvijajući ljubav prema kulturnom nasledju.",
+      "Učenjem osnovnih koraka narodnih igara i jednostavnih koreografija podstičemo razvoj koordinacije pokreta, osećaja za ritam, ravnoteže, pravilnog držanja tela i prostorne orijentacije.",
+      "Kroz zajedničku igru deca razvijaju samopouzdanje, disciplinu, medjusobnu saradnju i osećaj pripadnosti grupi.",
+      "Na ovaj način, kroz radost pokreta, muziku i druženje, negujemo poštovanje prema tradiciji i kulturnim vrednostima koje se prenose sa generacije na generaciju.",
+    ],
   },
 ];

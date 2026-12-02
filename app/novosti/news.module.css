@@ -24,6 +24,14 @@
 .articleAside nav a:hover { color: var(--teal-dark); text-decoration: underline; text-underline-offset: 4px; }
 .articleAside > a { font-size: 13px; margin: 22px 0 0 6px; }
 .prose { min-width: 0; }
+.prose > p { font-size: 18px; line-height: 1.85; margin-block: 21px; }
+.prose > h2, .prose > h3 { margin-top: 32px; scroll-margin-top: 110px; }
+.prose > h3 { font-size: 25px; }
+.prose ol { padding-left: 24px; margin-block: 24px; line-height: 1.8; }
+.prose a { color: var(--teal-dark); text-decoration: underline; text-underline-offset: 4px; overflow-wrap: anywhere; }
+.prose figure { margin-block: 28px; }
+.prose figure img { width: 100%; border-radius: 20px; }
+.prose figcaption { margin-top: 10px; font-size: 14px; color: var(--muted); }
 .prose > section + section { margin-top: 38px; }
 .prose h2 { font-size: clamp(27px, 3vw, 35px); line-height: 1.25; letter-spacing: -.7px; }
 .prose section > p { font-size: 18px; line-height: 1.85; margin-top: 21px; }

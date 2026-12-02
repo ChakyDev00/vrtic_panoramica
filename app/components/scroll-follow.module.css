@@ -1,0 +1,17 @@
+/* Native sticky positioning follows scrolling and stops at the column's end. */
+@media (min-width: 751px) {
+  .lead {
+    position: sticky;
+    top: 110px;
+    align-self: start;
+  }
+}
+
+/* Learning pages keep their two-column layout only above 850px. */
+@media (min-width: 851px) {
+  .wideLead {
+    position: sticky;
+    top: 110px;
+    align-self: start;
+  }
+}

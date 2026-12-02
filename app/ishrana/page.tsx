@@ -5,49 +5,16 @@ import { InnerPage, PageIntro, Underline } from "../components/inner-page";
 import { Icon } from "../components/icons";
 import styles from "../components/inner-page.module.css";
 import foodStyles from "./ishrana.module.css";
+import { getMenuContent, getRecipesContent } from "../../lib/sanity/content";
+import { ContentNotice } from "../components/content-notice";
+import { formatNewsDate } from "../data/news";
 
 const title = "Ishrana i nedeljni jelovnik | Vrtić Panoramica";
 const description = "Zavirite u sopstvenu kuhinju Panoramice i upoznajte naš pristup obrocima i dobrim navikama. Pogledajte primer nedeljnog plana ishrane.";
 export const metadata: Metadata = { title, description, openGraph: { title, description, locale: "sr_RS", type: "website" } };
 
-// Illustrative content approved for the concept, not an active weekly menu.
-const weeklyMenu = [
-  { day: "Ponedeljak", breakfast: "Palenta sa sirom i jogurt", fruit: "Jabuka", lunch: "Pileća supa, piletina sa pirinčem i salata", snack: "Domaća proja i kiselo mleko" },
-  { day: "Utorak", breakfast: "Integralni hleb, kajgana i jogurt", fruit: "Kruška", lunch: "Čorba od povrća, ćuftice sa pire krompirom i salata", snack: "Sutlijaš sa cimetom" },
-  { day: "Sreda", breakfast: "Ovsena kaša sa bananom", fruit: "Sezonsko voće", lunch: "Grašak sa junetinom, integralni hleb i salata", snack: "Domaći voćni kolač" },
-  { day: "Četvrtak", breakfast: "Pita sa sirom i jogurt", fruit: "Banana", lunch: "Supa, pečena riba sa krompirom i salata", snack: "Hleb sa mlečnim namazom" },
-  { day: "Petak", breakfast: "Integralni hleb, maslac, džem i mleko", fruit: "Jabuka i kruška", lunch: "Čorba od povrća, ćuretina sa testeninom i salata", snack: "Griz sa voćem" },
-];
-
-// Family recipe ideas; these are not the kitchen's confirmed recipes.
-const recipes = [
-  {
-    title: "Proja za zajednički sto",
-    image: "proja",
-    alt: "Zlatno pečeni komadi domaće proje sa sirom na keramičkom tanjiru",
-    description: "Mekana proja sa sirom, za doručak uz jogurt ili malu pauzu izmedju igre i novih avantura.",
-    ingredients: "2 jaja, 200 ml jogurta, 60 ml ulja, 150 g kukuruznog i 100 g pšeničnog brašna, 150 g sira i 1 kesica praška za pecivo.",
-    preparation: "Umutite jaja, jogurt i ulje. Dodajte brašno, prašak za pecivo i izmrvljen sir. Sipajte u podmazan pleh i pecite oko 30 minuta na 200\u00a0°C, dok proja ne porumeni.",
-  },
-  {
-    title: "Šarena čorba od povrća",
-    image: "corba",
-    alt: "Domaća čorba sa šargarepom, krompirom, graškom i tikvicom u svetloj činiji",
-    description: "Šargarepa, grašak i tikvica u toploj činiji koja poziva mališane da upoznaju nove boje i ukuse.",
-    ingredients: "1 glavica luka, 2 šargarepe, 1 krompir, 1 tikvica, 100 g graška, 1 l vode, 1 kašika ulja i malo peršuna.",
-    preparation: "Na ulju kratko dinstajte luk i šargarepu. Dodajte ostalo povrće isečeno na kockice i nalijte vodom. Kuvajte 25–30 minuta, dok ne omekša, pa dodajte sitno seckan peršun.",
-  },
-  {
-    title: "Voćni kolač iz rerne",
-    image: "vocni-kolac",
-    alt: "Komadi domaćeg kolača sa jabukama i zlatnom koricom na keramičkom tanjiru",
-    description: "Jednostavan kolač sa sočnim jabukama, za mirisno porodično popodne i male trenutke uživanja.",
-    ingredients: "2 jaja, 80 g šećera, 150 ml jogurta, 60 ml ulja, 200 g brašna, 1 kesica praška za pecivo i 2 jabuke.",
-    preparation: "Umutite jaja i šećer, pa dodajte jogurt i ulje. Umešajte brašno sa praškom za pecivo i jabuke isečene na kockice. Sipajte u obložen pleh i pecite 30–35 minuta na 180\u00a0°C.",
-  },
-];
-
-export default function FoodPage() {
+export default async function FoodPage() {
+  const [{ data: menu, error }, { data: recipes, error: recipesError }] = await Promise.all([getMenuContent(), getRecipesContent()]);
   return <InnerPage page="food">
     <PageIntro label="Ishrana u vrtiću" eyebrow="Iz naše kuhinje, sa pažnjom" title={<>Mali zalogaji.<br /><Underline>Veliki deo odrastanja</Underline></>}>Briga o mališanima nastavlja se i za stolom.<br className="desktop-break" /> Uz domaće obroke, druženje i dobre navike koje rastu sa njima.</PageIntro>
 
@@ -64,11 +31,13 @@ export default function FoodPage() {
 
     <section id="nedeljni-jelovnik" className={`${styles.section} ${styles.sage}`} aria-labelledby="weekly-menu-title"><div className="container">
       <div className={styles.sectionHeading} data-reveal><div><span className="eyebrow">Šta je na našem stolu?</span><h2 id="weekly-menu-title">Nedelja puna<br />malih, lepih zalogaja<span className="accent-dot">.</span></h2></div></div>
-      <div className={styles.menuTop}><p>Pogledajte kako može da izgleda jedna nedelja u našoj kuhinji, od ponedeljka do petka.</p></div>
-      <p id="menu-scroll-hint" className={styles.tableHint}><Icon name="arrow" />Pomerite tabelu udesno za sve obroke.</p>
-      <div className={styles.tableScroll} role="region" aria-label="Nedeljni plan ishrane, primer jelovnika" tabIndex={0}>
-        <table className={styles.mealTable}><caption>Primer nedeljnog plana ishrane</caption><thead><tr><th scope="col">Dan</th><th scope="col">Doručak</th><th scope="col">Voćna užina</th><th scope="col">Ručak</th><th scope="col">Popodnevna užina</th></tr></thead><tbody>{weeklyMenu.map(day => <tr key={day.day}><th scope="row">{day.day}</th><td>{day.breakfast}</td><td>{day.fruit}</td><td>{day.lunch}</td><td>{day.snack}</td></tr>)}</tbody></table>
-      </div>
+      {error ? <ContentNotice error /> : menu?.days.length ? <>
+        <div className={styles.menuTop}><p>{menu.title}{menu.validFrom && <> · Od {formatNewsDate(menu.validFrom)}</>}{menu.validTo && <> do {formatNewsDate(menu.validTo)}</>}</p>{menu.note && <p>{menu.note}</p>}</div>
+        <p id="menu-scroll-hint" className={styles.tableHint}><Icon name="arrow" />Pomerite tabelu udesno za sve obroke.</p>
+        <div className={styles.tableScroll} role="region" aria-label={menu.title} aria-describedby="menu-scroll-hint" tabIndex={0}>
+          <table className={styles.mealTable}><caption>{menu.title}</caption><thead><tr><th scope="col">Dan</th><th scope="col">Doručak</th><th scope="col">Voćna užina</th><th scope="col">Ručak</th><th scope="col">Popodnevna užina</th></tr></thead><tbody>{menu.days.map(day => <tr key={day.day}><th scope="row">{day.day}</th><td>{day.breakfast}</td><td>{day.fruit}</td><td>{day.lunch}</td><td>{day.snack}</td></tr>)}</tbody></table>
+        </div>
+      </> : <ContentNotice>Nedeljni jelovnik će uskoro biti dostupan.</ContentNotice>}
       <div className={styles.questionBox} data-reveal><div><h3>Imate pitanje o ishrani svog deteta?</h3><p>Razgovarajte sa nama o alergijama, namirnicama i potrebama svog deteta. Mogućnosti i uslove posebne ishrane dogovaramo u direktnom razgovoru.</p></div><Link href="/kontakt/" className="text-link">Javite nam se<Icon name="arrow" /></Link></div>
     </div></section>
     <section id="kuvar-panoramice" className={`${styles.section} ${styles.white}`} aria-labelledby="kuvar-panoramice-title">
@@ -78,9 +47,9 @@ export default function FoodPage() {
           <h2 id="kuvar-panoramice-title">Kuvar Panoramice<span className="accent-dot">.</span></h2>
           <p>Ideje za male porodične trenutke i zajedničko uživanje u obrocima.</p>
         </div>
-        <div className={foodStyles.recipeGrid}>
-          {recipes.map(recipe => <article className={foodStyles.recipeCard} key={recipe.image} data-reveal>
-            <Image className={foodStyles.recipeImage} src={`/images/recipes/${recipe.image}.webp`} alt={recipe.alt} width={960} height={640} sizes="(max-width: 750px) calc(100vw - 40px), (max-width: 1024px) calc((100vw - 88px) / 2), 384px" />
+        {recipesError ? <ContentNotice error /> : recipes.length ? <div className={foodStyles.recipeGrid}>
+          {recipes.map(recipe => <article className={foodStyles.recipeCard} key={recipe.id} data-reveal>
+            <Image className={foodStyles.recipeImage} src={recipe.image} alt={recipe.alt} width={960} height={640} sizes="(max-width: 750px) calc(100vw - 40px), (max-width: 1024px) calc((100vw - 88px) / 2), 384px" />
             <div className={foodStyles.recipeBody}>
               <h3>{recipe.title}</h3>
               <p className={foodStyles.recipeDescription}>{recipe.description}</p>
@@ -90,7 +59,7 @@ export default function FoodPage() {
               </dl>
             </div>
           </article>)}
-        </div>
+        </div> : <ContentNotice>Recepti iz Panoramica kuvara će uskoro biti dostupni.</ContentNotice>}
       </div>
     </section>
   </InnerPage>;

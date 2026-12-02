@@ -3,7 +3,7 @@ import Link from "next/link";
 import { InnerPage, PageIntro, Underline } from "../components/inner-page";
 import { ContentSection, Faq, InfoCards, RelatedLink } from "../components/content-sections";
 import { Icon } from "../components/icons";
-import { newsPosts } from "../data/news";
+import { getNewsContent } from "../../lib/sanity/content";
 import shared from "../components/content-sections.module.css";
 import styles from "./parents.module.css";
 
@@ -12,7 +12,8 @@ export const metadata: Metadata = {
   description: "Sve na jednom mestu: adaptacija deteta na vrtić, saradnja i podrška porodici, edukativni tekstovi i korisni materijali za roditelje.",
 };
 
-export default function ParentsPage() {
+export default async function ParentsPage() {
+  const { data: newsPosts } = await getNewsContent();
   const parentPosts = newsPosts.filter(post => post.category === "Za roditelje");
 
   return <InnerPage page="parents">

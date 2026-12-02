@@ -1,8 +1,8 @@
 import type { IconName } from "../components/icons";
 
-type TeamMember = { name: string; title: string; text: string; photo: string; photoPosition?: string };
+export type TeamMember = { name: string; title: string; text: string; photo: string; photoPosition?: string; photoAlt?: string };
 type TeamSupport = { icon: IconName; title: string; label: string; text: string };
-type TeamGroup = { id: string; icon: IconName; profession: string; text: string; members: TeamMember[]; support?: TeamSupport[] };
+export type TeamGroup = { id: string; icon: IconName; profession: string; text: string; members: TeamMember[]; support?: TeamSupport[] };
 
 // Names, biographies and stock portraits are demo content until the client supplies the roster.
 // Support descriptions are adapted from panoramica.rs/logoped-u-vrticu/ and panoramica.rs/doktor/.
@@ -50,10 +50,6 @@ export const teamGroups: TeamGroup[] = [
   {
     id: "doktori", icon: "heart", profession: "Doktori",
     text: "Stručna medicinska lica brinu o zdravlju dece i prate njihov rast i razvoj kroz redovne posete i specijalističke preglede u našem vrtiću.",
-    support: [
-      { icon: "heart", title: "Pedijatar u vrtiću", label: "Jednom nedeljno", text: "Saradnja sa Domom zdravlja Vizim omogućava da stručno lice iz oblasti pedijatrije jednom nedeljno dolazi u naš vrtić." },
-      { icon: "certificate", title: "Specijalistički pregledi", label: "Jednom godišnje", text: "Organizujemo godišnje preglede fizijatara i stomatologa, koji prate zdravlje dece i njihov napredak u rastu i razvoju." },
-    ],
     members: [],
   },
 ];

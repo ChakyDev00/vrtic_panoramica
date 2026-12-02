@@ -802,3 +802,142 @@ Ove novije korisnikove odluke imaju prednost u odnosu na ranije predloge:
 - Tri prethodne rute `/kutak-za-roditelje/adaptacija-deteta/`, `/kutak-za-roditelje/saradnja-i-podrska/` i `/kutak-za-roditelje/edukativni-kutak/` uklanjaju se iz aplikacije i statičkog izvoza. Njihove stavke menija i footera zamenjuje link na objedinjeni Kutak; Upis ostaje poslednja podstavka. Link o adaptaciji sa Upisa vodi na novu sekciju `#adaptacija-deteta`.
 - Zadržani su zajednički dizajn, fotografije iz lokalne arhive, Fredoka, srpska latinica sa „dj”, FAQ sa radom tastaturom, završni CTA, statički izvoz, produkcioni prefiks i postojeći režim kontakta. CMS povezivanje i objavljivanje nisu deo izmene.
 - Po naknadnoj korisnikovoj korekciji, levi sadržaj sve tri sekcije (nadnaslov, naslov i fotografija kada postoji) prati desnu kolonu pri skrolovanju, sa razmakom od 110 px ispod vrha prozora, i zaustavlja se na kraju svoje sekcije. Koristi se zajednički `stickyLead`; do širine 750 px sadržaj ostaje u redovnom toku iznad teksta.
+
+## 59. Sanity CMS povezivanje — 28. novembar 2026.
+
+- Po korisnikovom nalogu povezan je projekat `l5bwhvuy`, dataset `production`. Zaseban Studio u `studio/` sadrži fotografije, novosti/blog, zaposlene i jedan zajednički nedeljni jelovnik. Ovo sprovodi prošireni CMS obim iz odeljka 32.
+- Fotografije nose objekat, kategoriju, redosled, izbor za početnu i CLIL/Eko oznake; iste zapise koriste sve odgovarajuće galerije. Objave koriste Portable Text, generisane linkove na podnaslove i SEO podatke. Zaposleni se grupišu po postojećim profesijama. Jelovnik je jedna tabela za oba objekta, bez automatskog zakazivanja i arhive.
+- Javne stranice čitaju samo objavljene dokumente. Dataset je pri povezivanju bio prazan. Početni unos uneo je 16 fotografija, tri teksta, 11 probnih članova tima i jedan jelovnik kao 31 nacrt, bez javnog objavljivanja tih materijala. Konačna imena, tekstovi, raspodela fotografija i jelovnik proveravaju se pre Publish.
+- Serverski Next.js build je pripremljen za Vercel ili kompatibilan Node.js hosting, sa osvežavanjem podataka na 60 sekundi i opcionim potpisanim webhookom. Nove adrese članaka rade bez novog builda. GitHub Pages ostaje odvojeni prezentacioni prikaz lokalnih podataka; uspešno prazan CMS se ne popunjava probnim sadržajem.
+- Prošli su lint, CMS testovi, oba Next.js builda, Studio provera tipova i build, kao i mobilni/desktop prikaz. Test preko stvarnog API-ja potvrdio je novu adresu objave, tekst, slike, zajedničke galerije, izmenu preko webhooka i 404 posle brisanja. Dva privremena tehnička zapisa su uklonjena.
+- Hosting sajta ostaje otvoren izbor izmedju Loopije i Vercela; za Loopiju se proverava konkretna Node.js podrška. Nisu menjani domen, DNS, postojeći sajt ili e-mail. Kontakt i upis forme zadržavaju prethodni režim. `noindex` ostaje do odobrenja javnog lansiranja.
+- Konfiguracija i uputstvo su u `docs/SANITY.md`; primer promenljivih je `.env.example`. Prijava je lična, javno čitanje ne koristi token, a pristupni podaci se ne upisuju u repozitorijum.
+
+## 60. Ulaz u Studio sa adrese sajta — 28. novembar 2026.
+
+- Na korisnikov predlog `/studio` postaje jednostavan ulaz za urednika. U serverskoj Next.js/Vercel verziji preusmerava na postojeći `https://panoramica-l5bwhvuy.sanity.studio`, uz očuvanje unutrašnje putanje i query parametara.
+- Posle povezivanja domena ulaz je `https://www.panoramica.rs/studio`. Posle preusmeravanja adresna traka prikazuje Sanity adresu. Postojeća šema, dataset, prijava i odvojeni Studio ostaju isti.
+- Preusmeravanje se ne dodaje statičkom GitHub Pages izvozu, koji koristi direktan Studio link.
+
+## 61. Dizajnersko prilagodjavanje Studija — 28. novembar 2026.
+
+- Na korisnikov zahtev lokalni Sanity Studio vizuelno prati sajt: Panoramica logo, Fredoka, krem površine, tirkizna tema, topli akcenti i zaobljenja. Prilagodjavanje koristi Sanity komponente i podržanu temu, uz očuvanje standardne prijave, pretrage i objavljivanja.
+- Nova početna strana ima četiri celine: Fotografije, Novosti i priče, Naš tim i Nedeljni jelovnik. Prečice otvaraju dodavanje sadržaja ili postojeće zapise. Jelovnik i dalje koristi jedinstveni dokument `weekly-menu`.
+- Urednik dobija kratko uputstvo uz svaku formu, smislene grupe polja, objašnjenja uz unos i pomoć za nacrte, Publish, povlačenje i tematske galerije. Dokumenti zadržavaju iste tipove, nazive polja i podatke; migracija i novo objavljivanje sadržaja nisu potrebni.
+- Fotografije i zaposleni se početno prikazuju po redosledu, novosti od najnovijih. Pregledi zapisa koriste čitljive nazive objekata i datume. Datumi ne uvode automatsko zakazivanje.
+- Prošli su Studio provera tipova i build, lint i build javnog sajta. Izolovan pregled stvarnih komponenti početne na 360, 390, 768, 1024 i 1440 px potvrdio je učitavanje fontova, odsustvo horizontalnog prelivanja i otvaranje pomoći tastaturom. Prijavljeni rad formi i stvarna navigacija nisu provereni: CLI trenutno nema auth token. Novi izgled nije objavljen na postojeću Studio adresu; sadržaj dataseta nije menjan.
+
+## 62. Objavljivanje prilagodjenog Studija — 28. novembar 2026.
+
+- Nakon korisnikovog prikaza stare verzije objavljen je pripremljeni novi dizajn u postojeću aplikaciju `xhgp5u7a1iopoitur3rio8jb`. Sanity CLI potvrdio je objavu šeme i uspešan deploy na `https://panoramica-l5bwhvuy.sanity.studio/`.
+- Novi početni ekran dostupan je na `/pocetna`; stari link `/structure` i dalje otvara alat za sadržaj. Ista Studio aplikacija ostaje povezana sa Sanity Dashboard-om. Već otvoren prikaz po potrebi osvežiti.
+- Javna provera potvrdila je HTTP 200 za obe putanje, logo i Fredoka font. JavaScript fajl sa novim komponentama, logo i font poklapaju se sa lokalnim buildom. Ova provera ne predstavlja potvrdu svih prijavljenih uredničkih tokova.
+- Objava ažurira Studio i šemu; postojeći dokumenti i nacrti nisu menjani niti objavljivani.
+
+## 63. Panoramica kuvar u CMS-u — 28. novembar 2026.
+
+- Na korisnikov zahtev dodaje se peta CMS celina **Panoramica kuvar**, u alatu Sadržaj i na početnoj Studija, sa prečicama **Dodaj jelo** i **Sva jela**. Svako jelo je zaseban `recipe` dokument sa Sanity-generisanim ID-jem.
+- Urednik može dodati i izmeniti naziv, kratak opis, fotografiju i alt opis, sastojke sa količinama, kratku pripremu i redosled. Obavezna polja imaju validaciju i kratka uputstva. Ostaju standardni nacrti, Publish, Unpublish i Delete.
+- `/ishrana/#kuvar-panoramice` u serverskoj verziji čita samo objavljene recepte, po redosledu i nazivu, uz osvežavanje na 60 sekundi i podršku postojećeg potpisanog webhooka. Prazan CMS i greška imaju zasebne poruke. Statički pregled zadržava lokalne primere. Broj kartica više nije ograničen na tri, što zamenjuje ograničenje iz odeljka 55; postojeći izgled i odnos fotografija 3:2 ostaju.
+- Postojeća tri recepta i fotografije izdvojeni su u zajedničke lokalne podatke. Uvoz recepata pravi isključivo nacrte i preskače postojeće zapise po `sourceKey`, bez prepisivanja uredničkih izmena. Oni ostaju porodične ideje, bez tvrdnje da su potvrdjeni recepti kuhinje ustanove.
+- Nova celina i šema objavljene su u postojećem Studiju `https://panoramica-l5bwhvuy.sanity.studio/`. Stvarni API potvrdio je tri potpuna nacrta recepata, njihove WebP fotografije i redosled 10/20/30; zbirno postoji 34 nacrta. Ponovni uvoz preskočio je sva tri recepta. Nijedan recept nije javno objavljen.
+- Prošli su lint, sedam CMS testova, statički i serverski Next.js build, Studio provera tipova i build. Izolovan prikaz početne Studija i statički kuvar provereni su na 360, 390, 768, 1024 i 1440 px, bez prelivanja i JavaScript grešaka; tablet raspored dodatno proverava četiri i pet jela. Objavljeni Studio bundle poklapa se sa lokalnim buildom. Javni sajt nije ponovo objavljivan.
+
+## 64. Video u predstavljanju vrtića na početnoj — 2. decembar 2026.
+
+- U sekciji „Veliki svet počinje malim koracima” fotografija se zamenjuje postojećim `panoramica-hero-hq.webm` snimkom. Zaobljeni krem okvir, nagib, ukrasi, tekst i raspored sekcije ostaju.
+- Video se prikazuje bez tamnog preliva, uz tihu petlju, pauzu i uključivanje zvuka. Koristi postojeći poster, podršku za smanjeno kretanje i pauziranje van vidljivog dela stranice. Kontrole svakog prikaza povezane su sa sopstvenim videom.
+- Hero zadržava postojeći video i izgled. Objava sajta nije zatražena.
+
+## 65. Originalni video sa starog sajta u Hero sekciji — 2. decembar 2026.
+
+- Hero koristi originalni [Panoramica promo video](https://www.youtube.com/watch?v=ZGUOZCijO4E), koji je povezan i sa starim sajtom. Ova novija odluka zamenjuje prethodni izbor Hero snimka; zaseban video u predstavljanju vrtića iz odeljka 64 ostaje.
+- Ceo snimak od približno 113 sekundi sa originalnim zvukom čuva se lokalno u optimizovanom MP4 formatu: 1080p za veće ekrane i 720p do širine 750 px. Mobilni prikaz učitava samo manju verziju; ako ona ne uspe, pokušava 1080p.
+- Poster je kadar iz istog originalnog videa. Ostaju postojeći tekst, dugmad, tamni preliv, boje i raspored, bez tekstualne senke.
+- Ostaju početno isključen zvuk, petlja, inline reprodukcija na telefonu, pauza i nastavak, pauziranje van ekrana, podrška za smanjeno kretanje i rezervna slika pri grešci. Produkcioni prefiks važi za sve nove materijale. Objava sajta nije zatražena.
+
+## 66. Uvod u vaspitno-obrazovni rad — 2. decembar 2026.
+
+- U sekciji `/#programi` prethodni naslov i kratak uvod zamenjuju se naslovom **Predškolski program „Godine uzleta“**, podnaslovom **Vaspitno-obrazovni rad – učimo kroz igru i istraživanje** i oba pasusa sa korisnikove slike, o projektnom pristupu, igri, istraživanju i saradnji sa porodicom i lokalnom zajednicom.
+- Ispod opisa je poruka „Saznajte više o Osnovama programa „Godine uzleta“.” i aktivan link **UNICEF – Godine uzleta** ka `https://www.unicef.org/serbia/godine-uzleta`, koji se otvara u novoj kartici.
+- Četiri postojeće kartice programa ostaju ispod novog uvoda. Prikaz koristi postojeći font, boje i kontejner, sa čitljivom širinom pasusa i razmacima prilagodjenim telefonu. Objava sajta nije zatražena.
+
+## 67. CLIL tekstovi prema dostavljenim slikama — 2. decembar 2026.
+
+- Korisnikov tekst sa dve slike smisleno se prilagodjava stranici `/clil/`: značenje metode, razlozi za primenu, praktično učenje i postepeno usvajanje engleskog kao drugog jezika. Zadržavaju se postojeći vizuelni sistem, primeri aktivnosti, galerija i završni CTA.
+- Sada dostavljeni materijal odredjuje fokus CLIL rada na **uzrast 4–6 godina**. Taj podatak prikazuje se u uvodu i pitanjima CLIL stranice i zajedničkoj kartici na početnoj, stranici o vrtiću i sva četiri programa. Ovo zamenjuje ranije otvorenu potvrdu uzrasta iz odeljaka 7.2, 28 i 30.
+- Objašnjenje povezuje jezik sa sadržajem, mišljenjem i praktičnim iskustvom. Pesmice, bajke, crtanje, stvaranje, jednostavni eksperimenti i svakodnevne situacije daju smisao novim rečima; razumevanje se razvija kroz njihovu primenu u novom kontekstu. Aktivnosti se vode na engleskom, uz slike, gestove, primere i podršku obučenog nastavnika.
+- Posebna sekcija objašnjava spontanu komunikaciju na drugom jeziku. Pitanja roditelja obuhvataju prethodno znanje, uzrast, upotrebu engleskog, napredak i podršku kod kuće. Kratke rečenice posle višegodišnjeg rada predstavljene su kao cilj uz individualni tempo, kontinuitet i redovno pohadjanje. Ne prenose se tvrdnja da je CLIL jedina uspešna metoda ni obećanje jednakog rezultata za svako dete posle tri godine.
+- Menja se samo lokalni sadržaj sajta; objavljivanje nije zatraženo.
+
+## 68. English Club kao CLIL partner — 2. decembar 2026.
+
+- Na korisnikov zahtev na kraju `/clil/`, posle pitanja roditelja i pre zajedničkog završnog CTA, dodaje se sekcija **Naš partner — English Club** (`#partner`).
+- Sa [dostavljene stranice o partneru](https://englishclub.rs/ko-smo-mi/) preuzeti su zvanični logo i sažetak o učenju i edukaciji na engleskom, kombinovanju CLIL-a i Storytelling-a i aktivnom, kreativnom i logičkom razmišljanju dece. Tekst je prilagodjen, bez izvornih tvrdnji o jedinstvenosti škole ili garantovanom nivou znanja.
+- Originalni PNG logo čuva se lokalno u izvornim bojama, proporcijama i veličini 240 × 89 px. Prikazuje se na beloj podlozi; na telefonu stoji iznad teksta. Link „Upoznajte English Club” aktivno otvara čistu izvornu adresu u novoj kartici, bez dodatih parametara iz poslatog URL-a.
+- Zadržani su Fredoka, postojeća paleta, tekstualni stil linka i produkcioni prefiks. Objavljivanje nije zatraženo.
+
+## 67. Tekst pripremnog predškolskog programa — 2. decembar 2026.
+
+- Na `/programi/spremni-za-novi-svet/` blok „O programu” dobija naslov **Pripremni predškolski program** i sva tri pasusa sa korisnikove slike: priprema kao kontinuiran proces u skladu sa Osnovama programa „Godine uzleta“, celovit razvoj i individualnost deteta, kao i motivacija za učenje kroz igru, istraživanje i neposredno iskustvo.
+- Tekst zamenjuje prethodni opis u postojećem bloku, uz istu ilustraciju, uzrast, font, boje i responzivni raspored. Uvod, ciljevi, aktivnosti, saradnja sa porodicom i ostale sekcije ostaju u postojećoj strukturi. Objava sajta nije zatražena.
+
+## 68. Redovne i dodatne aktivnosti — 2. decembar 2026.
+
+- Na `/dodatne-aktivnosti/` uvodi se podela prema trećoj korisnikovoj slici. **Redovne aktivnosti**, ovim redom: radionice engleskog po CLIL metodi, ritmika, muzičke radionice, korektivna gimnastika i radionice za podsticanje emocionalnog razvoja. **Dodatne aktivnosti**, sa nadnaslovom „Izborni programi i aktivnosti”: likovna radionica „Veseli prstići”, Sportić i folklor.
+- Preneti su svi pasusi sa prve dve slike za šest opisanih aktivnosti, uključujući učestalost radionica i rad pedagoga. Postojeći opis ritmike je sačuvan, a engleski predstavljen kroz CLIL sa linkom na detaljnu stranicu. Muzičke radionice zamenjuju „U svetu pesama”; prethodni zasebni „Muzikanti” i „Ples” više se ne prikazuju kao dodatni izbori.
+- Preostali postojeći sadržaji (noćenja, izleti, kulturne posete, Montessori program, ekološke aktivnosti i interaktivna soba) sačuvani su ispod nove podele u celini „Druženja i istraživanje”. Njihovi fragmenti ostaju dostupni. Ovo zamenjuje raniju jedinstvenu listu iz odeljka 51.
+- Grupe imaju naslove drugog nivoa, a aktivnosti trećeg. Sačuvani su postojeći prikaz sa fotografijama gde su dostupne, Fredoka, boje, srpska latinica sa „dj”, FAQ, zajednički CTA i produkcioni prefiks. Objava sajta nije zatražena.
+
+## Naša mala biblioteka — 2. decembar 2026.
+
+- Kartica biblioteke u zajedničkoj sekciji posebnosti koristi sažetak dostavljenog teksta: biblioteke u oba objekta, samostalni izbor i pozajmljivanje za čitanje kod kuće, darivanje i čuvanje knjiga. Izmena se odražava na početnoj, stranici o vrtiću i svim programima.
+- `/nas-svet/biblioteka/` dobija naslov **Naša mala biblioteka raste zajedno sa našom decom**, svih pet pasusa iz korisnikovog priloga i istaknutu završnu poruku. Kartice aktivnosti i odgovori roditeljima uskladjuju se sa tim tekstom, uključujući novu namenu starih i oštećenih knjiga.
+- Obe dostavljene fotografije polica čuvaju se lokalno kao optimizovani WebP. Prva zamenjuje prethodnu ilustrativnu fotografiju u kartici i uvodnom bloku; galerija prikazuje obe cele portretne fotografije, sa uvećavanjem, listanjem i radom tastaturom. Fotografijama se ne dodeljuju pojedinačni objekti bez potvrde.
+- Ostaju Fredoka, postojeća paleta, latinica sa „dj”, zajednički završni CTA, statički izvoz i produkcioni prefiks. Objava sajta nije zatražena.
+
+## 68. Nova montaža videa u predstavljanju vrtića — 2. decembar 2026.
+
+- Po korisnikovom zahtevu, iz dva dostavljena WhatsApp originala napravljena je nova montaža za sekciju „Veliki svet počinje malim koracima”. Šest izabranih kadrova prikazuje ulazni prostor, sobe za igru i istraživanje, kreativne kutke i trpezariju.
+- Nova petlja traje 15,3 sekunde, sa prelazima od 0,3 sekunde i povratkom na početni kadar. Kadar 576 × 640 koristi punu širinu izvornih uspravnih snimaka 576 × 1024, bez prethodnog širokog izvoza i njegovog dodatnog uvećavanja u okviru. Blago su korigovani boja i oštrina; dodatni detalji i HD rezolucija nisu izmišljani.
+- U toj sekciji koriste se `panoramica-about-tour.mp4` i odgovarajući novi poster. Ostaju postojeći okvir, tekst, raspored, kontrole, podrška za smanjeno kretanje i pauziranje van ekrana. Originalni zvuk drugog snimka ima blagi početak i kraj, a početno je isključen.
+- Izvorni fajlovi i zasebni Hero video ostaju neizmenjeni. Montaža je ponovljiva kroz `scripts/build-about-video.mjs`. Objava sajta nije zatražena.
+
+## 69. Saradnja sa Domom zdravlja Vizim — 2. decembar 2026.
+
+- Na `/nas-tim/#tim-doktori` dve informativne kartice zamenjuje jedan partnerski blok: originalni Vizim logo, naziv Doma zdravlja, oba korisnikova pasusa o saradnji i direktan link ka `https://www.vizim.co.rs/`.
+- Tekst navodi dolazak stručnog lica pedijatrije jednom nedeljno i redovne godišnje specijalističke preglede fizijatara i stomatologa. Dostavljeni tekst je sačuvan; naziv Vizim u prvom pasusu je takodje aktivan link.
+- Logo je sa zvaničnog sajta sačuvan lokalno, uz izvorne boje, transparentnost i proporcije. Na računaru je levo od teksta, a na telefonu iznad. Oba linka otvaraju čistu adresu sajta u novoj kartici, uz pristupačan opis.
+- Ostaju postojeći naslov i opis odeljka Doktori, ostale profesije, Fredoka, boje, zaobljenja i produkcioni prefiks. Objava sajta nije zatražena.
+
+## 70. Slana soba prema dostavljenim tekstovima — 2. decembar 2026.
+
+- Tekst sa obe korisnikove slike smisleno je rasporedjen na `/slana-soba/`: predstavljanje i datum otvaranja, objašnjenje haloterapije i potencijalnih blagodeti, ambijent i oprema, igra i druženje, organizacija boravka i pitanja roditelja. Završne poruke iz priloga izdvojene su u uvodu i tekstu.
+- Novodostavljeni podaci odredjuju boravak grupe tokom **10 uzastopnih radnih dana**, sa pojedinačnim trajanjem **20–45 minuta**, u zavisnosti od uzrasta. Prikazani su u dve pregledne kartice i uskladjenom FAQ-u. Ovo zamenjuje ranije nepotvrdjene podatke o ciklusu i trajanju iz odeljka 57.
+- Preneti su detalji o halogeneratoru, kontroli slanog aerosola, temperaturi i vlažnosti, osvetljenju, senzornoj igri, nadzoru vaspitača i odgovarajućoj hidrataciji. Prethodna pisana saglasnost deo je upisne dokumentacije; kod zdravstvenih tegoba navodi se i preporuka pedijatra.
+- Svih šest navedenih blagodeti ostaje označeno kao potencijalno, uz kratak kontekst da su dokazi o zdravstvenim efektima ograničeni. Medicinski kontekst prati informacije koje navodi [American Lung Association](https://www.lung.org/blog/promising-placebo-salt-halotherapy); ne obećava se zdravstveni ishod. Ovo dopunjuje raniji prikaz prostora iz odeljaka 40 i 57 korisnikovim novim tekstom.
+- Sačuvani su postojećih šest fotografija, galerija sa uvećavanjem, font Fredoka, paleta, latinica sa „dj”, postojeći fragmenti sekcija, navigacija i zajednički završni CTA. Dodati stilovi ograničeni su na stranicu slane sobe. Objava sajta nije zatražena.
+
+## 71. Ispravka Sanity prijave — 2. decembar 2026.
+
+- Korisnik je prijavio „EventSource connection failed” sa statusom 401 pri otvaranju sadržaja u objavljenom Studiju. Provereni su pristup projektu i postojeći CORS unosi; objavljeni origin već ima uključeno Allow credentials. Ovaj 401 označava odbijenu sesiju.
+- Studio eksplicitno koristi `auth: { loginMethod: "token" }`, tako da API i EventSource koriste lični sesijski token urednika, bez oslanjanja na dostupnost kolačića drugih sajtova. Standardna Sanity prijava i članstvo u projektu ostaju osnova pristupa. Tajne se ne upisuju u kod.
+- Izmena je objavljena u postojeću Studio aplikaciju. Prošli su Studio provera tipova, lint konfiguracije i build. Lokalni produkcioni prikaz sa stvarnim pristupom otvorio je svih pet celina i formu postojeće fotografije, sa HTTP 200 na autentifikovanim vezama i bez JavaScript/API grešaka. Bez sesije i sa nevažećom sesijom prikazuje se nova prijava.
+- Objavljene putanje i resursi su dostupni, a aplikacioni bundle je identičan lokalnom buildu. Novi izolovani prozor vodi na zvaničnu Sanity prijavu koja traži token sesiju. Postojeći dokumenti nisu menjani tokom provere; javni Next.js sajt nije ponovo objavljivan. Uputstvo za osvežavanje i ponovnu prijavu dodato je u `docs/SANITY.md`.
+
+## 71. O vrtiću, objekti i tim prema novim prilozima — 2. decembar 2026.
+
+- Sadržaj sa četiri korisnikove slike rasporedjen je na postojeće `/o-vrticu/`, `/objekti/` i `/nas-tim/`, bez novih glavnih stranica. Tekst je jezički povezan i organizovan prema nameni svake stranice; ne prenose se uredničke napomene sa žutom pozadinom.
+- „O nama” predstavlja toplo, sigurno i podsticajno okruženje za decu od 12 meseci do 7 godina, savremene pedagoške pristupe, individualne potrebe i celovit razvoj. Partnerstvo sa roditeljima povezano je sa postojećom celinom o porodici i Kutkom za roditelje.
+- U `#misija-vizija-i-vrednosti` dve pregledne celine sadrže punu misiju i viziju iz priloga, svih sedam načina ostvarivanja misije i svih šest pravaca vizije. Ovo proširuje raniji sažetak iz odeljka 46. Nepotpuna završna rečenica sa slike preoblikovana je u smislenu poruku o zajednici koja uči, raste i razvija se zajedno.
+- „Objekti i prostor” dobija zajednički uvod o oba objekta i njihovom sigurnom, funkcionalnom i podsticajnom okruženju. Prikazuje osam već dostupnih fotografija prostora iz stare galerije, po četiri u postojećoj raspodeli objekata, bez kuhinje ili doktorske sobe. Fotografije imaju uvećavanje, kružno listanje, Escape i povratak fokusa. Ranije uklonjena zasebna sekcija o opremljenosti se ne vraća; postojeće mape i podaci ostaju.
+- „Naš tim” dobija uvod o medicinskim sestrama – vaspitačima, strukovnim i diplomiranim vaspitačima, saradnicima, rukovodiocima i pomoćnom osoblju, zajedničkom učenju i vrednostima tima. Postojeće profesije, zaposleni i Vizim partnerstvo ostaju. Najavljeni novi klipovi i fotografije čekaju dostavljanje, bez javnih praznih mesta ili najava.
+- `#postani-deo-naseg-tima` koristi novi poziv za pridruživanje, stručne kompetencije, ljubav prema deci, timski duh i podršku profesionalnom razvoju. `#prijava-za-posao` sadrži obavezne ime, telefon, e-mail, stručnu spremu/zvanje, poziciju i PDF CV, kao i opciona polja za iskustvo i predstavljanje. Izbor pozicija: Medicinska sestra – vaspitač, Vaspitač, Stručni saradnik, Kuvar, Pomoćno osoblje i Ostalo.
+- Formular lokalno proverava kontakt podatke, dužine unosa, PDF nastavak/tip i početni potpis dokumenta, prazan fajl i ograničenje od 5 MB. Omogućava zamenu i uklanjanje CV-ja, povezane greške i fokus na prvo neispravno polje. Bez JavaScript-a je onemogućen. Kao postojeće forme, nema konfigurisan servis za slanje: to piše pre popunjavanja, dugme glasi „Proverite prijavu”, a ispravan unos jasno kaže da prijava i CV nisu poslati. Podaci i fajl ostaju u pregledaču; zadržan je postojeći e-mail za karijeru i njegov prezentacioni režim.
+- Ostaju Fredoka, paleta, stabilni fragmenti, zajednički završni CTA, srpska latinica sa „dj” i produkcioni prefiks. CMS, postojeći nacrti i objavljivanje sajta nisu menjani.
+
+## 72. Praćenje naslova u svim podeljenim sekcijama — 2. decembar 2026.
+
+- U svim sekcijama sa levim naslovom i desnim sadržajem levi blok prati skrolovanje, sa razmakom od 110 px od vrha prozora, i zaustavlja se na kraju pripadajuće celine. Ovo proširuje ranije pojedinačne odluke iz odeljaka 52, 56 i 58 na sve zajedničke `ContentSection` sekcije, uključujući slanu sobu, aktivnosti, roditeljske informacije i prijavu za posao.
+- Isto ponašanje koriste posebni rasporedi koraka i pitanja na CLIL i Eko stranicama, objašnjenje drugog jezika, ciljevi četiri programa, poziv budućim članovima tima i praktična pitanja o dodatnim aktivnostima. Nadnaslov i prateći sadržaj leve kolone ostaju povezani sa naslovom.
+- Koristi se zajednički CSS sa izvornim `position: sticky`, bez dodatnih skripti ili odloženog pomeranja. Na jednokolonskom prikazu naslov ostaje u redovnom toku: do 750 px za zajedničke sekcije, odnosno do 850 px za korake i FAQ na stranicama CLIL i Eko-škole.

@@ -6,7 +6,8 @@ import { Icon } from "./icons";
 import { galleryLocationName, type GalleryPhoto } from "../data/gallery";
 import styles from "./photo-lightbox.module.css";
 
-export type LightboxPhoto = Pick<GalleryPhoto, "src" | "alt" | "caption" | "category"> & {
+export type LightboxPhoto = Pick<GalleryPhoto, "src" | "alt" | "caption"> & {
+  category: GalleryPhoto["category"] | "Biblioteka";
   locationId?: GalleryPhoto["locationId"];
   width?: number;
   height?: number;
