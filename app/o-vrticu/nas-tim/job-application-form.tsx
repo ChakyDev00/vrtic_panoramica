@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState, useSyncExternalStore, type FormEvent } from "react";
-import { Icon } from "../components/icons";
+import { Icon } from "../../components/icons";
 import { jobPositions, validateCv, validateJobApplication, type JobErrors, type JobField } from "./job-application-validation";
 import styles from "./job-application-form.module.css";
 

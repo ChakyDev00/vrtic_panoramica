@@ -1,12 +1,12 @@
 "use client";
 
 import { useRef, useState } from "react";
-import Image from "../components/site-image";
-import { Icon } from "../components/icons";
-import { PhotoLightbox } from "../components/photo-lightbox";
-import { saltRoomPhotos } from "../data/salt-room";
-import shared from "../components/inner-page.module.css";
-import gallery from "../components/activity-gallery.module.css";
+import Image from "../../components/site-image";
+import { Icon } from "../../components/icons";
+import { PhotoLightbox } from "../../components/photo-lightbox";
+import { saltRoomPhotos } from "../../data/salt-room";
+import shared from "../../components/inner-page.module.css";
+import gallery from "../../components/activity-gallery.module.css";
 import styles from "./salt-room.module.css";
 
 export function SaltRoomGallery() {

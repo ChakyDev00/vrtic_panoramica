@@ -39,7 +39,7 @@ export function ActivityGallery({ title, description, photos }: Props) {
           </figure>
         </li>)}
       </ul>
-      <div className={styles.bottom}><Link className="text-link" href="/galerija/">Pogledajte celu galeriju<Icon name="arrow" /></Link></div>
+      <div className={styles.bottom}><Link className="text-link" href="/zivot-u-vrticu/galerija/">Pogledajte celu galeriju<Icon name="arrow" /></Link></div>
       <PhotoLightbox photos={photos} selected={selected} onSelect={setSelected} onClose={() => { setSelected(null); triggerRef.current?.focus({ preventScroll: true }); }} />
     </div>
   </section>;

@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { legacyRedirects } from "./lib/site-routes";
 
 const isProduction = process.env.NODE_ENV === "production";
 // Preserve the Pages preview; Vercel and build:server run a full Next.js app.
@@ -14,7 +15,7 @@ const nextConfig: NextConfig = {
       source: "/studio/:path*",
       destination: "https://panoramica-l5bwhvuy.sanity.studio/:path*",
       permanent: false,
-    }],
+    }, ...legacyRedirects.map(redirect => ({ ...redirect, permanent: true }))],
   }),
   images: {
     // Local WebP files are already optimized; SiteImage uses a Sanity CDN

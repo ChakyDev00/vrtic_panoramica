@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState, useSyncExternalStore, type FormEvent } from "react";
-import { locations } from "../data/locations";
+import { locations } from "../../data/locations";
 import styles from "./enrollment-form.module.css";
 
 type Mode = "visit" | "enrollment";

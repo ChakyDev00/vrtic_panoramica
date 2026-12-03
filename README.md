@@ -14,16 +14,20 @@ Radna verzija sajta Panoramice, izrađena u postojećem Next.js projektu prema `
 
 Po korisnikovoj korekciji od 27. novembra, javni prikaz nema oznake demo sadržaja, statusne trake ili footer napomene o radnoj verziji. Footer sadrži potpis „Made by Chaky Agency”, sa aktivnim linkom na [sajt agencije](https://chaky.agency). Podaci i poreklo fotografija i dalje se dokumentuju interno; uklanjanje oznaka ne aktivira slanje obrazaca ili CMS.
 
-Na `/nas-tim/#postani-deo-naseg-tima`, ispod svih zaposlenih, nalaze se dve kartice za buduće kolege i sekcija „Hajde da se upoznamo” sa uputstvom za CV. Komponenta i stilovi su u `app/nas-tim/careers.tsx` i `careers.module.css`. Sadržaj je prilagođen postojećoj stranici Karijera; konkurs sa isteklim rokom 03.07.2024. nije predstavljen kao aktuelan. Adresa za prijave `nevena.dinic@gmail.com` preuzeta je iz tog izvora i prati postojeći prezentacioni režim e-mail linkova. Za pitanja postoji aktivan interni link ka Kontakt formi.
+Na `/o-vrticu/nas-tim/#postani-deo-naseg-tima`, ispod svih zaposlenih, nalaze se dve kartice za buduće kolege i sekcija „Hajde da se upoznamo” sa uputstvom za CV. Komponenta i stilovi su u `app/nas-tim/careers.tsx` i `careers.module.css`. Sadržaj je prilagođen postojećoj stranici Karijera; konkurs sa isteklim rokom 03.07.2024. nije predstavljen kao aktuelan. Adresa za prijave `nevena.dinic@gmail.com` preuzeta je iz tog izvora i prati postojeći prezentacioni režim e-mail linkova. Za pitanja postoji aktivan interni link ka Kontakt formi.
 
 ## Pokretanje
 
-Važeća struktura od 28. novembra 2026: **O vrtiću · Vaspitno-obrazovni rad · Život u vrtiću · Više od vrtića · Kutak za roditelje · Kontakt**. Glavne kategorije otvaraju podmenije; podteme su sekcije stranica sa direktnim linkovima. Upis je u podmeniju Kutka za roditelje. Dalji opisi ranijih faza predstavljaju istoriju razvoja.
+Važeća struktura od 3. decembra 2026: **O vrtiću · Vaspitno-obrazovni rad · Više od vrtića · Život u vrtiću · Kutak za roditelje · Kontakt**. Glavne kategorije otvaraju podmenije; podteme su sekcije stranica sa direktnim linkovima. Upis je u podmeniju Kutka za roditelje. Dalji opisi ranijih faza predstavljaju istoriju razvoja.
 
-- O vrtiću: `/o-vrticu/` (O nama), `/objekti/` (Objekti i prostor), `/nas-tim/`.
-- Život u vrtiću: `/jedan-dan-u-panoramici/`, `/ishrana/`, `/novosti/` (Aktuelnosti iz vrtića), `/galerija/` (Foto i video galerija).
+- O vrtiću: `/o-vrticu/o-nama/` (O nama), `/o-vrticu/objekti-i-prostor/` (Objekti i prostor), `/o-vrticu/nas-tim/`.
+- Vaspitno-obrazovni rad: prva podstavka istog naziva zadržava `/#programi`, zatim slede `/vaspitno-obrazovni-rad/dodatne-aktivnosti/` i `/vaspitno-obrazovni-rad/projekti-i-dogadjaji/`. Sadržaj je sačuvan, a stari URL-ovi preusmeravaju na nove (HTTP 308 na serveru; preusmeravanje u pregledaču i rezervni link u statičkom izvozu).
+- Više od vrtića: `/vise-od-vrtica/eko-skola/`, `/vise-od-vrtica/clil/`, `/vise-od-vrtica/slana-soba/` i `/vise-od-vrtica/nasa-mala-biblioteka/`, sa sačuvanim sadržajem.
+- Život u vrtiću: `/zivot-u-vrticu/jedan-dan-u-panoramici/`, `/zivot-u-vrticu/ishrana/`, `/zivot-u-vrticu/aktuelnosti/` (Aktuelnosti iz vrtića), `/zivot-u-vrticu/galerija/` (Foto i video galerija).
 - Kutak za roditelje: `/kutak-za-roditelje/`, sa tri celine ovim redom: adaptacija deteta, saradnja i podrška roditeljima, edukacija. Uključuje pet čestih pitanja, savetovalište, radionice i zajedničke aktivnosti, dva povezana teksta i pitanja za prvi susret za preuzimanje. U sve tri sekcije leva kolona prati desni sadržaj pri skrolovanju iznad 750 px i zaustavlja se na kraju sekcije; na telefonu ostaje iznad teksta. Prethodne tri zasebne stranice su uklonjene, a link iz Upisa vodi na `#adaptacija-deteta` objedinjene stranice. Meni i footer prikazuju objedinjeni Kutak i zaseban Upis.
-- `/upis/`: šest sekcija i dve demo forme. Obrasci proveravaju unos bez slanja ili trajnog čuvanja podataka. Za proveru koristiti izmišljene podatke.
+- `/kutak-za-roditelje/upis/`: šest sekcija i dve demo forme. Obrasci proveravaju unos bez slanja ili trajnog čuvanja podataka. Za proveru koristiti izmišljene podatke.
+
+Sve javne adrese sada prate kategorije menija; kompletna mapa i preusmeravanja su u [docs/ROUTES.md](docs/ROUTES.md). Prva podstavka vaspitno-obrazovnog rada zadržava `/#programi`.
 
 Navigacija se deli kroz `app/components/site-pages.ts`. Po korisnikovoj korekciji od 27. novembra, sekcija „Video iz Panoramice” uklonjena je iz galerije; dostavljeni video ostaje u hero sekciji početne. Materijal za preuzimanje je `public/materials/pitanja-za-prvi-susret.txt`. Tekstovi, teme saradnika, plan dana i ideje za kuvar su demo predlozi. CMS i objavljivanje ostaju za kasnije.
 

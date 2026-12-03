@@ -128,7 +128,7 @@ Unpublish povlači sadržaj sa sajta i zadržava ga za kasniju obradu. Delete uk
 
 Na početnoj izabrati **Dodaj jelo** ili **Sva jela**, a u alatu Sadržaj otvoriti **Panoramica kuvar**. Svako jelo je zaseban recept: naziv, kratak opis, fotografija sa alt opisom, sastojci sa količinama, kratka priprema i redosled. Manji broj prikazuje se ranije; za isti broj koristi se abecedni red naziva. Hotspot i crop podešavaju kadar fotografije 3:2. Sastojci i priprema čuvaju nove redove.
 
-Klik na Publish prikazuje recept na `/ishrana/#kuvar-panoramice` u povezanoj serverskoj verziji sajta, uz isto osvežavanje od 60 sekundi kao ostali CMS sadržaji. Broj jela nije ograničen na tri. Za izmene otvoriti postojeći recept i ponovo Publish. Unpublish ili Delete uklanjaju jelo iz prikaza posle osvežavanja; prazan kuvar ne vraća lokalne primere. Greška API-ja ima zasebnu poruku. Statički GitHub Pages pregled koristi lokalna tri recepta i zahteva novi build za promene.
+Klik na Publish prikazuje recept na `/zivot-u-vrticu/ishrana/#kuvar-panoramice` u povezanoj serverskoj verziji sajta, uz isto osvežavanje od 60 sekundi kao ostali CMS sadržaji. Broj jela nije ograničen na tri. Za izmene otvoriti postojeći recept i ponovo Publish. Unpublish ili Delete uklanjaju jelo iz prikaza posle osvežavanja; prazan kuvar ne vraća lokalne primere. Greška API-ja ima zasebnu poruku. Statički GitHub Pages pregled koristi lokalna tri recepta i zahteva novi build za promene.
 
 Nova celina je 28.11.2026. objavljena u postojeći Studio. Direktan ulaz: https://panoramica-l5bwhvuy.sanity.studio/structure/recipe. U istom datasetu dodata su tri potpuna nacrta: Proja za zajednički sto (10), Šarena čorba od povrća (20) i Voćni kolač iz rerne (30). Provereni su fotografije, sva polja i preskakanje recepata pri ponovnom uvozu. Ukupan broj nacrta posle ovog unosa je 34; nijedan recept nije objavljen klikom Publish. Studio i šema su objavljeni, dok javni Next.js sajt u ovoj izmeni nije ponovo objavljivan.
 
@@ -189,3 +189,7 @@ npm run studio:build
 ```
 
 Kontakt i upis forme ostaju u ranijem režimu dok se ne dogovore primalac i servis slanja. CMS ne čuva prijave ni poruke. Postojeći `noindex` ostaje do konačnog odobrenja javnog lansiranja. Studio deploy, početni uvoz i javno objavljivanje sadržaja treba razlikovati u zapisniku provere: build sam po sebi ne dokazuje da su izvršeni.
+
+## Putanje prema glavnom meniju — 3. decembar 2026.
+
+Javne stranice koriste grupisane adrese iz [ROUTES.md](ROUTES.md). Objave su na `/zivot-u-vrticu/aktuelnosti/[slug]/`, galerija na `/zivot-u-vrticu/galerija/`, tim na `/o-vrticu/nas-tim/`, a ishrana na `/zivot-u-vrticu/ishrana/`. Deljeni cache tag `sanity-content`, webhook, slugovi i CMS dokumenti ostaju isti. Skripta `studio/scripts/verify.ts` koristi nove direktne adrese. Promena ne zahteva migraciju ili objavljivanje CMS dokumenata.

@@ -56,7 +56,7 @@ try {
   const photo = await client.create({ _type: "galleryPhoto", sourceKey: `verification:${suffix}`, image, caption: "Tehnička provera fotografije", category: "Aktivnosti", locationId: "panoramica", activityIds: ["clil", "eko-skola"], order: 99999 });
   ids.push(photo._id);
   await invalidate("newsPost");
-  const response = await fetch(`${base}/novosti/${slug}/`);
+  const response = await fetch(`${base}/zivot-u-vrticu/aktuelnosti/${slug}/`);
   assert.equal(response.status, 200);
   let html = await response.text();
   assert.match(html, /Provera nove CMS adrese/);
@@ -64,15 +64,15 @@ try {
   assert.match(html, /srcset=/i);
   assert.match(html, /cdn\.sanity\.io/);
   console.log("New article URL, rich text, heading anchors and responsive image: OK");
-  const gallery = await (await fetch(`${base}/galerija/`)).text();
+  const gallery = await (await fetch(`${base}/zivot-u-vrticu/galerija/`)).text();
   assert.ok(gallery.includes(photo._id));
-  const clil = await (await fetch(`${base}/clil/`)).text();
-  const eco = await (await fetch(`${base}/eko-skola/`)).text();
+  const clil = await (await fetch(`${base}/vise-od-vrtica/clil/`)).text();
+  const eco = await (await fetch(`${base}/vise-od-vrtica/eko-skola/`)).text();
   assert.ok(clil.includes(photo._id) && eco.includes(photo._id));
   console.log("Shared gallery, location and both activity pages: OK");
   await client.patch(post._id).set({ title: "Ažurirana tehnička provera CMS-a" }).commit();
   await invalidate("newsPost");
-  html = await (await fetch(`${base}/novosti/${slug}/`)).text();
+  html = await (await fetch(`${base}/zivot-u-vrticu/aktuelnosti/${slug}/`)).text();
   assert.match(html, /Ažurirana tehnička provera CMS-a/);
   console.log("Signed webhook and published update: OK");
 } finally {
@@ -84,7 +84,7 @@ try {
       console.log(`Removed ${ids.length} temporary verification records.`);
       if (server.exitCode === null) {
         await invalidate("newsPost");
-        const removed = await fetch(`${base}/novosti/${slug}/`);
+        const removed = await fetch(`${base}/zivot-u-vrticu/aktuelnosti/${slug}/`);
         assert.equal(removed.status, 404, "Deleted articles must return HTTP 404.");
         console.log("Deleted article returns HTTP 404: OK");
       }

@@ -38,7 +38,7 @@ export default async function ParentsPage() {
           { question: "Kome da se obratimo ako imamo dodatnu brigu?", answer: "Počnite razgovorom sa vaspitačem. Kada je potrebno, dogovara se uključivanje stručnog saradnika i individualni razgovor sa porodicom." },
         ]} />
       </div>
-      <RelatedLink href="/upis/">Informacije o upisu i polasku</RelatedLink>
+      <RelatedLink href="/kutak-za-roditelje/upis/">Informacije o upisu i polasku</RelatedLink>
     </ContentSection>
 
     <ContentSection id="saradnja-i-podrska" eyebrow="Dva pogleda, zajednička briga" title="Saradnja i podrška roditeljima" stickyLead image={{ src: "/images/panoramica/gallery-4.webp", alt: "Prijemni prostor Panoramice sa ormarićima i logom" }}>
@@ -51,19 +51,19 @@ export default async function ParentsPage() {
         <h3>Savetovalište za roditelje</h3>
         <p>Kada pitanje traži više vremena ili drugačiji stručni pogled, dogovaramo razgovor sa odgovarajućim stručnim saradnikom. Obratite nam se da zajedno odredimo kome da se javite i kako da dogovorite susret.</p>
         <div className={styles.links}>
-          <RelatedLink href="/nas-tim/">Upoznajte naš stručni tim</RelatedLink>
+          <RelatedLink href="/o-vrticu/nas-tim/">Upoznajte naš stručni tim</RelatedLink>
           <RelatedLink href="/kontakt/#kontakt-forma">Pitajte nas o razgovoru</RelatedLink>
         </div>
       </div>
       <div className={styles.topic} id="radionice-i-predavanja">
         <h3>Radionice i predavanja</h3>
         <p>Prvi dani u vrtiću, komunikacija kroz igru i povezivanje porodične i vrtićke svakodnevice neke su od tema za buduća okupljanja. Biramo ih prema pitanjima porodica i predlozima saradnika. Najave sa temom, voditeljem, terminom i načinom prijavljivanja pratite medju aktuelnostima.</p>
-        <RelatedLink href="/novosti/">Pratite aktuelnosti iz vrtića</RelatedLink>
+        <RelatedLink href="/zivot-u-vrticu/aktuelnosti/">Pratite aktuelnosti iz vrtića</RelatedLink>
       </div>
       <div className={styles.topic} id="zajednicke-aktivnosti">
         <h3>Zajedničke aktivnosti dece i roditelja</h3>
         <p>Čitanje, eko-radionice i stvaranje od različitih materijala povezuju porodične priče sa životom grupe. Ostavljamo prostor za dečje ideje, a aktivnosti i način učešća porodice unapred dogovaramo sa vaspitačima.</p>
-        <RelatedLink href="/galerija/">Pogledajte trenutke iz vrtića</RelatedLink>
+        <RelatedLink href="/zivot-u-vrticu/galerija/">Pogledajte trenutke iz vrtića</RelatedLink>
       </div>
     </ContentSection>
 
@@ -74,7 +74,7 @@ export default async function ParentsPage() {
           <span className="eyebrow">Za roditelje</span>
           <h3>{post.title}</h3>
           <p>{post.excerpt}</p>
-          <Link className="text-link" href={`/novosti/${post.slug}/`}>Pročitajte tekst<span className="sr-only">: {post.title}</span><Icon name="arrow" /></Link>
+          <Link className="text-link" href={`/zivot-u-vrticu/aktuelnosti/${post.slug}/`}>Pročitajte tekst<span className="sr-only">: {post.title}</span><Icon name="arrow" /></Link>
         </article>)}
       </div>
       <div className={styles.topic} id="preporuke-strucnih-saradnika">
@@ -90,7 +90,7 @@ export default async function ParentsPage() {
         <h3>Korisni materijali za roditelje</h3>
         <p>Listu pitanja za prvi susret sa vrtićem možete preuzeti, odštampati i dopuniti onim što je važno vašoj porodici. Aktuelan spisak stvari za polazak i potrebnu dokumentaciju potvrdite sa vrtićem.</p>
         <a className={shared.download} href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/materials/pitanja-za-prvi-susret.txt`} download>Preuzmite pitanja za prvi susret (.txt)<Icon name="arrow" /></a>
-        <RelatedLink href="/upis/#potrebna-dokumentacija">Informacije o dokumentaciji za upis</RelatedLink>
+        <RelatedLink href="/kutak-za-roditelje/upis/#potrebna-dokumentacija">Informacije o dokumentaciji za upis</RelatedLink>
       </div>
     </ContentSection>
   </InnerPage>;

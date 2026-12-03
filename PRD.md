@@ -941,3 +941,18 @@ Ove novije korisnikove odluke imaju prednost u odnosu na ranije predloge:
 - U svim sekcijama sa levim naslovom i desnim sadržajem levi blok prati skrolovanje, sa razmakom od 110 px od vrha prozora, i zaustavlja se na kraju pripadajuće celine. Ovo proširuje ranije pojedinačne odluke iz odeljaka 52, 56 i 58 na sve zajedničke `ContentSection` sekcije, uključujući slanu sobu, aktivnosti, roditeljske informacije i prijavu za posao.
 - Isto ponašanje koriste posebni rasporedi koraka i pitanja na CLIL i Eko stranicama, objašnjenje drugog jezika, ciljevi četiri programa, poziv budućim članovima tima i praktična pitanja o dodatnim aktivnostima. Nadnaslov i prateći sadržaj leve kolone ostaju povezani sa naslovom.
 - Koristi se zajednički CSS sa izvornim `position: sticky`, bez dodatnih skripti ili odloženog pomeranja. Na jednokolonskom prikazu naslov ostaje u redovnom toku: do 750 px za zajedničke sekcije, odnosno do 850 px za korake i FAQ na stranicama CLIL i Eko-škole.
+
+## 73. Navigacija vaspitno-obrazovnog rada — 3. decembar 2026.
+
+- Glavni meni na računaru i telefonu ima redosled: **O vrtiću, Vaspitno-obrazovni rad, Više od vrtića, Život u vrtiću, Kutak za roditelje, Kontakt**. Ostale stavke zadržavaju svoj redosled.
+- „Vaspitno-obrazovni rad” postaje podmeni sa tačno tri stavke: **Vaspitno-obrazovni rad** (prva, vodi na postojeće `/#programi`), **Dodatne aktivnosti** i **Projekti i dogadjaji**. Postojeći uvod i četiri programa ostaju sačuvani.
+- Dve premeštene stranice nalaze se na `/vaspitno-obrazovni-rad/dodatne-aktivnosti/` i `/vaspitno-obrazovni-rad/projekti-i-dogadjaji/`. Njihov sadržaj i fragmenti sekcija ostaju; uvod i putanja stranice sada ih povezuju sa vaspitno-obrazovnim radom.
+- Iz „Više od vrtića” uklanjaju se samo ove dve stavke. Eko-škola, CLIL, slana soba i biblioteka ostaju na postojećim adresama. Footer i zajedničke kartice koriste novu strukturu i direktne nove linkove.
+- Stare adrese dobijaju trajno HTTP 308 preusmeravanje u serverskoj verziji. Statički pregled koristi preusmeravanje u pregledaču sa očuvanim query parametrima, fragmentom i prefiksom `/vrtic_panoramica`, uz rezervni tekstualni link. Objavljivanje sajta nije zatraženo.
+
+## 74. Adrese svih stranica prema sadašnjem meniju — 3. decembar 2026.
+
+- Sve javne stranice rasporedjene su ispod odgovarajućih kategorija: `/o-vrticu/`, `/vaspitno-obrazovni-rad/`, `/vise-od-vrtica/`, `/zivot-u-vrticu/` i `/kutak-za-roditelje/`. Potpuna mapa stranica, programa, objava i preusmeravanja je u `docs/ROUTES.md`; zajedničke putanje su u `lib/site-routes.ts`.
+- Kontakt ostaje `/kontakt/`, Kutak za roditelje zadržava sopstvenu korensku stranicu, a prva podstavka vaspitno-obrazovnog rada ostaje `/#programi`. „Postani deo tima” zadržava fragment postojeće stranice tima. Ne dodaju se prazne pregledne stranice kategorija.
+- Ažurirani su navigacija, footer, sve kartice i tekstualni linkovi, URL obrasci pojedinačnih programa i objava, postojeći canonical objave, putanje stranica i CMS verifikaciona skripta. Sekcije, tekstovi, fotografije, obrasci i njihov režim rada ostaju sačuvani.
+- Stare javne adrese vode direktno na odgovarajuće nove, uz HTTP 308 u serverskoj verziji i preusmeravanje u pregledaču u statičkom izvozu. Query parametri, fragmenti i produkcioni prefiks su sačuvani. Webhook i deljeni cache tag ostaju isti; CMS dokumenti nisu menjani. Objava sajta nije zatražena.

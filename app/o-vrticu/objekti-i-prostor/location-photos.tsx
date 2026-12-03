@@ -1,10 +1,10 @@
 "use client";
 
 import { useRef, useState } from "react";
-import Image from "../components/site-image";
-import { Icon } from "../components/icons";
-import { PhotoLightbox } from "../components/photo-lightbox";
-import type { GalleryPhoto } from "../data/gallery";
+import Image from "../../components/site-image";
+import { Icon } from "../../components/icons";
+import { PhotoLightbox } from "../../components/photo-lightbox";
+import type { GalleryPhoto } from "../../data/gallery";
 import styles from "./locations.module.css";
 
 export function LocationPhotos({ locationName, photos }: { locationName: string; photos: GalleryPhoto[] }) {

@@ -1,3 +1,5 @@
+import { siteRoutes } from "../../lib/site-routes";
+
 import type { PortableTextBlock } from "@portabletext/types";
 import type { SanityImage } from "../../lib/sanity/image";
 
@@ -116,7 +118,7 @@ const demoPosts: NewsPost[] = [
 export const newsPosts = [...demoPosts].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 
 export function newsHref(post: Pick<NewsPost, "slug">) {
-  return `/novosti/${post.slug}/`;
+  return `${siteRoutes.news}${post.slug}/`;
 }
 
 export function formatNewsDate(date: string) {

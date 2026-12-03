@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { Icon } from "./icons";
 import { PresentationLink } from "./presentation-link";
 import { PanoramicaLogo } from "./panoramica-logo";
-import { educationLabel, navigationGroups, type SitePage } from "./site-pages";
+import { navigationGroups, type SitePage } from "./site-pages";
 
 export function Header({ page = "home" }: { page?: SitePage }) {
   const navigationId = "mobile-navigation";
@@ -13,7 +13,6 @@ export function Header({ page = "home" }: { page?: SitePage }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
-  const programHref = page === "home" ? "#programi" : "/#programi";
   useEffect(() => {
     const onScroll = () => setCompact(window.scrollY > 40);
     onScroll();
@@ -52,11 +51,7 @@ export function Header({ page = "home" }: { page?: SitePage }) {
   }
   function navigation(mobile: boolean) {
     return <>
-      {groupMenu(navigationGroups[0], mobile)}
-      <Link href={programHref} onClick={onNavigate} aria-current={page === "program" ? "location" : undefined}>{educationLabel}{mobile && <Icon name="arrow" />}</Link>
-      {groupMenu(navigationGroups[1], mobile)}
-      {groupMenu(navigationGroups[2], mobile)}
-      {groupMenu(navigationGroups[3], mobile)}
+      {navigationGroups.map(group => groupMenu(group, mobile))}
       <Link href="/kontakt/" onClick={onNavigate} aria-current={page === "contact" ? "page" : undefined}>Kontakt{mobile && <Icon name="arrow" />}</Link>
     </>;
   }

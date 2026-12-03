@@ -1,5 +1,5 @@
-import Image from "../components/site-image";
-import { Icon } from "../components/icons";
+import Image from "../../components/site-image";
+import { Icon } from "../../components/icons";
 import styles from "./vizim-partnership.module.css";
 
 export function VizimPartnership() {

@@ -1,3 +1,5 @@
+import { siteRoutes } from "../../lib/site-routes";
+
 export type SitePage = "home" | "contact" | "about" | "locations" | "team" | "food" | "day" | "eco" | "program" | "clil" | "news" | "gallery" | "experience" | "parents" | "enrollment" | "salt" | "library" | "activities" | "projects";
 
 export type NavigationLink = {
@@ -14,37 +16,42 @@ export type NavigationGroup = {
 
 export const educationLabel = "Vaspitno-obrazovni rad";
 
+export const educationLinks = [
+  { page: "program", href: siteRoutes.education, label: educationLabel },
+  { page: "activities", href: siteRoutes.activities, label: "Dodatne aktivnosti" },
+  { page: "projects", href: siteRoutes.projects, label: "Projekti i dogadjaji" },
+] as const;
+
 export const aboutLinks = [
-  { page: "about", href: "/o-vrticu/", label: "O nama" },
-  { page: "locations", href: "/objekti/", label: "Objekti i prostor" },
-  { page: "team", href: "/nas-tim/", label: "Naš tim" },
-  { page: "team", href: "/nas-tim/#postani-deo-naseg-tima", label: "Postani deo tima" },
+  { page: "about", href: siteRoutes.about, label: "O nama" },
+  { page: "locations", href: siteRoutes.locations, label: "Objekti i prostor" },
+  { page: "team", href: siteRoutes.team, label: "Naš tim" },
+  { page: "team", href: `${siteRoutes.team}#postani-deo-naseg-tima`, label: "Postani deo tima" },
 ] as const;
 
 export const lifeLinks = [
-  { page: "day", href: "/jedan-dan-u-panoramici/", label: "Jedan dan u Panoramici" },
-  { page: "food", href: "/ishrana/", label: "Ishrana u vrtiću" },
-  { page: "news", href: "/novosti/", label: "Aktuelnosti iz vrtića" },
-  { page: "gallery", href: "/galerija/", label: "Foto i video galerija" },
+  { page: "day", href: siteRoutes.day, label: "Jedan dan u Panoramici" },
+  { page: "food", href: siteRoutes.food, label: "Ishrana u vrtiću" },
+  { page: "news", href: siteRoutes.news, label: "Aktuelnosti iz vrtića" },
+  { page: "gallery", href: siteRoutes.gallery, label: "Foto i video galerija" },
 ] as const;
 
 export const parentLinks = [
-  { page: "parents", href: "/kutak-za-roditelje/", label: "Kutak za roditelje" },
-  { page: "enrollment", href: "/upis/", label: "Upis" },
+  { page: "parents", href: siteRoutes.parents, label: "Kutak za roditelje" },
+  { page: "enrollment", href: siteRoutes.enrollment, label: "Upis" },
 ] as const;
 
 export const moreLinks: readonly NavigationLink[] = [
-  { page: "eco", href: "/eko-skola/", label: "Medjunarodna Eko-škola" },
-  { page: "clil", href: "/clil/", label: "CLIL metoda" },
-  { page: "salt", href: "/slana-soba/", label: "Slana soba" },
-  { page: "library", href: "/nas-svet/biblioteka/", label: "Naša mala biblioteka" },
-  { page: "activities", href: "/dodatne-aktivnosti/", label: "Dodatne aktivnosti" },
-  { page: "projects", href: "/projekti-i-dogadjaji/", label: "Projekti i dogadjaji" },
+  { page: "eco", href: siteRoutes.eco, label: "Medjunarodna Eko-škola" },
+  { page: "clil", href: siteRoutes.clil, label: "CLIL metoda" },
+  { page: "salt", href: siteRoutes.salt, label: "Slana soba" },
+  { page: "library", href: siteRoutes.library, label: "Naša mala biblioteka" },
 ];
 
 export const navigationGroups: readonly NavigationGroup[] = [
   { id: "about", label: "O vrtiću", links: aboutLinks },
-  { id: "life", label: "Život u vrtiću", links: lifeLinks },
+  { id: "education", label: educationLabel, links: educationLinks },
   { id: "more", label: "Više od vrtića", links: moreLinks },
+  { id: "life", label: "Život u vrtiću", links: lifeLinks },
   { id: "parents", label: "Kutak za roditelje", links: parentLinks },
 ] as const;

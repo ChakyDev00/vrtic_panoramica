@@ -32,9 +32,9 @@ export function InnerPageLoading({ page }: { page: Exclude<SitePage, "home" | "c
   </InnerPage>;
 }
 
-export function PageIntro({ label, eyebrow, title, children, parent }: { label: string; eyebrow: string; title: ReactNode; children: ReactNode; parent?: { label: string; href: string } }) {
+export function PageIntro({ label, eyebrow, title, children, parent }: { label: string; eyebrow: string; title: ReactNode; children: ReactNode; parent?: { label: string; href?: string } }) {
   return <section className={styles.intro} aria-labelledby="page-title"><div className="container">
-    <nav className={styles.breadcrumb} aria-label="Putanja stranice"><Link href="/">Početna</Link><span aria-hidden="true">/</span>{parent && <><Link href={parent.href}>{parent.label}</Link><span aria-hidden="true">/</span></>}<span aria-current="page">{label}</span></nav>
+    <nav className={styles.breadcrumb} aria-label="Putanja stranice"><Link href="/">Početna</Link><span aria-hidden="true">/</span>{parent && <>{parent.href ? <Link href={parent.href}>{parent.label}</Link> : <span>{parent.label}</span>}<span aria-hidden="true">/</span></>}<span aria-current="page">{label}</span></nav>
     <div className={styles.heading}><LeafDoodle className={styles.introLeaf} /><SunDoodle className={styles.introSun} /><span className="eyebrow">{eyebrow}</span><h1 id="page-title">{title}</h1><p>{children}</p></div>
   </div></section>;
 }

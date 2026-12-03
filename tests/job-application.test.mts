@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { jobPositions, maxCvSize, validateCv, validateJobApplication } from "../app/nas-tim/job-application-validation";
+import { jobPositions, maxCvSize, validateCv, validateJobApplication } from "../app/o-vrticu/nas-tim/job-application-validation";
 
 function application() {
   const data = new FormData();

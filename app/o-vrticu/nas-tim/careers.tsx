@@ -1,9 +1,9 @@
-import follow from "../components/scroll-follow.module.css";
-import { ContentSection, RelatedLink } from "../components/content-sections";
-import { Icon, type IconName } from "../components/icons";
-import { PresentationLink } from "../components/presentation-link";
+import follow from "../../components/scroll-follow.module.css";
+import { ContentSection, RelatedLink } from "../../components/content-sections";
+import { Icon, type IconName } from "../../components/icons";
+import { PresentationLink } from "../../components/presentation-link";
 import { JobApplicationForm } from "./job-application-form";
-import shared from "../components/inner-page.module.css";
+import shared from "../../components/inner-page.module.css";
 import styles from "./careers.module.css";
 
 const careerEmail = "nevena.dinic@gmail.com";

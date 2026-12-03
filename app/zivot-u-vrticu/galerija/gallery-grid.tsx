@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { useRef, useState } from "react";
-import Image from "../components/site-image";
-import { Icon } from "../components/icons";
-import { PhotoLightbox } from "../components/photo-lightbox";
-import { galleryCategories, galleryLocations, galleryLocationName, learningActivities, type GalleryLocation, type GalleryCategory, type GalleryPhoto } from "../data/gallery";
+import Image from "../../components/site-image";
+import { Icon } from "../../components/icons";
+import { PhotoLightbox } from "../../components/photo-lightbox";
+import { galleryCategories, galleryLocations, galleryLocationName, learningActivities, type GalleryLocation, type GalleryCategory, type GalleryPhoto } from "../../data/gallery";
 import styles from "./gallery.module.css";
 
 export function GalleryGrid({ photos }: { photos: GalleryPhoto[] }) {
@@ -47,7 +47,7 @@ export function GalleryGrid({ photos }: { photos: GalleryPhoto[] }) {
       <span className={styles.photoTags}><span>{photo.category}</span>{photo.activityIds?.map(id => <span key={id}>{learningActivities.find(activity => activity.id === id)!.label}</span>)}</span><span className={styles.expand}><Icon name="expand" /></span><span className={styles.caption}><span><small>{galleryLocationName(photo.locationId)}</small>{photo.caption}</span><Icon name="arrow" /></span>
     </button>)}</div>
     {!filtered.length && <p className={styles.empty}>Fotografije tek stižu. Zavirite ponovo uskoro.</p>}
-    <div className={styles.bottom}><span>Fotografije čuvaju trenutke. Priče im daju glas.</span><Link className="text-link" href="/novosti/">Pročitajte naše priče<Icon name="arrow" /></Link></div>
+    <div className={styles.bottom}><span>Fotografije čuvaju trenutke. Priče im daju glas.</span><Link className="text-link" href="/zivot-u-vrticu/aktuelnosti/">Pročitajte naše priče<Icon name="arrow" /></Link></div>
     <PhotoLightbox photos={filtered} selected={selected} onSelect={setSelected} showLocation onClose={() => { setSelected(null); triggerRef.current?.focus({ preventScroll: true }); }} />
   </div></section>;
 }

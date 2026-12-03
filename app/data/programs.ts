@@ -1,3 +1,5 @@
+import { siteRoutes } from "../../lib/site-routes";
+
 import type { IconName } from "../components/icons";
 
 type ProgramActivity = { icon: IconName; title: string; text: string };
@@ -112,5 +114,5 @@ export const programs: Program[] = [
 ];
 
 export function programHref(program: Pick<Program, "slug">) {
-  return `/programi/${program.slug}/`;
+  return `${siteRoutes.programs}${program.slug}/`;
 }

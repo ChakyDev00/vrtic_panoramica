@@ -42,7 +42,7 @@ export const otherActivities: AdditionalActivity[] = [
       "Biramo sadržaje bliske dečjem uzrastu i interesovanjima. Konkretan program posete i organizacione detalje porodice dobijaju pre odlaska.",
     ],
     highlights: ["Pozorišne priče kao podsticaj za igru uloga.", "Predmeti i umetnička dela kao povod za istraživanje.", "Biblioteke kao mesta susreta sa knjigama i čitanjem."],
-    link: { href: "/nas-svet/biblioteka/", label: "Zavirite u našu malu biblioteku" },
+    link: { href: "/vise-od-vrtica/nasa-mala-biblioteka/", label: "Zavirite u našu malu biblioteku" },
   },
   {
     id: "montessori-program",
@@ -65,7 +65,7 @@ export const otherActivities: AdditionalActivity[] = [
       "U našim dosadašnjim aktivnostima našli su se Dan planete Zemlje, Dani Beograda, „Eko putovanje oko sveta” povodom Svetskog dana zaštite životne sredine i Svetski dan okeana. Novogodišnja eko-predstava podsetila nas je zašto treba čuvati i saditi prirodne jelke.",
     ],
     highlights: ["Sadnja cveća, povrća, začinskog i lekovitog bilja.", "Eko-patrole i razgovori o očuvanju okoline.", "Predstave, kreativne radionice i obeležavanje ekoloških datuma."],
-    link: { href: "/eko-skola/", label: "Više o našoj medjunarodnoj Eko-školi" },
+    link: { href: "/vise-od-vrtica/eko-skola/", label: "Više o našoj medjunarodnoj Eko-školi" },
   },
   {
     id: "interaktivna-soba",
@@ -91,7 +91,7 @@ export const regularActivities: AdditionalActivity[] = [
       "Kroz CLIL metodu povezujemo engleski jezik sa igrom, istraživanjem i svakodnevnim aktivnostima. Nove reči i izrazi dobijaju smisao kroz iskustva i teme koje su deci bliske.",
       "Pesmice, priče, pokret i stvaralačke aktivnosti pružaju priliku da deca slušaju, razumeju i postepeno koriste engleski. Sadržaj i podršku prilagodjavamo uzrastu, interesovanjima i razvojnim mogućnostima dece.",
     ],
-    link: { href: "/clil/", label: "Upoznajte našu CLIL metodu" },
+    link: { href: "/vise-od-vrtica/clil/", label: "Upoznajte našu CLIL metodu" },
   },
   {
     id: "ritmika",
