@@ -956,3 +956,56 @@ Ove novije korisnikove odluke imaju prednost u odnosu na ranije predloge:
 - Kontakt ostaje `/kontakt/`, Kutak za roditelje zadržava sopstvenu korensku stranicu, a prva podstavka vaspitno-obrazovnog rada ostaje `/#programi`. „Postani deo tima” zadržava fragment postojeće stranice tima. Ne dodaju se prazne pregledne stranice kategorija.
 - Ažurirani su navigacija, footer, sve kartice i tekstualni linkovi, URL obrasci pojedinačnih programa i objava, postojeći canonical objave, putanje stranica i CMS verifikaciona skripta. Sekcije, tekstovi, fotografije, obrasci i njihov režim rada ostaju sačuvani.
 - Stare javne adrese vode direktno na odgovarajuće nove, uz HTTP 308 u serverskoj verziji i preusmeravanje u pregledaču u statičkom izvozu. Query parametri, fragmenti i produkcioni prefiks su sačuvani. Webhook i deljeni cache tag ostaju isti; CMS dokumenti nisu menjani. Objava sajta nije zatražena.
+
+## 75. Odvojeni linkovi za redovne i dodatne aktivnosti — 5. decembar 2026.
+
+- U podmeniju „Vaspitno-obrazovni rad” dodaje se „Redovne aktivnosti” neposredno iznad „Dodatne aktivnosti”. Redosled je: Vaspitno-obrazovni rad, Redovne aktivnosti, Dodatne aktivnosti, Projekti i dogadjaji. Ovo dopunjuje podmeni iz odeljka 73.
+- „Redovne aktivnosti” vodi na početak postojeće `/vaspitno-obrazovni-rad/dodatne-aktivnosti/`, gde je ranije vodila stavka „Dodatne aktivnosti”. „Dodatne aktivnosti” sada vodi na sekciju `#dodatne-izborne-aktivnosti` iste stranice.
+- Zajednički podaci navigacije primenjuju izmenu na meni računara, telefona i footer, uz postojeće zatvaranje menija, ponovno pozicioniranje i produkcioni prefiks.
+
+## 76. Korekcija dodatnih aktivnosti — 5. decembar 2026.
+
+- Sa `/vaspitno-obrazovni-rad/dodatne-aktivnosti/` uklanja se cela celina Montessori programa, a folklor se zamenjuje aktivnošću **Hor Panoramica**, sa odgovarajućim opisom zajedničkog pevanja. Ovo menja prethodni spisak iz odeljka 68.
+- Medju izborne aktivnosti dodaje se **Vikend kampovi za decu**, posle Hora Panoramica, uz kratak opis, postojeću ilustrativnu fotografiju kampovanja i link ka kontaktu. Termini, lokacije, uzrast, učestalost i cene ne izmišljaju se. Ovim se dopunjuje odluka iz odeljka 53: kampovi su sekcija ove stranice, bez vraćanja zasebne stare rute ili kartice na početnoj.
+- Uvod izborne grupe, metapodaci i praktično pitanje o pripremi uskladjeni su sa novim sadržajem. Redovne aktivnosti, ostala druženja, postojeći dizajn i link menija na `#dodatne-izborne-aktivnosti` ostaju. Objava sajta nije zatražena.
+## 77. Projekti i zasebna humanitarna stranica — 5. decembar 2026.
+
+- Na `/vaspitno-obrazovni-rad/projekti-i-dogadjaji/` dodata je sekcija **Projekti** (`#projekti`) neposredno iznad postojećih **Priredbi i manifestacija**. Kratak opšti uvod prati projektni pristup iz odeljka 66; konkretne tekstove naknadno dostavlja klijentkinja. Ne izmišljaju se nazivi, datumi ili rezultati projekata.
+- Cela humanitarna celina premeštena je na `/vise-od-vrtica/humanitarne-akcije/`. Nova stavka **Humanitarne akcije** poslednja je u podmeniju **Više od vrtića**, na računaru i telefonu i u footer-u. Metapodaci i zajednička kartica projekata uskladjeni su sa novom podelom.
+- Sačuvani su postojeći tekstovi i originalni logotipi organizacija **SOS Dečija sela Srbija**, **Čep za hendikep** i **Budi human**. Dodat je **NURDOR**, sa kratkim opisom njegove podrške deci i porodicama i originalnim transparentnim PNG logotipom sa zvaničnog sajta. Konkretne akcije, termini i iznosi nisu dodavani.
+- `/humanitarne-akcije/` preusmerava na novu stranicu. Stari fragment `#humanitarne-akcije` na projektima takodje vodi na novu humanitarnu stranicu u pregledaču, uz očuvane query parametre, fragment i produkcioni prefiks. Ostaju postojeći dizajn, lepljivi naslov humanitarne sekcije i zajednički CTA. Objavljivanje nije zatraženo.
+
+## 78. Naši saradnici na početnoj — 5. decembar 2026.
+
+- Neposredno iznad završnog kontakt bloka početne dodaje se sekcija **Naši saradnici** (`#saradnici`). Prema dostavljenoj slici i referenci `https://bytech-test.webflow.io/`, logotipi su u jednoj širokoj svetloj traci sa neprekidnim horizontalnim kretanjem, u okviru postojećeg kontejnera i vizuelnog sistema.
+- Prikazuje se svih osam saradnika: **Fiskulturko**, **Muzički saradnik**, **English Club**, **Malo pozorište „Duško Radović“**, **Eco-Schools**, **Kućica sreće**, **Saradnik za ritmiku** i **Vizim**. Za muzičkog saradnika i ritmiku trenutno stoje tekstualni nazivi; stvarne nazive i logotipe korisnik dostavlja kasnije.
+- Koriste se dva dostavljena logotipa Fiskulturka i Kućice sreće, originalni logo pozorišta sa njegovog sajta i postojeći lokalni logotipi English Club-a, Eco-Schools-a i Vizima. Proporcije i izvorne boje se čuvaju. Podaci i odredišta su objedinjeni u `app/data/partners.ts`.
+- English Club, pozorište, Eco-Schools i Vizim otvaraju svoje zvanične sajtove u novoj kartici. Ovo je izričito odobrenje za aktivne linkove ove sekcije. Po naknadnom odgovoru **„za sad nigde“**, Fiskulturko i Kućica sreće ostaju bez linka; ne pretpostavljaju se odredišta ostalih nedostavljenih saradnika.
+- Po naknadnoj korisnikovoj korekciji traka nema dugme za pauziranje. Kretanje se zaustavlja pri pokazivanju i fokusu linkova. Tastatura omogućava pristup svim izvornim linkovima, a ponovljena grupa nije deo redosleda tabulatora ili čitača ekrana. Uz smanjeno kretanje lista je mirna i ručno se pomera horizontalno. Produkcioni prefiks važi za sve lokalne slike. Objavljivanje sajta nije zatraženo.
+- Po sledećoj vizuelnoj korekciji horizontalni scrollbar ostaje skriven u svim stanjima, uključujući fokus linka i smanjeno kretanje. Ručno pomeranje i dovodjenje linkova u vidljivi deo tastaturom ostaju dostupni.
+
+## 78. Obavezan dolazak deteta prilikom obilaska — 5. decembar 2026.
+
+- Na `/kutak-za-roditelje/upis/`, u sekciji **Uslovi i procedura upisa**, korak **Upoznavanje i poseta** dopunjen je informacijom da su prilikom obilaska vrtića obavezni dolazak deteta i upoznavanje sa njim.
+
+## 78. Ispravka uzrasta i opisa objekata — 5. decembar 2026.
+
+- Na `/o-vrticu/objekti-i-prostor/` Panoramica je za decu od **12 meseci do 3 godine**, a Panoramica Junior za decu od **3 do 7 godina**. Ovo zamenjuje raniju demo raspodelu uzrasta iz odeljka 26.
+- Medjusobno su zamenjeni kompletni opisni blokovi oba objekta: nadnaslovi, naslovi, pasusi i sve tri aktivnosti sa pratećim tekstovima. Nazivi objekata unutar pasusa uskladjeni su sa novom raspodelom.
+- Trenutne fotografije i njihova raspodela ostaju do dostavljanja novih. Postojeće mape, adrese, fragmenti i dizajn ostaju sačuvani. Objavljivanje nije zatraženo.
+
+## 79. Ispravka e-mail adrese za konkurs — 5. decembar 2026.
+
+- Na `/o-vrticu/nas-tim/#prijava-za-posao` adresa za prijave i CV zamenjena je adresom **nevena.dinic@panoramica.rs**, koju je korisnik dostavio. Ovo zamenjuje raniju adresu za karijeru iz odeljka 45.
+- Prikaz adrese i pripadajuća `mailto:` vrednost koriste isti podatak. Postojeći prezentacioni režim linka i lokalna provera formulara ostaju. Objava sajta nije zatražena.
+
+## 80. Naziv zajedničke kartice aktivnosti — 5. decembar 2026.
+
+- U zajedničkoj sekciji `ExperienceFeatures`, na svim stranicama na kojima se pojavljuje, kartica **Dodatne aktivnosti** menja naziv u **Aktivnosti**. To obuhvata početnu, stranicu O nama i sve četiri stranice programa.
+- Kartica vodi na vrh `/vaspitno-obrazovni-rad/dodatne-aktivnosti/`, bez fragmenta, gde se nalaze i redovne i dodatne aktivnosti. Pristupačan naziv linka prati novi naslov kartice.
+
+## 81. Zajednička stranica Aktivnosti i nova adresa — 5. decembar 2026.
+
+- Stranica dobija naziv **Aktivnosti** i putanju `/vaspitno-obrazovni-rad/aktivnosti/`. Putanja stranice (breadcrumb), naslov kartice pregledača i svi linkovi koriste novi naziv i novu adresu.
+- **Redovne aktivnosti** (`#redovne-aktivnosti`) i **Dodatne aktivnosti** (`#dodatne-izborne-aktivnosti`) ostaju sekcije zajedničke stranice. Stavke menija i footera vode na odgovarajuće sekcije; zajednička kartica Aktivnosti na svim stranicama vodi na vrh.
+- Obe prethodne adrese, `/dodatne-aktivnosti/` i `/vaspitno-obrazovni-rad/dodatne-aktivnosti/`, preusmeravaju direktno na novu, uz očuvane query parametre i fragmente. Statički izvoz zadržava produkcioni prefiks i rezervni link.

@@ -164,6 +164,8 @@ Nova zajednička sekcija ponovo koristi lokalne `panoramica/news-adaptation.webp
 
 Fotografije biblioteke, Eko aktivnosti, kampova i prespavanjca su demo ilustracije tema, ne fotografije dece ili aktivnosti Panoramice. Kartice, alt opisi i uvodne stranice izričito navode demo status. Konačne fotografije i organizacione detalje dostavlja vrtić. Ove dve nove fotografije nisu automatski dodate u postojeću galeriju aktivnosti.
 
+Od 5. decembra 2026. postojeći `experiences/camping.webp` ponovo se koristi kao ilustracija sekcije „Vikend kampovi za decu” na `/vaspitno-obrazovni-rad/dodatne-aktivnosti/`. Hor Panoramica ima tekstualni prikaz. Montessori program je uklonjen iz javnog sadržaja; njegov raniji slikovni materijal ostaje u arhivi projekta. Prethodno ukidanje vidljivih demo oznaka ostaje na snazi.
+
 ## Hero video i poster — 27. novembar 2026.
 
 Korisnik je dostavio oba fajla i zatražio njihovo postavljanje u hero. Kopirani su bez izmena iz Downloads foldera u lokalne javne materijale projekta.
@@ -253,3 +255,16 @@ Sačuvani su datum otvaranja (5. februar 2024), opis kamene soli, halogeneratora
 
 - `public/images/vizim-logo.png`: [zvanični logo](https://www.vizim.co.rs/wp-content/uploads/2022/11/vizim-logo-sajt.png), naveden u strukturiranim podacima [zvaničnog sajta Vizima](https://www.vizim.co.rs/). Originalni PNG, 500 × 188 px, 16.755 bajtova, sa transparentnom pozadinom; boje i proporcije su sačuvane. Prikazuje se na beloj podlozi u odeljku `/nas-tim/#tim-doktori`.
 - Oba pasusa o nedeljnim dolascima pedijatrije i godišnjim pregledima dostavio je korisnik. Partnerski blok zamenjuje dve prethodne kartice, a naziv Vizim i zaseban tekstualni link vode na čistu zvaničnu adresu u novoj kartici.
+
+## NURDOR na humanitarnoj stranici — 5. decembar 2026.
+
+- `public/images/activities/nurdor-logo.png`: originalni transparentni PNG, 1912 × 421 px, preuzet sa [zvaničnog NURDOR sajta](https://www.nurdor.org/img/nurdor-logo.png). Sačuvane su izvorne boje, proporcije i transparentnost. Prikazuje se uz postojeće logotipe SOS Dečijih sela, Čepa za hendikep i Budi human na `/vise-od-vrtica/humanitarne-akcije/`.
+- Kratak opis NURDOR-a prati njegovu [zvaničnu misiju](https://www.nurdor.org/): praktična, emotivna i materijalna podrška deci oboleloj od raka i njihovim porodicama. Dodavanje organizacije zatražio je korisnik; nisu izmišljeni dogadjaji, rezultati saradnje ili iznosi donacija.
+
+## Logotipi saradnika na početnoj — 5. decembar 2026.
+
+- `public/images/partners/fiskulturko-logo.webp`: korisnikov `WhatsApp Image 2026-12-04 at 16.21.00.jpeg`; uklonjen je prazan beli prostor oko logotipa i pripremljen WebP 560 × 538 px (47.822 bajta). Sačuvani su svi elementi, boje i proporcije znaka.
+- `public/images/partners/kucica-srece-logo.webp`: korisnikov `WhatsApp Image 2026-12-05 at 09.35.00.jpeg`; isti postupak pripreme za web, 560 × 548 px (19.592 bajta), bez promene sadržaja znaka.
+- `public/images/partners/malo-pozoriste-logo.png`: [izvorni logo](https://malopozoriste.co.rs/wp-content/uploads/2024/03/MPDR_logo_veliko_malo.png) iz zaglavlja [zvaničnog sajta pozorišta](https://malopozoriste.co.rs/), transparentni PNG 142 × 140 px (10.044 bajta). Datoteka nije menjana.
+- Ponovo se koriste postojeći `english-club-logo.png`, `eco-schools-logo.png` i `vizim-logo.png`, sa izvorima zabeleženim iznad. Referentni ByTech sajt i screenshot odredjuju horizontalni raspored i kretanje; njegovi logotipi nisu preneti.
+- Za muzičkog saradnika i ritmiku nisu generisani zamenski logotipi. Prikazuju se privremeni tekstualni nazivi. Fiskulturko i Kućica sreće nemaju izlazni link, prema izričitom odgovoru korisnika.

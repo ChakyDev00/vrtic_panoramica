@@ -13,6 +13,7 @@ import { ExperienceFeatures } from "./components/experience-features";
 import { programs } from "./data/programs";
 import { PresentationLink } from "./components/presentation-link";
 import { NewsCards } from "./components/news-cards";
+import { Partners } from "./components/partners";
 import { getGalleryContent, getNewsContent } from "../lib/sanity/content";
 function TextLink({ href, children }: { href: string; children: ReactNode }) {
   if (href.startsWith("/") && !href.startsWith("//")) return <Link className="text-link" href={href}>{children}<Icon name="arrow" /></Link>;
@@ -77,6 +78,7 @@ export default async function Home() {
 
       {gallery.data.homePhotos.length > 0 && <section id="galerija" className="section gallery-section" aria-labelledby="gallery-title"><div className="container"><div className="center-heading" data-reveal><span className="eyebrow">Zavirite u naš svet</span><h2 id="gallery-title">Jedan dan<br className="mobile-break" /> u Panoramici<span className="accent-dot">.</span></h2><p>Mesta za igru, druženje i uspomene koje tek nastaju.</p></div></div><div className="gallery-container container"><Gallery photos={gallery.data.homePhotos} /></div><div className="gallery-bottom container"><TextLink href="/zivot-u-vrticu/galerija/">Pogledajte galeriju</TextLink></div><LeafDoodle className="gallery-leaf" /></section>}
 
+      <Partners />
       <ContactCta />
     </main>
 

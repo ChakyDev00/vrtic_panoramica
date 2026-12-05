@@ -1,3 +1,5 @@
+import { siteRoutes } from "../../lib/site-routes";
+
 export const experiences = [
   {
     id: "clil",
@@ -21,11 +23,11 @@ export const experiences = [
   },
   {
     id: "dodatne-aktivnosti",
-    title: "Dodatne aktivnosti",
+    title: "Aktivnosti",
     description: "Pokret, muzika, stvaranje i istraživanje. Upoznajte sve aktivnosti koje obogaćuju naš dan.",
     image: "/images/gallery-demo/painting.webp",
     imageAlt: "Deca slikaju tokom zajedničke kreativne aktivnosti",
-    href: "/vaspitno-obrazovni-rad/dodatne-aktivnosti/",
+    href: siteRoutes.activities,
     color: "peach",
     isDemo: true,
   },
@@ -42,7 +44,7 @@ export const experiences = [
   {
     id: "projekti-i-dogadjaji",
     title: "Projekti i dogadjaji",
-    description: "Priredbe, zajedničko stvaranje i humanitarne akcije. Male ideje koje nas povezuju i uče brizi o drugima.",
+    description: "Projekti, priredbe i zajedničko stvaranje. Dečja pitanja i male ideje postaju prilike za istraživanje i povezivanje.",
     image: "/images/gallery-demo/celebration.webp",
     imageAlt: "Šareni baloni i ukrasi pripremljeni za zajedničku proslavu",
     href: "/vaspitno-obrazovni-rad/projekti-i-dogadjaji/",

@@ -45,17 +45,6 @@ export const otherActivities: AdditionalActivity[] = [
     link: { href: "/vise-od-vrtica/nasa-mala-biblioteka/", label: "Zavirite u našu malu biblioteku" },
   },
   {
-    id: "montessori-program",
-    title: "Montessori program",
-    eyebrow: "Samostalnost počinje malim izborima",
-    image: { src: "/images/activities/montessori.webp", alt: "Svetla soba sa niskim stolovima, stolicama i policama prilagodjenim deci" },
-    paragraphs: [
-      "Program zasnovan na pedagogiji Marije Montessori daje detetu prostor da bira, istražuje i uči kroz sopstvenu aktivnost. Pripremljeno okruženje i materijali dostupni detetu podržavaju samostalno otkrivanje i rad njegovim tempom.",
-      "Vaspitači sa dodatnom edukacijom iz Montessori pedagogije prate interesovanja dece i pružaju podršku kada je potrebna. Cilj je razvoj samostalnosti, kreativnosti, emocionalne stabilnosti i osetljivosti za druge.",
-    ],
-    highlights: ["Okruženje uredjeno po meri deteta.", "Izbor aktivnosti u skladu sa interesovanjima.", "Veštine za svakodnevni život, saradnju i samostalnost."],
-  },
-  {
     id: "ekoloske-aktivnosti",
     title: "Ekološke aktivnosti",
     eyebrow: "Mali koraci za prirodu",
@@ -165,14 +154,23 @@ export const electiveActivities: AdditionalActivity[] = [
     ],
   },
   {
-    id: "folklor",
-    title: "Folklor",
-    eyebrow: "Tradicija kroz muziku i pokret",
+    id: "hor-panoramica",
+    title: "Hor Panoramica",
+    eyebrow: "Naši glasovi, zajednička pesma",
     paragraphs: [
-      "Folklorne radionice realizuju se dva puta nedeljno i pružaju deci priliku da se upoznaju sa bogatstvom naše tradicije, narodnim igrama, muzikom i običajima, razvijajući ljubav prema kulturnom nasledju.",
-      "Učenjem osnovnih koraka narodnih igara i jednostavnih koreografija podstičemo razvoj koordinacije pokreta, osećaja za ritam, ravnoteže, pravilnog držanja tela i prostorne orijentacije.",
-      "Kroz zajedničku igru deca razvijaju samopouzdanje, disciplinu, medjusobnu saradnju i osećaj pripadnosti grupi.",
-      "Na ovaj način, kroz radost pokreta, muziku i druženje, negujemo poštovanje prema tradiciji i kulturnim vrednostima koje se prenose sa generacije na generaciju.",
+      "Hor Panoramica okuplja decu kroz radost zajedničkog pevanja. Uz pesme prilagodjene uzrastu, deca istražuju svoj glas, razvijaju sluh i osećaj za ritam i uče da slušaju jedni druge.",
+      "Zajednička pesma pruža prostor za slobodno izražavanje, saradnju i jačanje samopouzdanja. Negujemo ljubav prema muzici i osećaj pripadnosti grupi, uz podršku i uvažavanje svakog deteta.",
     ],
+  },
+  {
+    id: "vikend-kampovi-za-decu",
+    title: "Vikend kampovi za decu",
+    eyebrow: "Vikend za igru, druženje i otkrivanje",
+    image: { src: "/images/experiences/camping.webp", alt: "Odrasla osoba i deca zajedno borave u šatoru" },
+    paragraphs: [
+      "Vikend kampovi za decu donose priliku za nova iskustva kroz igru, druženje i istraživanje. Zajedničke aktivnosti podstiču radoznalost, samostalnost i saradnju sa drugarima.",
+      "Za aktuelne termine, mesto održavanja, uzrast i uslove učešća obratite se našem timu. Porodice pre polaska dobijaju plan aktivnosti i informacije o organizaciji i potrebnoj pripremi.",
+    ],
+    link: { href: "/kontakt/", label: "Pitajte nas o vikend kampovima" },
   },
 ];

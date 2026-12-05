@@ -1,6 +1,6 @@
 import { siteRoutes } from "../../lib/site-routes";
 
-export type SitePage = "home" | "contact" | "about" | "locations" | "team" | "food" | "day" | "eco" | "program" | "clil" | "news" | "gallery" | "experience" | "parents" | "enrollment" | "salt" | "library" | "activities" | "projects";
+export type SitePage = "home" | "contact" | "about" | "locations" | "team" | "food" | "day" | "eco" | "program" | "clil" | "news" | "gallery" | "experience" | "parents" | "enrollment" | "salt" | "library" | "activities" | "projects" | "charities";
 
 export type NavigationLink = {
   page: SitePage;
@@ -18,7 +18,8 @@ export const educationLabel = "Vaspitno-obrazovni rad";
 
 export const educationLinks = [
   { page: "program", href: siteRoutes.education, label: educationLabel },
-  { page: "activities", href: siteRoutes.activities, label: "Dodatne aktivnosti" },
+  { page: "activities", href: `${siteRoutes.activities}#redovne-aktivnosti`, label: "Redovne aktivnosti" },
+  { page: "activities", href: `${siteRoutes.activities}#dodatne-izborne-aktivnosti`, label: "Dodatne aktivnosti" },
   { page: "projects", href: siteRoutes.projects, label: "Projekti i dogadjaji" },
 ] as const;
 
@@ -46,6 +47,7 @@ export const moreLinks: readonly NavigationLink[] = [
   { page: "clil", href: siteRoutes.clil, label: "CLIL metoda" },
   { page: "salt", href: siteRoutes.salt, label: "Slana soba" },
   { page: "library", href: siteRoutes.library, label: "Naša mala biblioteka" },
+  { page: "charities", href: siteRoutes.charities, label: "Humanitarne akcije" },
 ];
 
 export const navigationGroups: readonly NavigationGroup[] = [

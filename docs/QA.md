@@ -549,3 +549,43 @@ Vizuelno pregledani: [predstavljanje vrtića](previews/about-introduction-1440.p
 - Proverena je 21 konkretna stara adresa, uključujući sva četiri programa i tri postojeće objave, u obe verzije. Server vraća HTTP 308 direktno na novu adresu; statički pregled preusmerava uz prefiks `/vrtic_panoramica`. Query parametri i fragmenti ostaju sačuvani. Bez JavaScript-a stara adresa nudi ispravan rezervni link.
 - Strukturno poredjenje svih 39 premeštenih fajlova potvrdjuje identičan sadržaj i ponašanje uz promenu import putanja, internih URL-ova i roditeljske kategorije u putanji stranice. CSS fajlovi su identični izvornim. Vizuelno su pregledani uvodi O nama i CLIL na telefonu; prikazuju novu pripadnost kategoriji bez promene postojećeg dizajna.
 - Kompletna mapa je u [ROUTES.md](ROUTES.md). Skripta i rezultati: `.work/all-routes-qa.mjs`, `.work/all-routes-static-results.json` i `.work/all-routes-server-results.json`. Sajt nije objavljen.
+
+## Korekcija dodatnih aktivnosti — 5. decembar 2026.
+
+- Prolaze `npm.cmd run lint`, statički `npm.cmd run build` sa proverom TypeScript-a i `git diff --check`.
+- Chromium je proverio produkcioni statički prikaz `/vrtic_panoramica/vaspitno-obrazovni-rad/dodatne-aktivnosti/` na 360, 390, 768, 1024 i 1440 px. Montessori program i folklor nisu u sadržaju ni metapodacima; izborna grupa prikazuje Veseli prstići, Sportić, Hor Panoramica i Vikend kampovi za decu. Ostaje pet redovnih aktivnosti i pet celina druženja i istraživanja.
+- Provereni su direktni fragmenti obe nove aktivnosti, učitavanje postojeće fotografije kampovanja, prelazak na Kontakt i otvaranje/zatvaranje praktičnog pitanja tasterom Enter. Nema horizontalnog prelivanja ili JavaScript grešaka. Vizuelno su pregledani Hor Panoramica na telefonu i vikend kampovi na računaru.
+- Skripta, rezultati i snimci su `.work/additional-activities-update-qa.mjs`, `.work/additional-activities-update-results.json` i `.work/activities-*.png`. Sajt nije objavljen.
+
+## Projekti i zasebna humanitarna stranica — 5. decembar 2026.
+
+- `npm.cmd run lint`, produkcioni `npm.cmd run build` (uključujući TypeScript i 50 generisanih stranica) i `git diff --check` prolaze.
+- Chromium je proverio obe stranice u razvojnom i produkcionom statičkom prikazu sa prefiksom `/vrtic_panoramica`, na 360, 390, 768, 1024 i 1440 px: ukupno 20 prikaza bez horizontalnog preliva, teksta van ekrana, dupliranih ID oznaka ili JavaScript grešaka. Fredoka font se učitava.
+- „Projekti” su neposredno iznad sačuvanih priredbi; humanitarna sekcija i organizacije nisu više u sadržaju te stranice. Nova humanitarna stranica prikazuje sva četiri naziva, teksta i uspešno učitana lokalna logotipa: SOS Dečija sela, Čep za hendikep, Budi human i NURDOR. Levi naslov ostaje lepljiv iznad 750 px, sa razmakom 110 px; na telefonu je u redovnom toku.
+- Desktop i mobilni meni otvoreni su tastaturom u obe verzije. „Humanitarne akcije” su u grupi „Više od vrtića”; izbor otvara novu stranicu i sklapa meni. Provereni su oznaka aktuelne stranice i prelazi iz footera.
+- Stari `/humanitarne-akcije/`, kao i `#humanitarne-akcije` na obe adrese projekata, stižu na novu stranicu uz query parametre, fragment i produkcioni prefiks. Proveren je i naknadni `hashchange`. Posle ponovnog učitavanja Next.js konfiguracije server vraća HTTP 308 za stari humanitarni URL, uz očuvan query. Statička stara adresa bez JavaScript-a nudi ispravan rezervni link.
+- Vizuelno su pregledani [projekti na telefonu](previews/projects-updated-390.png) i humanitarne organizacije na [telefonu](previews/charities-organizations-390.png) i [računaru](previews/charities-organizations-1440.png). Skripta i objedinjeni rezultati su `.work/projects-charities-qa.mjs` i `.work/projects-charities-results.json`. Sajt nije objavljen.
+
+## Naši saradnici na početnoj — 5. decembar 2026.
+
+- Prolaze `npm.cmd run lint`, produkcioni `npm.cmd run build` sa proverom TypeScript-a i `git diff --check` za izmenjene fajlove. Završni build uključuje korisnikovu korekciju bez dugmeta za pauziranje.
+- Chromium je proverio statički izvoz sa prefiksom `/vrtic_panoramica` na 360, 390, 768, 1024 i 1440 px, kao i razvojni prikaz na 390 i 1440 px, sa redovnim i smanjenim kretanjem: ukupno 14 prikaza bez horizontalnog preliva stranice ili JavaScript grešaka. Sekcija je neposredno pre `#kontakt`.
+- Svaki prikaz ima osam izvornih saradnika, šest učitanih lokalnih logotipa sa očuvanim proporcijama i četiri aktivna spoljna linka. Fiskulturko i Kućica sreće ostaju bez odredišta; muzički saradnik i saradnik za ritmiku imaju tekstualne nazive. Ponovljena grupa nije u redosledu tastature ili pristupačnoj listi.
+- Potvrdjeni su neprekidan spoj animacije, pauza pri pokazivanju, mirna ručno pomerljiva lista uz smanjeno kretanje i prolazak kroz sva četiri linka tasterom Tab, uključujući dovodjenje poslednjeg linka u vidljivi deo trake i vidljiv fokus. Sekcija nema dugmad.
+- Klik na Vizim u svakom prikazu otvara novu karticu sa tačnim odredištem. Dodatno su provereni klik na ponovljeni English Club logo pri kraju petlje i dodir Vizima u mobilnom prikazu sa simulacijom dodira. Odredišta su presretnuta lokalnim odgovorom radi provere navigacije, bez učitavanja spoljnih stranica tokom ovih testova.
+- Vizuelno su pregledani [računar](previews/partners-1440.png) i [telefon](previews/partners-390.png). Skripte i rezultati su `.work/partners-qa.mjs`, `.work/partners-click-qa.mjs` i `.work/partners-results.json`. Sajt nije objavljen.
+- Posle naknadnog uklanjanja vidljivog scrollbara, Chromium je na 390 i 1440 px, sa redovnim i smanjenim kretanjem, potvrdio skriven scrollbar pre i posle fokusa linkova, bez rezervisane visine za skrol traku. Tab i dalje dovodi poslednji link u vidljivi deo. CSS skriva i standardni scrollbar i WebKit prikaz, uz očuvano horizontalno pomeranje.
+
+## Ispravka uzrasta i opisa objekata — 5. decembar 2026.
+
+- Prolaze `npm.cmd run lint`, produkcioni `npm.cmd run build` sa proverom TypeScript-a i `git diff --check`.
+- Chromium je proverio `/vrtic_panoramica/o-vrticu/objekti-i-prostor/` na 360, 390, 768, 1024 i 1440 px. Panoramica prikazuje 12 meseci–3 godine i opis za najmladje; Panoramica Junior prikazuje 3–7 godina i opis za stariju decu. Zamenjeni su i nadnaslovi, naslovi i aktivnosti. Nema horizontalnog prelivanja ili JavaScript grešaka.
+- Svaki objekat zadržava iste četiri fotografije u istom redosledu; svih osam se uspešno učitava. Uvećavanje, listanje strelicama, Escape i povratak fokusa rade na svim proverenim širinama. Vizuelno su pregledani Panoramica na računaru i Panoramica Junior na telefonu.
+- Rezultati i snimci su `.work/locations-correction-results.json` i `.work/locations-corrected-*.png`. Ugradjene mape nisu učitavane u izolovanoj proveri. Sajt nije objavljen.
+
+## Stranica Aktivnosti i nova adresa — 5. decembar 2026.
+
+- Prolaze `npm.cmd run lint` i produkcioni `npm.cmd run build` sa proverom TypeScript-a. Statički izvoz sadrži 51 stranicu; pregled svih HTML linkova nije pronašao odredišta na stare adrese aktivnosti.
+- Chromium je na 390 i 1440 px proverio svih šest stranica sa zajedničkom karticom: 12 prelazaka vodi na vrh `/vrtic_panoramica/vaspitno-obrazovni-rad/aktivnosti/`, sa `scrollY: 0`. Putanja stranice i naslov kartice pregledača koriste Aktivnosti; nema horizontalnog prelivanja ili JavaScript grešaka.
+- Linkovi menija i footera koriste novu adresu sa fragmentima `#redovne-aktivnosti` i `#dodatne-izborne-aktivnosti`. Klikovi iz footera pravilno pozicioniraju obe sekcije.
+- Obe stare adrese u razvojnom serveru vraćaju HTTP 308 direktno na novu adresu uz očuvan query. Statička preusmeravanja proverena su u 12 kombinacija širine, adrese i fragmenta, uz očuvane query parametre i prefiks. Bez JavaScript-a obe stare stranice nude ispravan rezervni link. Sajt nije objavljen.

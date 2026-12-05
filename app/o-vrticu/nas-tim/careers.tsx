@@ -6,7 +6,7 @@ import { JobApplicationForm } from "./job-application-form";
 import shared from "../../components/inner-page.module.css";
 import styles from "./careers.module.css";
 
-const careerEmail = "nevena.dinic@gmail.com";
+const careerEmail = "nevena.dinic@panoramica.rs";
 
 const careerCards: { title: string; icon: IconName; items: string[] }[] = [
   {

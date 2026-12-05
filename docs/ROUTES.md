@@ -1,6 +1,6 @@
 # Adrese stranica prema meniju
 
-Važeća struktura: 3. decembar 2026. Putanje su relativne u odnosu na domen sajta. U statičkom GitHub Pages pregledu ispred njih se dodaje `/vrtic_panoramica`.
+Važeća struktura: 5. decembar 2026. Putanje su relativne u odnosu na domen sajta. U statičkom GitHub Pages pregledu ispred njih se dodaje `/vrtic_panoramica`.
 
 ## Početna i kontakt
 
@@ -23,8 +23,11 @@ Važeća struktura: 3. decembar 2026. Putanje su relativne u odnosu na domen saj
 | Stranica ili sekcija | Adresa |
 | --- | --- |
 | Vaspitno-obrazovni rad — postojeća sekcija | `/#programi` |
-| Dodatne aktivnosti | `/vaspitno-obrazovni-rad/dodatne-aktivnosti/` |
+| Aktivnosti — zajednička stranica | `/vaspitno-obrazovni-rad/aktivnosti/` |
+| Redovne aktivnosti — sekcija | `/vaspitno-obrazovni-rad/aktivnosti/#redovne-aktivnosti` |
+| Dodatne aktivnosti — sekcija | `/vaspitno-obrazovni-rad/aktivnosti/#dodatne-izborne-aktivnosti` |
 | Projekti i dogadjaji | `/vaspitno-obrazovni-rad/projekti-i-dogadjaji/` |
+| Projekti — sekcija iznad priredbi | `/vaspitno-obrazovni-rad/projekti-i-dogadjaji/#projekti` |
 | Prvi mali koraci | `/vaspitno-obrazovni-rad/programi/prvi-mali-koraci/` |
 | Mali istraživači | `/vaspitno-obrazovni-rad/programi/mali-istrazivaci/` |
 | Velika radoznalost | `/vaspitno-obrazovni-rad/programi/velika-radoznalost/` |
@@ -38,6 +41,7 @@ Važeća struktura: 3. decembar 2026. Putanje su relativne u odnosu na domen saj
 | CLIL metoda | `/vise-od-vrtica/clil/` |
 | Slana soba | `/vise-od-vrtica/slana-soba/` |
 | Naša mala biblioteka | `/vise-od-vrtica/nasa-mala-biblioteka/` |
+| Humanitarne akcije | `/vise-od-vrtica/humanitarne-akcije/` |
 
 ## Život u vrtiću
 
@@ -72,14 +76,18 @@ Kategorije bez svoje pregledne stranice služe za grupisanje menija. Prva stavka
 | `/clil/` | `/vise-od-vrtica/clil/` |
 | `/slana-soba/` | `/vise-od-vrtica/slana-soba/` |
 | `/nas-svet/biblioteka/` | `/vise-od-vrtica/nasa-mala-biblioteka/` |
+| `/humanitarne-akcije/` | `/vise-od-vrtica/humanitarne-akcije/` |
 | `/jedan-dan-u-panoramici/` | `/zivot-u-vrticu/jedan-dan-u-panoramici/` |
 | `/ishrana/` | `/zivot-u-vrticu/ishrana/` |
 | `/novosti/` | `/zivot-u-vrticu/aktuelnosti/` |
 | `/galerija/` | `/zivot-u-vrticu/galerija/` |
 | `/upis/` | `/kutak-za-roditelje/upis/` |
-| `/dodatne-aktivnosti/` | `/vaspitno-obrazovni-rad/dodatne-aktivnosti/` |
+| `/dodatne-aktivnosti/` | `/vaspitno-obrazovni-rad/aktivnosti/` |
+| `/vaspitno-obrazovni-rad/dodatne-aktivnosti/` | `/vaspitno-obrazovni-rad/aktivnosti/` |
 | `/projekti-i-dogadjaji/` | `/vaspitno-obrazovni-rad/projekti-i-dogadjaji/` |
 | `/programi/[slug]/` | `/vaspitno-obrazovni-rad/programi/[slug]/` |
 | `/novosti/[slug]/` | `/zivot-u-vrticu/aktuelnosti/[slug]/` |
 
 Na serveru su ovo trajna HTTP 308 preusmeravanja. Statički pregled ima preusmeravanje u pregledaču i rezervni link. Query parametri i postojeći fragmenti ostaju sačuvani. Tehničke putanje `/api/sanity/revalidate`, `/studio` i stranica greške 404 ne pripadaju glavnom meniju i ostaju na postojećim adresama.
+
+Stari fragment `#humanitarne-akcije` na stranici projekata (na staroj ili sadašnjoj adresi) preusmerava u pregledaču na istu sekciju nove humanitarne stranice, uz očuvane query parametre i produkcioni prefiks. Fragment nije dostupan serveru.

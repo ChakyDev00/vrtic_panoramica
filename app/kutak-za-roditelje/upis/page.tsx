@@ -17,7 +17,7 @@ export default function EnrollmentPage() {
     <ContentSection id="uslovi-i-procedura" eyebrow="Od upoznavanja do prvog dana" title="Uslovi i procedura upisa">
       <ol className={styles.steps}>
         <li><h3>Prvi kontakt</h3><p>Razgovaramo o uzrastu i željenom početku boravka. Vrtić potvrdjuje odgovarajuću grupu i raspoloživost mesta.</p></li>
-        <li><h3>Upoznavanje i poseta</h3><p>Dogovaraju se obilazak, razgovor i odgovori na pitanja o radu, ishrani, timu i organizaciji dana.</p></li>
+        <li><h3>Upoznavanje i poseta</h3><p>Dogovaraju se obilazak, razgovor i odgovori na pitanja o radu, ishrani, timu i organizaciji dana. Prilikom obilaska vrtića obavezni su dolazak deteta i upoznavanje sa njim.</p></li>
         <li><h3>Potvrda uslova i dokumentacije</h3><p>Dobijate aktuelne informacije o ceni, potrebnim dokumentima i daljim koracima. Sam upit ne predstavlja potvrdjen upis.</p></li>
         <li><h3>Dogovor o polasku</h3><p>Po završetku dogovorene procedure planiraju se prvi dolasci i upoznavanje sa vaspitačima.</p></li>
       </ol>

@@ -14,16 +14,16 @@ const title = "Objekti i prostor | Panoramica i Panoramica Junior";
 const description = "Upoznajte Panoramicu i Panoramicu Junior: prostor, aktivnosti, fotografije i mape lokacija. Dva prostora, ista ljubav i ista pažnja.";
 export const metadata: Metadata = { title, description, openGraph: { title, description, locale: "sr_RS", type: "website" } };
 
-// Concept copy, age ranges and photo assignments are demo content.
-// Replace each record with the client's final facility details and photos.
+// Age ranges and description assignments follow the client's 5 December correction.
+// Keep the current photo assignments until replacement photos are provided.
 const conceptDetails: { age: string; label: string; heading: string; description: string; activities: { icon: IconName; title: string; text: string }[] }[] = [
   {
-    age: "3–7 godina", label: "Za velike male istraživače", heading: "Prostor za ideje koje rastu.", description: "U Panoramici radoznalost vodi dan. Crtamo, pričamo, postavljamo pitanja i istražujemo svet zajedno. Kutke za igru i stvaranje dopunjuju mesta za druženje, odmor i prve pripreme za školu.",
-    activities: [{ icon: "chat", title: "Učenje kroz priče i igru", text: "Kreativne radionice, mali eksperimenti i engleski kroz CLIL aktivnosti." }, { icon: "leaf", title: "Mali čuvari prirode", text: "Eko-teme, upoznavanje biljaka i zajedničko negovanje dobrih navika." }, { icon: "certificate", title: "Korak bliže školi", text: "Druženje, samostalnost i istraživački zadaci za predškolce." }],
+    age: "12 meseci–3 godine", label: "Za prve korake i otkrića", heading: "Mali svet, velika sigurnost.", description: "Panoramica je mesto za nežan početak vrtićke priče. Prostor zamišljen za najmladje prati njihov ritam: od prvih istraživanja i zajedničke igre do mirnih trenutaka za odmor.",
+    activities: [{ icon: "heart", title: "Prvi dani uz podršku", text: "Postepeno upoznavanje novog prostora, vaspitača i drugara." }, { icon: "leaf", title: "Otkrivanje svim čulima", text: "Boje, teksture, zvukovi i pokret kroz male senzorne igre." }, { icon: "team", title: "Male veštine, veliki koraci", text: "Prve reči, samostalni pokušaji i svakodnevna razmena sa roditeljima." }],
   },
   {
-    age: "12 meseci–3 godine", label: "Za prve korake i otkrića", heading: "Mali svet, velika sigurnost.", description: "Panoramica Junior je mesto za nežan početak vrtićke priče. Prostor zamišljen za najmladje prati njihov ritam: od prvih istraživanja i zajedničke igre do mirnih trenutaka za odmor.",
-    activities: [{ icon: "heart", title: "Prvi dani uz podršku", text: "Postepeno upoznavanje novog prostora, vaspitača i drugara." }, { icon: "leaf", title: "Otkrivanje svim čulima", text: "Boje, teksture, zvukovi i pokret kroz male senzorne igre." }, { icon: "team", title: "Male veštine, veliki koraci", text: "Prve reči, samostalni pokušaji i svakodnevna razmena sa roditeljima." }],
+    age: "3–7 godina", label: "Za velike male istraživače", heading: "Prostor za ideje koje rastu.", description: "U Panoramici Junior radoznalost vodi dan. Crtamo, pričamo, postavljamo pitanja i istražujemo svet zajedno. Kutke za igru i stvaranje dopunjuju mesta za druženje, odmor i prve pripreme za školu.",
+    activities: [{ icon: "chat", title: "Učenje kroz priče i igru", text: "Kreativne radionice, mali eksperimenti i engleski kroz CLIL aktivnosti." }, { icon: "leaf", title: "Mali čuvari prirode", text: "Eko-teme, upoznavanje biljaka i zajedničko negovanje dobrih navika." }, { icon: "certificate", title: "Korak bliže školi", text: "Druženje, samostalnost i istraživački zadaci za predškolce." }],
   },
 ];
 
