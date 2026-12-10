@@ -1,3 +1,5 @@
+import { siteRoutes } from "../../lib/site-routes";
+
 export type AdditionalActivity = {
   id: string;
   title: string;
@@ -5,10 +7,15 @@ export type AdditionalActivity = {
   image?: { src: string; alt: string; fit?: "contain" };
   paragraphs: string[];
   highlights?: string[];
+  sections?: {
+    title: string;
+    paragraphs: string[];
+    highlights?: string[];
+  }[];
   link?: { href: string; label: string };
 };
 
-// These descriptions are adapted from the archive; sources are in docs/ASSETS.md.
+// Archive descriptions are supplemented by user-supplied copy; see PRD.md and docs/ASSETS.md.
 export const otherActivities: AdditionalActivity[] = [
   {
     id: "nocenja-u-vrticu",
@@ -34,38 +41,59 @@ export const otherActivities: AdditionalActivity[] = [
   },
   {
     id: "posete-kulturnim-ustanovama",
-    title: "Posete kulturnim ustanovama",
-    eyebrow: "Susreti sa umetnošću i pričama",
+    title: "Učenje i istraživanje van granica vrtića",
+    eyebrow: "Učenje kroz neposredno iskustvo",
     image: { src: "/images/gallery-demo/storytime.webp", alt: "Vaspitačica čita slikovnicu grupi dece" },
     paragraphs: [
-      "Pozorišta, muzeji, izložbe i biblioteke otvaraju nove teme za dečja pitanja. Susret sa predstavom, umetničkim delom ili knjigom nastavljamo razgovorom i stvaralaštvom u grupi.",
-      "Biramo sadržaje bliske dečjem uzrastu i interesovanjima. Konkretan program posete i organizacione detalje porodice dobijaju pre odlaska.",
+      "U našem vrtiću verujemo da se učenje ne odvija samo u vrtićkom prostoru, već da deca kroz neposredno iskustvo, istraživanje i upoznavanje okruženja stiču nova znanja i veštine.",
     ],
-    highlights: ["Pozorišne priče kao podsticaj za igru uloga.", "Predmeti i umetnička dela kao povod za istraživanje.", "Biblioteke kao mesta susreta sa knjigama i čitanjem."],
-    link: { href: "/vise-od-vrtica/nasa-mala-biblioteka/", label: "Zavirite u našu malu biblioteku" },
-  },
-  {
-    id: "ekoloske-aktivnosti",
-    title: "Ekološke aktivnosti",
-    eyebrow: "Mali koraci za prirodu",
-    image: { src: "/images/activities/eko-sadnja.webp", alt: "Deca sa odraslom osobom sade biljke u dvorištu vrtića" },
-    paragraphs: [
-      "Brigu o prirodi povezujemo sa iskustvima koja su deci bliska: sadnjom, uredjivanjem dvorišta, posmatranjem okoline i stvaranjem od prirodnih i reciklažnih materijala. Eko-patrole istražuju okruženje i sa vaspitačima razgovaraju o uočenim problemima.",
-      "U našim dosadašnjim aktivnostima našli su se Dan planete Zemlje, Dani Beograda, „Eko putovanje oko sveta” povodom Svetskog dana zaštite životne sredine i Svetski dan okeana. Novogodišnja eko-predstava podsetila nas je zašto treba čuvati i saditi prirodne jelke.",
+    sections: [
+      {
+        title: "Zimovanja i proletovanja",
+        paragraphs: [
+          "U saradnji sa agencijom „Moj super raspust“, organizujemo zimovanja i proletovanja tokom kojih deca imaju priliku da sa svojim drugarima borave u prirodi, druže se, osamostaljuju i stvaraju nezaboravne uspomene. Destinacije koje posećujemo su Goč, Tara, Srebrno jezero, Gostilje, Guča i druge.",
+        ],
+      },
+      {
+        title: "Istraživanje neposrednog okruženja i boravak u prirodi",
+        paragraphs: [
+          "U okviru projekata i svakodnevnih aktivnosti organizujemo različite oblike učenja van vrtića:",
+        ],
+        highlights: [
+          "Šetnje i upoznavanje neposrednog okruženja",
+          "Posete pijaci, štampariji, pekari…",
+          "Boravak i istraživanje u Banjičkoj šumi",
+          "Sportske dane na Košutnjaku",
+          "Posete Botaničkoj bašti, Kalemegdanu, Avali, Malom Dunavu, Eko-selu i rekreativnom centru „Gogijev Bora Lavirint“ u Batočini",
+        ],
+      },
+      {
+        title: "Posete muzejima i kulturnim ustanovama",
+        paragraphs: [
+          "Deca kroz posete kulturnim i obrazovnim ustanovama proširuju svoja znanja, upoznaju kulturno nasleđe i razvijaju radoznalost. Posećujemo:",
+        ],
+        highlights: [
+          "Muzej nauke i tehnike",
+          "Muzej Nikole Tesle",
+          "Narodni muzej",
+          "Etnografski muzej",
+          "Kolarac",
+          "Pedagoški muzej",
+        ],
+      },
+      {
+        title: "Pozorišne aktivnosti i filmska kultura",
+        paragraphs: [
+          "Negujemo ljubav prema umetnosti, pozorištu i filmu kroz:",
+        ],
+        highlights: [
+          "Odlazak u Pozorište „Puž“",
+          "Posete Malom pozorištu „Duško Radović“",
+          "Odlazak u bioskop",
+          "Gostovanja pozorišnih predstava u našem vrtiću",
+        ],
+      },
     ],
-    highlights: ["Sadnja cveća, povrća, začinskog i lekovitog bilja.", "Eko-patrole i razgovori o očuvanju okoline.", "Predstave, kreativne radionice i obeležavanje ekoloških datuma."],
-    link: { href: "/vise-od-vrtica/eko-skola/", label: "Više o našoj medjunarodnoj Eko-školi" },
-  },
-  {
-    id: "interaktivna-soba",
-    title: "Interaktivna soba",
-    eyebrow: "Prostor koji poziva na istraživanje",
-    image: { src: "/images/activities/interaktivna-soba.webp", alt: "Prikaz Eko interaktivne sobe Panoramice sa decom i tematski uredjenim prostorom", fit: "contain" },
-    paragraphs: [
-      "Eko interaktivna soba donosi drugačiji doživljaj prostora i priliku za zajedničko otkrivanje. Tematsko okruženje povezuje igru, druženje i istraživanje u okviru našeg eko-pristupa.",
-      "Sadržaje i način korišćenja prilagodjavamo grupi i dečjim interesovanjima. Naš tim može da vam predstavi prostor i objasni kako se uključuje u aktivnosti dece.",
-    ],
-    highlights: ["Tematski prostor za igru i istraživanje.", "Zajednički doživljaji sa drugarima.", "Aktivnosti koje prate interesovanja grupe."],
   },
 ];
 
@@ -132,11 +160,11 @@ export const regularActivities: AdditionalActivity[] = [
 export const electiveActivities: AdditionalActivity[] = [
   {
     id: "veseli-prstici",
-    title: "Likovna radionica „Veseli prstići”",
+    title: "Likovna radionica",
     eyebrow: "Izborna radionica malih stvaralaca",
     image: { src: "/images/activities/veseli-prstici.webp", alt: "Crtež kuće okružen flomasterima, bojicama i priborom za likovno stvaranje" },
     paragraphs: [
-      "Likovna radionica „Veseli prstići” realizuje se jednom nedeljno i pruža deci priliku da kroz različite materijale i likovne tehnike razvijaju svoje umetničke sposobnosti, maštu i kreativnost.",
+      "Likovna radionica realizuje se jednom nedeljno i pruža deci priliku da kroz različite materijale i likovne tehnike razvijaju svoje umetničke sposobnosti, maštu i kreativnost.",
       "Kroz crtanje, slikanje, modelovanje i istraživanje različitih materijala podstičemo razvoj fine motorike, koordinacije oka i ruke, koncentracije i estetskog senzibiliteta.",
       "Poseban akcenat stavljamo na slobodu likovnog izražavanja, originalnost i uvažavanje individualnosti svakog deteta. Negujemo radost stvaranja i ohrabrujemo decu da istražuju, eksperimentišu i na autentičan način izražavaju svoje ideje, osećanja i doživljaje sveta koji ih okružuje.",
     ],
@@ -171,6 +199,6 @@ export const electiveActivities: AdditionalActivity[] = [
       "Vikend kampovi za decu donose priliku za nova iskustva kroz igru, druženje i istraživanje. Zajedničke aktivnosti podstiču radoznalost, samostalnost i saradnju sa drugarima.",
       "Za aktuelne termine, mesto održavanja, uzrast i uslove učešća obratite se našem timu. Porodice pre polaska dobijaju plan aktivnosti i informacije o organizaciji i potrebnoj pripremi.",
     ],
-    link: { href: "/kontakt/", label: "Pitajte nas o vikend kampovima" },
+    link: { href: siteRoutes.camps, label: "Upoznajte naše vikend kampove" },
   },
 ];

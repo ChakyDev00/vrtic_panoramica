@@ -18,7 +18,6 @@ type MoreExperience = {
   activityIntroduction: string;
   activities: { title: string; text: string; icon: IconName }[];
   photos: LightboxPhoto[];
-  questions: { question: string; answer: string }[];
 };
 
 export const moreExperiencePages: MoreExperience[] = [
@@ -48,11 +47,6 @@ export const moreExperiencePages: MoreExperience[] = [
     photos: [
       { src: "/images/library/biblioteka-1.webp", alt: "Bela polica sa dečjim knjigama i slikovnicama ispred vrata vrtića Panoramica", caption: "Svaka knjiga otvara novi svet", category: "Biblioteka", width: 1152, height: 2048 },
       { src: "/images/library/biblioteka-2.webp", alt: "Polica naše male biblioteke ispunjena šarenim bajkama, pričama i edukativnim knjigama", caption: "Naša polica raste sa decom", category: "Biblioteka", width: 1152, height: 2048 },
-    ],
-    questions: [
-      { question: "Da li deca mogu da pozajme knjige i ponesu ih kući?", answer: "Da. Deca imaju mogućnost da samostalno biraju knjige iz naše male biblioteke, pozajme ih i ponesu kući kako bi uživala u zajedničkom čitanju sa roditeljima." },
-      { question: "Kako porodice mogu da doprinesu biblioteci?", answer: "Deca i roditelji mogu da poklone knjige iz svojih kućnih biblioteka. Tako zajedno sa zaposlenima obogaćujemo našu zajedničku biblioteku i negujemo kulturu darivanja." },
-      { question: "Šta radimo sa starim i oštećenim knjigama?", answer: "Knjige koje više nisu pogodne za čitanje dobijaju novu namenu kroz kreativne radionice i reciklažu. Koristimo ih za izradu kolaža, čestitki, obeleživača za knjige i dekorativnih i edukativnih materijala." },
     ],
   },
 ];

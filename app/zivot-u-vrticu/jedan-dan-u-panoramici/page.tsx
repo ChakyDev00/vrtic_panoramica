@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { InnerPage, PageIntro, Underline } from "../../components/inner-page";
 import { ContentSection, InfoCards, RelatedLink } from "../../components/content-sections";
 import styles from "../../components/content-sections.module.css";
+import { siteRoutes } from "../../../lib/site-routes";
 
 export const metadata: Metadata = { title: "Jedan dan u Panoramici | Vrtić Panoramica", description: "Ritam dana, boravak na otvorenom, igra, druženje, stvaralaštvo i proslave u Panoramici." };
 
@@ -29,7 +30,7 @@ export default function DayPage() {
         { icon: "heart", title: "Mesto za maštu", text: "Boje, papir, zvukovi i različiti materijali postaju poziv na stvaranje. Vredan je i pokušaj i put do sopstvene ideje." },
         { icon: "team", title: "Učimo jedni od drugih", text: "Gradimo, delimo materijale, tražimo rešenja i polako otkrivamo kako izgleda biti deo grupe." },
       ]} />
-      <RelatedLink href="/#programi">Upoznajte vaspitno-obrazovni rad</RelatedLink>
+      <RelatedLink href={siteRoutes.education}>Upoznajte vaspitno-obrazovni rad</RelatedLink>
     </ContentSection>
     <ContentSection id="proslave" eyebrow="Radost koju delimo" title="Proslave rodjendana i praznika" image={{ src: "/images/gallery-demo/celebration.webp", alt: "Baloni i ukrasi za proslavu" }}>
       <p>Rodjendani i praznici mogu da budu prilike za zajedničku igru, stvaranje i male rituale koji pripadaju grupi. U fokusu su druženje i osećaj da svako dete ima svoje mesto.</p>

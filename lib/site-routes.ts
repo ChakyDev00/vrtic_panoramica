@@ -1,10 +1,12 @@
 export const siteRoutes = {
   "home": "/",
-  "education": "/#programi",
+  "education": "/vaspitno-obrazovni-rad/",
   "activities": "/vaspitno-obrazovni-rad/aktivnosti/",
+  "camps": "/vaspitno-obrazovni-rad/vikend-kampovi/",
   "projects": "/vaspitno-obrazovni-rad/projekti-i-dogadjaji/",
   "about": "/o-vrticu/o-nama/",
   "locations": "/o-vrticu/objekti-i-prostor/",
+  "groups": "/o-vrticu/grupe/",
   "team": "/o-vrticu/nas-tim/",
   "eco": "/vise-od-vrtica/eko-skola/",
   "clil": "/vise-od-vrtica/clil/",
@@ -24,6 +26,7 @@ export const siteRoutes = {
 export const legacyRedirects = [
   { source: "/o-vrticu/", destination: siteRoutes.about },
   { source: "/objekti/", destination: siteRoutes.locations },
+  { source: "/grupe/", destination: siteRoutes.groups },
   { source: "/nas-tim/", destination: siteRoutes.team },
   { source: "/eko-skola/", destination: siteRoutes.eco },
   { source: "/clil/", destination: siteRoutes.clil },

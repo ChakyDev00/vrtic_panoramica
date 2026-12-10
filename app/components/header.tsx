@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { Icon } from "./icons";
 import { PresentationLink } from "./presentation-link";
 import { PanoramicaLogo } from "./panoramica-logo";
-import { navigationGroups, type SitePage } from "./site-pages";
+import { navigationItems, type NavigationGroup, type SitePage } from "./site-pages";
 
 export function Header({ page = "home" }: { page?: SitePage }) {
   const navigationId = "mobile-navigation";
@@ -40,10 +40,10 @@ export function Header({ page = "home" }: { page?: SitePage }) {
     setMenuOpen(false);
     headerRef.current?.querySelectorAll("details[open]").forEach(el => el.removeAttribute("open"));
   }
-  function groupCurrent(group: typeof navigationGroups[number]) {
-    return group.links.some(link => link.page === page) || (group.id === "more" && page === "experience");
+  function groupCurrent(group: NavigationGroup) {
+    return group.links.some(link => link.page === page) || (group.id === "education" && page === "program") || (group.id === "more" && page === "experience");
   }
-  function groupMenu(group: typeof navigationGroups[number], mobile: boolean) {
+  function groupMenu(group: NavigationGroup, mobile: boolean) {
     return <details key={group.id} className={mobile ? "mobile-nav-group" : "nav-dropdown"} name={mobile ? navigationId : "desktop-navigation"}>
       <summary data-current={groupCurrent(group) || undefined}>{group.label}<Icon name="chevron" /></summary>
       <div className={mobile ? "mobile-submenu" : "dropdown-panel"}>{group.links.map(link => <Link key={link.href} href={link.href} onClick={onNavigate} aria-current={page === link.page && !link.href.includes("#") ? "page" : undefined}>{link.label}{mobile && <Icon name="arrow" />}</Link>)}</div>
@@ -51,8 +51,7 @@ export function Header({ page = "home" }: { page?: SitePage }) {
   }
   function navigation(mobile: boolean) {
     return <>
-      {navigationGroups.map(group => groupMenu(group, mobile))}
-      <Link href="/kontakt/" onClick={onNavigate} aria-current={page === "contact" ? "page" : undefined}>Kontakt{mobile && <Icon name="arrow" />}</Link>
+      {navigationItems.map(item => "links" in item ? groupMenu(item, mobile) : <Link key={item.href} href={item.href} onClick={onNavigate} aria-current={page === item.page ? "page" : undefined}>{item.label}{mobile && <Icon name="arrow" />}</Link>)}
     </>;
   }
   return <header id={page === "home" ? "pocetna" : page === "contact" ? "kontakt-vrh" : "page-top"} ref={headerRef} className={`site-header${compact ? " is-compact" : ""}`}>

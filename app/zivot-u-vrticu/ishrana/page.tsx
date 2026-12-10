@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import Image from "../../components/site-image";
 import { InnerPage, PageIntro, Underline } from "../../components/inner-page";
 import { Icon } from "../../components/icons";
@@ -8,6 +7,7 @@ import foodStyles from "./ishrana.module.css";
 import { getMenuContent, getRecipesContent } from "../../../lib/sanity/content";
 import { ContentNotice } from "../../components/content-notice";
 import { formatNewsDate } from "../../data/news";
+import { MenuFoodPattern } from "./menu-art";
 
 const title = "Ishrana i nedeljni jelovnik | Vrtić Panoramica";
 const description = "Zavirite u sopstvenu kuhinju Panoramice i upoznajte naš pristup obrocima i dobrim navikama. Pogledajte primer nedeljnog plana ishrane.";
@@ -29,16 +29,23 @@ export default async function FoodPage() {
       <article className={styles.valueCard} data-reveal><span className={styles.valueIcon}><Icon name="team" /></span><h3>Zajedno za stolom</h3><p>Obrok je i vreme za druženje, male samostalne pokušaje i navike koje usvajamo kroz svakodnevnu rutinu.</p></article>
     </div></div></section>
 
-    <section id="nedeljni-jelovnik" className={`${styles.section} ${styles.sage}`} aria-labelledby="weekly-menu-title"><div className="container">
-      <div className={styles.sectionHeading} data-reveal><div><span className="eyebrow">Šta je na našem stolu?</span><h2 id="weekly-menu-title">Nedelja puna<br />malih, lepih zalogaja<span className="accent-dot">.</span></h2></div></div>
+    <section id="nedeljni-jelovnik" className={`${styles.section} ${styles.sage} ${foodStyles.menuSection}`} aria-labelledby="weekly-menu-title">
+      <div className={foodStyles.menuDecorations} aria-hidden="true" style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
+        <MenuFoodPattern />
+      </div>
+      <div className={`container ${foodStyles.menuContainer}`}>
+      <div className={foodStyles.menuIntro}>
+        <div className={styles.sectionHeading} data-reveal><div><span className="eyebrow">Šta je na našem stolu?</span><h2 id="weekly-menu-title">Nedelja puna<br />malih, lepih zalogaja<span className="accent-dot">.</span></h2></div></div>
+        {!error && !!menu?.days.length && <div className={styles.menuTop}><p>{menu.title}{menu.validFrom && <> · Od {formatNewsDate(menu.validFrom)}</>}{menu.validTo && <> do {formatNewsDate(menu.validTo)}</>}</p>{menu.note && <p>{menu.note}</p>}</div>}
+      </div>
       {error ? <ContentNotice error /> : menu?.days.length ? <>
-        <div className={styles.menuTop}><p>{menu.title}{menu.validFrom && <> · Od {formatNewsDate(menu.validFrom)}</>}{menu.validTo && <> do {formatNewsDate(menu.validTo)}</>}</p>{menu.note && <p>{menu.note}</p>}</div>
-        <p id="menu-scroll-hint" className={styles.tableHint}><Icon name="arrow" />Pomerite tabelu udesno za sve obroke.</p>
-        <div className={styles.tableScroll} role="region" aria-label={menu.title} aria-describedby="menu-scroll-hint" tabIndex={0}>
-          <table className={styles.mealTable}><caption>{menu.title}</caption><thead><tr><th scope="col">Dan</th><th scope="col">Doručak</th><th scope="col">Voćna užina</th><th scope="col">Ručak</th><th scope="col">Popodnevna užina</th></tr></thead><tbody>{menu.days.map(day => <tr key={day.day}><th scope="row">{day.day}</th><td>{day.breakfast}</td><td>{day.fruit}</td><td>{day.lunch}</td><td>{day.snack}</td></tr>)}</tbody></table>
+        <p id="menu-scroll-hint" className={`${styles.tableHint} ${foodStyles.menuScrollHint}`}><Icon name="arrow" />Pomerite tabelu udesno za sve obroke.</p>
+        <div className={foodStyles.menuTableFrame}>
+          <div className={`${styles.tableScroll} ${foodStyles.menuTableScroll}`} role="region" aria-label={menu.title} aria-describedby="menu-scroll-hint" tabIndex={0}>
+            <table className={styles.mealTable}><caption><span className={foodStyles.menuCaption}>{menu.title}<Icon name="leaf" /></span></caption><thead><tr><th scope="col">Dan</th><th scope="col">Doručak</th><th scope="col">Voćna užina</th><th scope="col">Ručak</th><th scope="col">Popodnevna užina</th></tr></thead><tbody>{menu.days.map(day => <tr key={day.day}><th scope="row">{day.day}</th><td>{day.breakfast}</td><td>{day.fruit}</td><td>{day.lunch}</td><td>{day.snack}</td></tr>)}</tbody></table>
+          </div>
         </div>
       </> : <ContentNotice>Nedeljni jelovnik će uskoro biti dostupan.</ContentNotice>}
-      <div className={styles.questionBox} data-reveal><div><h3>Imate pitanje o ishrani svog deteta?</h3><p>Razgovarajte sa nama o alergijama, namirnicama i potrebama svog deteta. Mogućnosti i uslove posebne ishrane dogovaramo u direktnom razgovoru.</p></div><Link href="/kontakt/" className="text-link">Javite nam se<Icon name="arrow" /></Link></div>
     </div></section>
     <section id="kuvar-panoramice" className={`${styles.section} ${styles.white}`} aria-labelledby="kuvar-panoramice-title">
       <div className="container">

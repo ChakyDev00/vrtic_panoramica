@@ -1,6 +1,6 @@
 # Adrese stranica prema meniju
 
-Važeća struktura: 5. decembar 2026. Putanje su relativne u odnosu na domen sajta. U statičkom GitHub Pages pregledu ispred njih se dodaje `/vrtic_panoramica`.
+Važeća struktura: 8. decembar 2026. Putanje su relativne u odnosu na domen sajta. U statičkom GitHub Pages pregledu ispred njih se dodaje `/vrtic_panoramica`.
 
 ## Početna i kontakt
 
@@ -15,6 +15,7 @@ Važeća struktura: 5. decembar 2026. Putanje su relativne u odnosu na domen saj
 | --- | --- |
 | O nama | `/o-vrticu/o-nama/` |
 | Objekti i prostor | `/o-vrticu/objekti-i-prostor/` |
+| Grupe | `/o-vrticu/grupe/` |
 | Naš tim | `/o-vrticu/nas-tim/` |
 | Postani deo tima — sekcija | `/o-vrticu/nas-tim/#postani-deo-naseg-tima` |
 
@@ -22,12 +23,13 @@ Važeća struktura: 5. decembar 2026. Putanje su relativne u odnosu na domen saj
 
 | Stranica ili sekcija | Adresa |
 | --- | --- |
-| Vaspitno-obrazovni rad — postojeća sekcija | `/#programi` |
+| Vaspitno-obrazovni rad — program „Godine uzleta“ | `/vaspitno-obrazovni-rad/` |
 | Aktivnosti — zajednička stranica | `/vaspitno-obrazovni-rad/aktivnosti/` |
 | Redovne aktivnosti — sekcija | `/vaspitno-obrazovni-rad/aktivnosti/#redovne-aktivnosti` |
 | Dodatne aktivnosti — sekcija | `/vaspitno-obrazovni-rad/aktivnosti/#dodatne-izborne-aktivnosti` |
-| Projekti i dogadjaji | `/vaspitno-obrazovni-rad/projekti-i-dogadjaji/` |
-| Projekti — sekcija iznad priredbi | `/vaspitno-obrazovni-rad/projekti-i-dogadjaji/#projekti` |
+| Panoramica vikend kampovi — detalji iz sekcije Aktivnosti | `/vaspitno-obrazovni-rad/vikend-kampovi/` |
+| Priredbe i događaji | `/vaspitno-obrazovni-rad/projekti-i-dogadjaji/` |
+| Priredbe i manifestacije — sekcija | `/vaspitno-obrazovni-rad/projekti-i-dogadjaji/#priredbe-i-manifestacije` |
 | Prvi mali koraci | `/vaspitno-obrazovni-rad/programi/prvi-mali-koraci/` |
 | Mali istraživači | `/vaspitno-obrazovni-rad/programi/mali-istrazivaci/` |
 | Velika radoznalost | `/vaspitno-obrazovni-rad/programi/velika-radoznalost/` |
@@ -50,11 +52,18 @@ Važeća struktura: 5. decembar 2026. Putanje su relativne u odnosu na domen saj
 | Jedan dan u Panoramici | `/zivot-u-vrticu/jedan-dan-u-panoramici/` |
 | Ishrana u vrtiću | `/zivot-u-vrticu/ishrana/` |
 | Aktuelnosti iz vrtića | `/zivot-u-vrticu/aktuelnosti/` |
-| Foto i video galerija | `/zivot-u-vrticu/galerija/` |
 | Slana soba — arhivska objava | `/zivot-u-vrticu/aktuelnosti/slana-soba/` |
 | Prilagodjavanje deteta na vrtić — objava | `/zivot-u-vrticu/aktuelnosti/prilagodjavanje-deteta-na-vrtic/` |
 | Privrženost kao oslonac za odrastanje — objava | `/zivot-u-vrticu/aktuelnosti/privrzenost-kao-oslonac-za-odrastanje/` |
 | Svaka nova objava | `/zivot-u-vrticu/aktuelnosti/[slug]/` |
+
+## Galerija
+
+Direktna stavka glavnog menija ispred Kutka za roditelje; zadržava adresu ranije stavke „Foto i video galerija”.
+
+| Stranica | Adresa |
+| --- | --- |
+| Galerija | `/zivot-u-vrticu/galerija/` |
 
 ## Kutak za roditelje
 
@@ -63,7 +72,7 @@ Važeća struktura: 5. decembar 2026. Putanje su relativne u odnosu na domen saj
 | Kutak za roditelje | `/kutak-za-roditelje/` |
 | Upis | `/kutak-za-roditelje/upis/` |
 
-Kategorije bez svoje pregledne stranice služe za grupisanje menija. Prva stavka „Vaspitno-obrazovni rad” zadržava `/#programi`, prema prethodnoj izričitoj odluci. „Postani deo tima” ostaje sekcija iste stranice. Novi članci iz Sanity-ja koriste isti obrazac `[slug]`; prikazuju se samo objavljeni članci. Tri navedene postojeće objave predstavljaju lokalnu prezentacionu arhivu i nisu tvrdnja o trenutno objavljenim CMS dokumentima.
+Kategorije bez svoje pregledne stranice služe za grupisanje menija. Prva stavka „Vaspitno-obrazovni rad” vodi na zasebnu stranicu sa uvodnim tekstom „Godine uzleta“, bez kartica programa. Sa početne je uklonjena cela ranija sekcija, uključujući četiri kartice po uzrastu; pojedinačne stranice programa ostaju dostupne. „Postani deo tima” ostaje sekcija iste stranice. Novi članci iz Sanity-ja koriste isti obrazac `[slug]`; prikazuju se samo objavljeni članci. Tri navedene postojeće objave predstavljaju lokalnu prezentacionu arhivu i nisu tvrdnja o trenutno objavljenim CMS dokumentima.
 
 ## Preusmeravanja starih adresa
 
@@ -71,6 +80,7 @@ Kategorije bez svoje pregledne stranice služe za grupisanje menija. Prva stavka
 | --- | --- |
 | `/o-vrticu/` | `/o-vrticu/o-nama/` |
 | `/objekti/` | `/o-vrticu/objekti-i-prostor/` |
+| `/grupe/` | `/o-vrticu/grupe/` |
 | `/nas-tim/` | `/o-vrticu/nas-tim/` |
 | `/eko-skola/` | `/vise-od-vrtica/eko-skola/` |
 | `/clil/` | `/vise-od-vrtica/clil/` |

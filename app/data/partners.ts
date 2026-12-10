@@ -6,7 +6,7 @@ export type Partner = {
   logo?: { src: string; width: number; height: number };
 };
 
-// Add a logo or destination here when the remaining partner details arrive.
+// Add destinations here when partner links are supplied.
 export const partners: Partner[] = [
   {
     id: "fiskulturko",
@@ -15,8 +15,10 @@ export const partners: Partner[] = [
     logo: { src: "/images/partners/fiskulturko-logo.webp", width: 560, height: 538 },
   },
   {
-    id: "muzika",
-    name: "Muzički saradnik",
+    id: "muzikarium",
+    name: "Muzikarium",
+    description: "Centar za muziku, pokret i kreativnost",
+    logo: { src: "/images/partners/muzikarium-logo.webp", width: 700, height: 504 },
   },
   {
     id: "english-club",
@@ -43,8 +45,9 @@ export const partners: Partner[] = [
     logo: { src: "/images/partners/kucica-srece-logo.webp", width: 560, height: 548 },
   },
   {
-    id: "ritmika",
-    name: "Saradnik za ritmiku",
+    id: "stvori",
+    name: "Stvori",
+    logo: { src: "/images/partners/stvori-logo.webp", width: 700, height: 271 },
   },
   {
     id: "vizim",

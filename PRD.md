@@ -1009,3 +1009,127 @@ Ove novije korisnikove odluke imaju prednost u odnosu na ranije predloge:
 - Stranica dobija naziv **Aktivnosti** i putanju `/vaspitno-obrazovni-rad/aktivnosti/`. Putanja stranice (breadcrumb), naslov kartice pregledača i svi linkovi koriste novi naziv i novu adresu.
 - **Redovne aktivnosti** (`#redovne-aktivnosti`) i **Dodatne aktivnosti** (`#dodatne-izborne-aktivnosti`) ostaju sekcije zajedničke stranice. Stavke menija i footera vode na odgovarajuće sekcije; zajednička kartica Aktivnosti na svim stranicama vodi na vrh.
 - Obe prethodne adrese, `/dodatne-aktivnosti/` i `/vaspitno-obrazovni-rad/dodatne-aktivnosti/`, preusmeravaju direktno na novu, uz očuvane query parametre i fragmente. Statički izvoz zadržava produkcioni prefiks i rezervni link.
+
+## 82. Novi uvodni tekst početne — 8. decembar 2026.
+
+- Uvodni tekst hero sekcije početne glasi **„Mesto gde mali koraci postaju velika otkrića, a svaki dan nova prilika za rast i razvoj.”** Ovo zamenjuje uvodni tekst iz odeljka 37.
+
+## 83. Pojednostavljena Eko-škola — 8. decembar 2026.
+
+- Prema korisnikovoj slici, sa `/vise-od-vrtica/eko-skola/` uklanjaju se četiri postojeće celine: koraci „Velika briga o svetu počinje malim korakom”, mreža šest koristi, primeri „Priroda je puna tema za igru” i pitanja „Mala pitanja, važni odgovori”. Ovo zamenjuje odgovarajuće delove odeljka 31.
+- Dodaju se **Zelena patrola** (`#zelena-patrola`) i nova tekstualna celina **Dok čuvamo prirodu, rastemo i mi** (zadržava `#benefiti`). Korisnik je odobrio pripremu tekstova u tonu sajta. Prva opisuje male postupke brige o prirodi, a druga radoznalost, odgovornost, saradnju i povezivanje sa porodicom, bez vraćanja uklonjenih kartica.
+- Obe celine koriste zajednički `ContentSection`: naslov levo prati skrolovanje na većim ekranima, a na telefonu stoji iznad teksta. Ostaju postojeći uvod, predstavljanje programa, originalni logo, PDF sertifikat, tematska galerija i završni CTA. Metapodaci prate novi sadržaj. Ne dodaju se nepotvrdjeni projekti, datumi ili rezultati akcija; CMS i objavljivanje sajta nisu predmet izmene.
+
+## 84. Zasebna stranica vaspitno-obrazovnog rada — 8. decembar 2026.
+
+- Uvodna celina **Predškolski program „Godine uzleta“** premeštena je sa početne na `/vaspitno-obrazovni-rad/`. Nova stranica prikazuje postojeći nadnaslov, naslov, podnaslov, oba pasusa i aktivan UNICEF link, prema korisnikovoj trećoj slici, bez kartica ispod teksta.
+- Po korisnikovoj dodatnoj potvrdi, sa početne se uklanja cela sekcija, uključujući sve četiri kartice programa po uzrastu. Hero link „Upoznajte naš svet” i povratni link sa pojedinačnih programa sada vode na novu stranicu. Postojeće pojedinačne stranice programa i njihove kartice „Drugi programi” ostaju dostupne.
+- Prva podstavka **Vaspitno-obrazovni rad** u meniju računara, telefona i footer-u vodi na novu stranicu. Putanje stranica aktivnosti, projekata i programa i tekstualni linkovi o vaspitno-obrazovnom radu koriste isto novo odredište. Ovo zamenjuje raniju odluku o odredištu prve podstavke iz odeljaka 73 i 74.
+- Sačuvani su font, boje, raspored teksta, zajedničko zaglavlje, završni CTA i footer. Nova stranica ima sopstvene metapodatke i jedan glavni naslov; podržan je produkcioni prefiks. Objavljivanje sajta nije zatraženo.
+
+## 85. Galerija u glavnom meniju — 8. decembar 2026.
+
+- Stavka **Foto i video galerija** uklonjena je iz podmenija **Život u vrtiću**. U glavnom meniju, neposredno pre **Kutka za roditelje**, nalazi se direktan link **Galerija**, na računaru i telefonu.
+- Link zadržava postojeće odredište `/zivot-u-vrticu/galerija/`, zatvara mobilni meni nakon izbora i označava aktuelnu stranicu. Link u footer-u ostaje dostupan pod nazivom Galerija. Sadržaj i adresa galerije ostaju isti.
+- Zbog dodatne glavne stavke zaglavlje prelazi na sklopivi meni ispod 1280 px, kako bi svi linkovi i dugme ostali unutar kontejnera.
+
+## 86. Uklanjanje kontakt bloka ispod jelovnika — 8. decembar 2026.
+
+- Sa `/zivot-u-vrticu/ishrana/` uklanja se ceo blok **Imate pitanje o ishrani svog deteta?**, sa pratećim tekstom o alergijama i posebnoj ishrani i linkom **Javite nam se**, prema korisnikovoj slici.
+
+## 87. Uklanjanje objekata i novosti sa početne — 8. decembar 2026.
+
+- Sa početne se uklanjaju cele sekcije **Dva prostora. Ista ljubav, ista pažnja.** (`#objekti`) i **Priče koje vredi podeliti.** (`#novosti`), sa nadnaslovima, karticama i pripadajućim linkovima, prema korisnikovim slikama. Ovo zamenjuje zahteve za ove prikaze iz odeljaka 6.2 i 6.5.
+- Početna više ne učitava novosti. Stranice **Objekti i prostor** i **Aktuelnosti iz vrtića**, njihove objave i linkovi u navigaciji i footer-u ostaju dostupni.
+
+## 88. Korekcije stranice Aktivnosti — 8. decembar 2026.
+
+- Sa `/vaspitno-obrazovni-rad/aktivnosti/` uklanja se uvodni podnaslov „Uz svakodnevnu igru sa vaspitačima…”. Glavni naslov ostaje **Mala interesovanja / Veliki svet otkrića**, bez tačaka, uz postojeće podvlačenje.
+- Naziv izborne aktivnosti glasi **Likovna radionica**. „Veseli prstići” uklanja se iz naslova, uvoda dodatnih aktivnosti i opisa radionice. Postojeći fragment i fotografija radionice ostaju.
+- Prema trećoj slici i dodatnom korisnikovom odgovoru uklanjaju se uvodni blok **Druženja i istraživanje** i cele celine **Ekološke aktivnosti** i **Interaktivna soba**. Noćenja u vrtiću, izleti i ekskurzije i posete kulturnim ustanovama ostaju sa postojećim sadržajem i fragmentima, kao samostalne sekcije.
+- Fotografija sadnje `public/images/activities/eko-sadnja.webp` premešta se iz uklonjene ekološke celine u sekciju **Zelena patrola** na `/vise-od-vrtica/eko-skola/`. Zadržava postojeći opis slike i responzivni prikaz.
+
+## 88. Radionice emocionalnog razvoja na početnoj — 8. decembar 2026.
+
+- U sekciji posebnosti na početnoj karticu **Projekti i dogadjaji** zamenjuje kartica **Radionice za podsticanje emocionalnog razvoja**, prema korisnikovim slikama. Zadržava se raspored sa dve istaknute kartice iznad tri manje.
+- Nova kartica ima kratak opis zasnovan na postojećem tekstu radionica, postojeću ilustrativnu fotografiju zajedničkog čitanja i link **Saznajte više** direktno na `/vaspitno-obrazovni-rad/aktivnosti/#emocionalni-razvoj`.
+- Izmena izbora kartica odnosi se na početnu stranicu. Detaljan opis radionica ostaje na stranici Aktivnosti, a kartice na ostalim stranicama zadržavaju postojeći sadržaj.
+
+## 89. Uklanjanje pitanja roditelja sa biblioteke — 8. decembar 2026.
+
+- Sa `/vise-od-vrtica/nasa-mala-biblioteka/` uklanja se cela sekcija **Pitanja koja roditelji postavljaju**, sa nadnaslovom **Da se bolje upoznamo**, sva tri pitanja i linkom **Imate još neko pitanje?**, prema korisnikovoj slici.
+- Ova odluka zamenjuje raniji zahtev za FAQ na stranici biblioteke. Ostali sadržaji biblioteke, galerija i zajednički završni CTA ostaju.
+
+## 90. Uklanjanje praktičnih pitanja sa Aktivnosti — 8. decembar 2026.
+
+- Sa `/vaspitno-obrazovni-rad/aktivnosti/` uklanja se cela sekcija **Dobro je da znate.** (`#dogovor-sa-porodicom`), sa nadnaslovom **Da zajedno budemo spremni**, uvodnim tekstom, sva tri pitanja i oba linka na dnu, prema korisnikovoj slici.
+- Ova odluka zamenjuje zahtev za praktična pitanja na stranici Aktivnosti iz odeljaka 51 i 54. Posle poslednje aktivnosti sledi zajednički završni CTA.
+
+## 91. Priredbe i događaji — 8. decembar 2026.
+
+- Naziv **Projekti i dogadjaji** menja se u **Priredbe i događaji**, prema korisnikovoj slici. Novi naziv koristi se u meniju računara i telefona, footer-u, putanji stranice, metapodacima, zajedničkim karticama i rezervnom linku stare adrese. Za ovaj naziv koristi se izričito zatraženo „đ”.
+- Sa `/vaspitno-obrazovni-rad/projekti-i-dogadjaji/` uklanja se cela sekcija **Projekti** (`#projekti`): nadnaslov **Od pitanja do otkrića**, naslov, oba pasusa i link ka vaspitno-obrazovnom radu. Ovo zamenjuje zahtev za tu sekciju iz odeljka 77.
+- Postojeća adresa stranice i preusmeravanja ostaju. Posle uvoda slede **Priredbe i manifestacije** i zajednički završni CTA.
+
+## 92. Korekcije stranice O nama — 8. decembar 2026.
+
+- Na `/o-vrticu/o-nama/` naslov sekcije **Naša priča** menja se iz „Detinjstvo koje ima svoj pogled.” u **Lepši pogled na detinjstvo**, prema korisnikovoj slici.
+- Uklanja se cela sekcija **Vrtić i porodica / Isti tim, od prvog dana.**, zajedno sa tekstom, listom, fotografijom i linkom ka saradnji sa porodicom. Ovo zamenjuje raniji zahtev za tu celinu na stranici O nama; posle uvoda u tim sledi zajednički završni CTA.
+
+## 93. Uklanjanje pitanja roditelja sa slane sobe — 8. decembar 2026.
+
+- Sa `/vise-od-vrtica/slana-soba/` uklanja se cela sekcija **Pitanja koja roditelji postavljaju**, sa nadnaslovom **Da se bolje upoznamo**, svih pet pitanja i linkom **Imate još neko pitanje?**, prema korisnikovoj slici.
+- Ova odluka zamenjuje raniji zahtev za FAQ na stranici slane sobe iz odeljaka 57 i 70. Posle galerije sledi zajednički završni CTA.
+
+## 94. Grupe u podmeniju O vrtiću — 8. decembar 2026.
+
+- Nova podstavka **Grupe** nalazi se odmah posle **Objekti i prostor**, u meniju računara i telefona i u footer-u. Vodi na `/o-vrticu/grupe/`, uz oznaku aktuelne stranice i postojeće zatvaranje menija.
+- Sa [prethodne stranice Grupe](https://www.panoramica.rs/grupe/) prenose se svi opisi i prateći podaci za šest celina: mladja jaslena (1–2), starija jaslena (2–3), mladja vrtićka (3–4), srednja vrtićka (4–5), starija vrtićka (5–6) i predškolski program (6–7 godina). Zadržani su podaci o 14 dece u grupi, ishrani iz sopstvene kuhinje i boravku 07–18 h. Tekstovi imaju manje jezičke ispravke i postojeću latinicu sa „dj”.
+- Stranica prati postojeći stil: Fredoka, krem i zelene površine, tirkizni akcenti, zaobljene fotografije i zajednički završni CTA. Svaka grupa ima sopstveni fragment, uzrast, pun opis i pregled podataka. Naslov i fotografija leve kolone prate skrolovanje iznad 750 px; na telefonu su iznad teksta. Ne dodaju se ranije uklonjena dugmad za skok do sekcija.
+- Šest fotografija sa izvornog pregleda čuva se lokalno kao optimizovani WebP; poreklo je u `docs/ASSETS.md`. Grupe su zasebna sadržajna stranica i ne menjaju četiri postojeće stranice programa.
+- Stara `/grupe/` vodi na novu stranicu: HTTP 308 na serveru, preusmeravanje u pregledaču i rezervni link u statičkom izvozu, sa očuvanim query parametrima, fragmentom i produkcionim prefiksom. Ovo zamenjuje prvobitno predloženo odredište te adrese iz odeljka 12.3. CMS i objavljivanje nisu predmet izmene.
+
+## 95. Zasebna stranica vikend kampova — 8. decembar 2026.
+
+- Sekcija **Vikend kampovi za decu** na stranici Aktivnosti sada ima link **Upoznajte naše vikend kampove**, koji vodi na novu `/vaspitno-obrazovni-rad/vikend-kampovi/`. Ovo zamenjuje raniji link ka Kontakt stranici iz odeljka 76. Stara `/nas-svet/kampovi/` i kartica kampova na početnoj ne vraćaju se.
+- Stranica **Panoramica vikend kampovi** prenosi ceo tekst sa prve korisnikove slike u pet celina: **Male avanture za velike životne korake**, **Priroda kao najlepša učionica**, **Samostalnost se gradi malim koracima**, **Zajedno je svaka avantura lepša** i **Više od jednog vikenda**. Zadržano je postojeće pravilo latinice sa „dj”.
+- Ispod svakog podnaslova nalazi se po jedna postojeća lokalna ilustrativna fotografija, spremna za kasniju zamenu fotografijama vrtića. Datumi se dodaju naknadno; termini, destinacije, uzrasti i cene se ne izmišljaju. Tekstovi i putanje slika izdvojeni su u `app/data/camps.ts`.
+- Koristi se zajednički `ContentSection`, sa levim naslovom i fotografijom, tekstom desno, praćenjem pri skrolovanju iznad 750 px i jednim stupcem na telefonu. Ostaju Fredoka, krem i zelene površine, zaobljenja, zaglavlje, završni CTA i footer. Putanja stranice omogućava povratak na Aktivnosti, a poslednja celina zadržava tekstualni link ka kontaktu.
+- Nova stranica podržava statički izvoz i produkcioni prefiks. CMS i objavljivanje sajta nisu predmet izmene.
+
+## 96. Logotipi Muzikarium i Stvori u traci saradnika — 8. decembar 2026.
+
+- U traci **Naši saradnici** na početnoj privremeni naziv **Muzički saradnik** zamenjuje dostavljeni logo **Muzikarium**. Logo **Stvori** iz korisnikovog PDF-a dodaje se na mesto uklonjenog natpisa **Saradnik za ritmiku**. Ovo menja privremene stavke iz odeljka 78; traka i dalje ima osam saradnika.
+- Oba logotipa čuvaju se lokalno kao optimizovani WebP, uz izvorne boje, proporcije i sve elemente znakova. Njihovi nazivi dostupni su kroz alt opise. Nisu dostavljena odredišta, pa oba ostaju bez izlaznog linka.
+- Ostaju postojeći raspored, kretanje trake, pauza pri pokazivanju i fokusu, pristup tastaturom, smanjeno kretanje i produkcioni prefiks. Objavljivanje nije zatraženo.
+
+## 97. Uklanjanje sekcije ishrane sa početne — 10. decembar 2026.
+
+- Sa početne se uklanja cela sekcija **Iz naše kuhinje / Pažnja se oseća u svakom zalogaju** (`#ishrana`), sa tekstom, fotografijama, ukrasima i linkom **Više o ishrani**, prema korisnikovoj slici. Ovo zamenjuje zahtev za početni prikaz ishrane iz odeljka 6.6 i odgovarajući deo redosleda iz AC-02.
+- Posle predstavljanja vrtića sledi galerija, kada ima fotografija, zatim saradnici i zajednički završni CTA. Zasebna stranica `/zivot-u-vrticu/ishrana/`, njen jelovnik i linkovi u navigaciji i footer-u ostaju dostupni.
+
+## 98. Novi sadržaj Kutka za roditelje — 10. decembar 2026.
+
+- Na `/kutak-za-roditelje/` sav prethodni sadržaj zamenjen je sažetim i povezanim tekstovima prema korisnikovoj slici. Pet celina su **Polazak deteta u vrtić**, **Kako olakšati odvajanje?**, **Zašto moje dete grize?**, **Kada prestati sa dojenjem?** i **Ljubav i jasne granice**. Ovo zamenjuje sadržaj i podelu iz odeljka 58.
+- Svaka celina ima kratak uvod, tri praktične smernice i jednu različitu fotografiju iz postojećih lokalnih materijala. Izdvojene poruke ističu poverenje, podršku i doslednost. Uklonjeni su prethodni FAQ, savetovalište, radionice, CMS kartice tekstova i materijal za preuzimanje; roditeljska stranica više ne učitava novosti.
+- Deo o dojenju ne propisuje jedinstven uzrast za prestanak niti ga uslovljava polaskom u vrtić. Naglašava postepenu promenu, bliskost i podršku pedijatra ili savetnice za dojenje. Deo o griženju izdvaja smirenu reakciju, brigu o povredjenom detetu i saradnju sa vaspitačem, bez kazni ili posramljivanja.
+- Ostaju postojeći stil, Fredoka, krem i zelene površine, zaobljene fotografije, praćenje leve kolone pri skrolovanju iznad 750 px i raspored u jednoj koloni na telefonu. Fragment `#adaptacija-deteta` i link sa Upisa ostaju funkcionalni. Naslovi u obliku pitanja nemaju dodatnu ukrasnu tačku.
+- Metapodaci prate nove teme. Zajedničko zaglavlje, završni CTA, footer, režim kontakta i produkcioni prefiks ostaju sačuvani. CMS i objavljivanje nisu predmet izmene.
+
+## 99. Učenje i istraživanje van granica vrtića — 10. decembar 2026.
+
+- Na `/vaspitno-obrazovni-rad/aktivnosti/` sekcija **Posete kulturnim ustanovama** dobija naslov **Učenje i istraživanje van granica vrtića** i ceo korisnikov tekst: uvod, zimovanja i proletovanja, istraživanje okruženja i boravak u prirodi, posete muzejima i kulturnim ustanovama, pozorišne aktivnosti i filmska kultura. Prenose se sve navedene destinacije, ustanove i liste aktivnosti.
+- Uklanja se link **Zavirite u našu malu biblioteku**; sekcija nema dugmad ni linkove. Postojeći fragment `#posete-kulturnim-ustanovama`, fotografija i zajednički raspored sa praćenjem leve kolone ostaju. Ova odluka zamenjuje raniji sadržaj kulturnih poseta iz odeljaka 51 i 88.
+
+## 100. Mali bočni ukrasi jelovnika — 10. decembar 2026.
+
+- Sekcija `#nedeljni-jelovnik` na `/zivot-u-vrticu/ishrana/` ima pet malih, odvojenih motiva uz bočne ivice: jabuku, pomorandžu i krušku levo, a šargarepu i brokoli desno. Pomorandža i brokoli dodati su na korisnikov naknadni zahtev za još ikonica u istom stilu. Na telefonu su rasporedjeni uz bočne uglove, izvan sadržaja. Ukrasi su u pastelnim bojama sajta; nema zajedničke velike ilustracije uz naslov.
+- Najveće dimenzije pojedinačnog SVG-a su 48 × 64 px, a na telefonu i tabletu dodatno se smanjuju. SVG elementi imaju izričite izvorne dimenzije i maksimalnu veličinu, pa ostaju mali i bez svojih CSS klasa. Zaseban apsolutno postavljen dekorativni sloj ne povećava visinu sekcije i ne pomera naslov ili tabelu.
+- Ukrasi ne prekrivaju tekst ni tabelu i izuzeti su iz čitača ekrana. Postojeći naslov, tabela, podaci iz CMS-a i horizontalno pomeranje jelovnika ostaju. Izmena se odnosi na lokalni sajt.
+
+## 101. Ponavljajući patern voća i povrća — 10. decembar 2026.
+
+- Cela svetlozelena pozadina sekcije `#nedeljni-jelovnik` koristi patern jabuke, šargarepe, kruške, pomorandže i brokolija. U jednom ponavljanju je 12 malih motiva različitog nagiba, sa više praznog prostora nego na korisnikovoj referenci. Ovo zamenjuje raspored pet pojedinačnih bočnih ikonica iz odeljka 100.
+- Ostaju postojeći pastelni tonovi i tanke linije. Patern je diskretan, sa ublaženim prikazom uz naslov i opis; tabela zadržava punu svetlu podlogu. Na telefonu su motivi dodatno smanjeni, a patern i dalje prekriva celu pozadinu.
+- Motivi blago lebde za nekoliko piksela, različitim ritmom od 12 do 20 sekundi. Animacija miruje kada fokus tastature udje u sadržaj jelovnika, a uz `prefers-reduced-motion` potpuno je isključena. Sloj je dekorativan, ne prima klikove i nije deo čitača ekrana.
+- Patern koristi lokalne SVG crteže i CSS, bez dodatne biblioteke ili klijentske skripte. Naslov, sadržaj i CMS podaci jelovnika ostaju isti. Izmena je lokalna; objavljivanje nije zatraženo.

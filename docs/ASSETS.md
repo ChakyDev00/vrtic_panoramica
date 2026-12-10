@@ -1,5 +1,11 @@
 # Materijali početne stranice
 
+## Fotografije i tekstovi Kutka za roditelje — 10. decembar 2026.
+
+Novi sažeti sadržaj potiče iz korisnikove slike sa tekstovima o polasku u vrtić, odvajanju, griženju, prestanku dojenja i popustljivom roditeljstvu. Stranica koristi pet postojećih, pregledanih lokalnih fotografija: `panoramica/news-adaptation.webp` (polazak), `panoramica/news-connection.webp` (odvajanje), `gallery-demo/creative-workshop.webp` (izražavanje kroz igru), `groups/mladja-jaslena.webp` (rano odrastanje) i `gallery-demo/storytime.webp` (toplina i granice). Nisu generisane niti preuzimane nove fotografije. Izvorna evidencija ovih materijala ostaje u odgovarajućim odeljcima ovog dokumenta; fotografije su ilustracije tema, bez nove tvrdnje o mestu ili učesnicima.
+
+Pri sažimanju zdravstveno osetljivog dela proverene su smernice [HSE o postepenom prestanku dojenja](https://www2.hse.ie/babies-children/breastfeeding/stopping-breastfeeding/). Umesto roka iz priloga koristi se individualni pristup, bez predloga zamene mlečnih obroka za odredjeni uzrast. Pristup griženju proveren je prema [NAEYC smernicama za porodice](https://www.naeyc.org/our-work/families/understanding-and-responding-children-who-bite): mirna granica, briga o povredjenom detetu, posmatranje povoda i bez posramljivanja ili uzvraćanja ugriza.
+
 ## Fotografije na stranici objekata — 2. decembar 2026.
 
 Prema novim korisnikovim prilozima, `/objekti/` ponovo koristi svih osam fotografija prostora iz zajedničkog lokalnog `galleryPhotos` skupa: `gallery-1`, `gallery-9`, `gallery-4`, `gallery-8`, `gallery-5`, `room-2`, `gallery-7` i `gallery-6`. Poreklo iz stare galerije evidentirano je ispod. Fotografije kuhinje i doktorske sobe nisu uključene. Postojeća ilustrativna raspodela po objektima nije menjana niti predstavlja novu potvrdu pripadnosti; klijent je finalno proverava pre objave. Nisu preuzimani novi materijali. Najavljene fotografije i klipovi tima iz priloga nisu dostavljeni ovom izmenom.
@@ -268,3 +274,30 @@ Sačuvani su datum otvaranja (5. februar 2024), opis kamene soli, halogeneratora
 - `public/images/partners/malo-pozoriste-logo.png`: [izvorni logo](https://malopozoriste.co.rs/wp-content/uploads/2024/03/MPDR_logo_veliko_malo.png) iz zaglavlja [zvaničnog sajta pozorišta](https://malopozoriste.co.rs/), transparentni PNG 142 × 140 px (10.044 bajta). Datoteka nije menjana.
 - Ponovo se koriste postojeći `english-club-logo.png`, `eco-schools-logo.png` i `vizim-logo.png`, sa izvorima zabeleženim iznad. Referentni ByTech sajt i screenshot odredjuju horizontalni raspored i kretanje; njegovi logotipi nisu preneti.
 - Za muzičkog saradnika i ritmiku nisu generisani zamenski logotipi. Prikazuju se privremeni tekstualni nazivi. Fiskulturko i Kućica sreće nemaju izlazni link, prema izričitom odgovoru korisnika.
+
+## Grupe — 8. decembar 2026.
+
+Svi opisi i šest ilustrativnih fotografija preneti su sa [izvorne stranice Grupe](https://www.panoramica.rs/grupe/), prema korisnikovom zahtevu. Fotografije su zadržane uz odgovarajuće grupe i optimizovane u WebP, bez povećavanja rezolucije. One ilustruju uzrast i aktivnosti, bez tvrdnje da prikazuju decu iz Panoramice. Tekstovi imaju samo manje jezičke ispravke i postojeću latinicu sa „dj”; uzrasti i podaci preuzeti su iz izvora.
+
+| Lokalni fajl u `public/images/groups/` | Izvorna fotografija | Dimenzije |
+| --- | --- | --- |
+| `mladja-jaslena.webp` | [1.jpg](https://www.panoramica.rs/wp-content/uploads/2020/06/1.jpg) | 580 × 375 |
+| `starija-jaslena.webp` | [3.jpg](https://www.panoramica.rs/wp-content/uploads/2020/06/3.jpg) | 580 × 375 |
+| `mladja-vrticka.webp` | [2.jpg](https://www.panoramica.rs/wp-content/uploads/2020/06/2.jpg) | 580 × 375 |
+| `srednja-vrticka.webp` | [u-svetu-pesama.jpg](https://www.panoramica.rs/wp-content/uploads/2020/06/u-svetu-pesama.jpg) | 1000 × 667 |
+| `starija-vrticka.webp` | [5.jpg](https://www.panoramica.rs/wp-content/uploads/2020/06/5.jpg) | 580 × 375 |
+| `predskolski-program.webp` | [6.jpg](https://www.panoramica.rs/wp-content/uploads/2020/06/6.jpg) | 580 × 375 |
+
+Ukupna veličina šest WebP fajlova je približno 188 KiB. Podaci su u `app/data/groups.ts`, a nova stranica na `/o-vrticu/grupe/`.
+
+## Vikend kampovi — 8. decembar 2026.
+
+- Kompletan tekst pet celina na `/vaspitno-obrazovni-rad/vikend-kampovi/` prenet je sa prve korisnikove slike, uz postojeće pravilo latinice sa „dj”. Druga slika prikazuje postojeću sekciju Aktivnosti koja sada vodi na detaljnu stranicu.
+- Ispod pet podnaslova ponovo se koriste postojeći `experiences/camping.webp`, `gallery-demo/nature-discovery.webp`, `gallery-demo/creative-workshop.webp`, `activities/sportic.webp` i `activities/ritmika.webp`, tim redom. Njihovo poreklo je evidentirano u prethodnim odeljcima; nove fotografije nisu preuzimane niti generisane.
+- Fotografije privremeno ilustruju teme i nisu dokumentacija kampova Panoramice. Prema zahtevu korisnika, autentične fotografije i datumi biće dostavljeni kasnije. Zamena slika i njihovih alt opisa radi se u `app/data/camps.ts`. Ne dodaju se vidljive demo oznake, u skladu sa odeljkom 42 PRD-a.
+
+## Dopuna logotipa saradnika — 8. decembar 2026.
+
+- `public/images/partners/muzikarium-logo.webp`: korisnikov `WhatsApp Image 2026-12-07 at 08.11.57.jpeg`, pripremljen kao WebP 700 × 504 px (37.716 bajtova). Uklonjene su prazne bele margine; svi delovi logotipa, slogan, boje i proporcije ostaju. Zamenjuje privremeni tekst „Muzički saradnik”.
+- `public/images/partners/stvori-logo.webp`: logo sa jedine strane korisnikovog `Asset 1.pdf`, renderovan iz vektorskog originala i optimizovan kao WebP bez gubitaka, 700 × 271 px (27.584 bajta), na beloj podlozi. Čuvaju se kompletan znak, natpis „since 2013”, boje i proporcije. Dodaje se na mesto uklonjenog natpisa „Saradnik za ritmiku”.
+- Izvorni prilozi u korisnikovom Downloads folderu nisu menjani. Oba logotipa koriste postojeći prikaz i alt nazive saradnika; nemaju izlazni link jer korisnik nije dostavio odredišta.

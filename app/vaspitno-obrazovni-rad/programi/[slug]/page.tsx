@@ -8,6 +8,7 @@ import { ProgramArt } from "../../../components/program-art";
 import { ProgramCards } from "../../../components/program-cards";
 import { ExperienceFeatures } from "../../../components/experience-features";
 import { programs } from "../../../data/programs";
+import { siteRoutes } from "../../../../lib/site-routes";
 import shared from "../../../components/inner-page.module.css";
 import styles from "./program.module.css";
 
@@ -33,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ProgramPage({ params }: Props) {
   const program = findProgram((await params).slug);
   return <InnerPage page="program">
-    <PageIntro label={program.title} parent={{ label: "Vaspitno-obrazovni rad", href: "/#programi" }} eyebrow={`${program.label} · ${program.age}`} title={program.title}>{program.intro}</PageIntro>
+    <PageIntro label={program.title} parent={{ label: "Vaspitno-obrazovni rad", href: siteRoutes.education }} eyebrow={`${program.label} · ${program.age}`} title={program.title}>{program.intro}</PageIntro>
 
     <section className={styles.overview} aria-labelledby="program-overview-title"><div className="container">
       <div className={`${styles.overviewCard} ${program.className}`} data-reveal>
@@ -62,7 +63,7 @@ export default async function ProgramPage({ params }: Props) {
     <section id="drugi-programi" className={`${shared.section} ${shared.white}`} aria-labelledby="other-programs-title"><div className="container">
       <div className={shared.sectionHeading} data-reveal><div><span className="eyebrow">Nastavite da istražujete</span><h2 id="other-programs-title">Drugi programi<span className="accent-dot">.</span></h2></div><p>Svaki uzrast donosi nova pitanja. Upoznajte i ostale delove našeg malog sveta.</p></div>
       <ProgramCards programs={programs.filter(other => other.slug !== program.slug)} className={styles.relatedGrid} />
-      <div className={styles.backLink}><Link className="text-link" href="/#programi">Svi programi na jednom mestu<Icon name="arrow" /></Link></div>
+      <div className={styles.backLink}><Link className="text-link" href={siteRoutes.education}>O našem vaspitno-obrazovnom radu<Icon name="arrow" /></Link></div>
     </div></section>
   </InnerPage>;
 }

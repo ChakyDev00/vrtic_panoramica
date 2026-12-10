@@ -137,10 +137,6 @@
 .tableHint { display: none; font-size: 12px; margin-bottom: 13px; gap: 8px; align-items: center; }
 .tableHint svg { width: 16px; height: 16px; }
 .menuNote { font-size: 13px; margin-top: 19px; max-width: 820px; line-height: 1.65; }
-.questionBox { display: flex; align-items: center; justify-content: space-between; gap: 35px; border: 1px solid #d5ddcc; border-radius: 24px; padding: 32px 38px; margin-top: 40px; background: var(--cream); }
-.questionBox h3 { font-size: 25px; }
-.questionBox p { max-width: 690px; font-size: 15px; margin-top: 12px; }
-.questionBox > a { flex-shrink: 0; font-size: 14px; }
 @media (max-width: 1050px) {
   .split { gap: 40px; }
   .teamMembers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -153,7 +149,6 @@
   .archPhoto > img { height: 420px; }
   .valueCard { padding: 24px; }
   .valueCard h3 { font-size: 24px; }
-  .questionBox { flex-direction: column; align-items: flex-start; gap: 20px; }
 }
 @media (max-width: 750px) {
   .intro { padding-bottom: 44px; }
@@ -258,9 +253,6 @@
   .kitchenCollage .photoNote { font-size: 13px; padding: 13px; }
   .kitchenCollage .photoNote svg { width: 20px; height: 20px; }
   .menuTop > p { font-size: 15px; }
-  .questionBox { padding: 25px; gap: 22px; }
-  .questionBox h3 { font-size: 23px; }
-  .questionBox p { font-size: 14px; }
   .menuNote { font-size: 12px; }
 }
 

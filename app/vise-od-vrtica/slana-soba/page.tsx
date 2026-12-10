@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "../../components/site-image";
 import { InnerPage, PageIntro, Underline } from "../../components/inner-page";
-import { ContentSection, Faq, InfoCards, RelatedLink } from "../../components/content-sections";
+import { ContentSection, InfoCards, RelatedLink } from "../../components/content-sections";
 import { SaltRoomGallery } from "./salt-room-gallery";
 import shared from "../../components/inner-page.module.css";
 import styles from "./salt-room.module.css";
@@ -82,16 +82,5 @@ export default function SaltRoomPage() {
     </ContentSection>
 
     <SaltRoomGallery />
-
-    <ContentSection id="pitanja-roditelja" eyebrow="Da se bolje upoznamo" title="Pitanja koja roditelji postavljaju" sage>
-      <Faq items={[
-        { question: "Šta se nalazi u našoj slanoj sobi?", answer: "Prostor ima zidove obložene kamenom solju, slanu podlogu, halogenerator i osvetljenje sa dečjim motivima. Male stolice, kofice, lopatice i druge igračke prilagodjene su dečjoj igri u ovom ambijentu." },
-        { question: "Da li je potrebna saglasnost roditelja?", answer: "Da. Za boravak deteta u slanoj sobi neophodna je prethodna pisana saglasnost roditelja, koja je sastavni deo dokumentacije prilikom upisa. Naš tim će vam objasniti način uključivanja i odgovoriti na pitanja pre prvog boravka." },
-        { question: "Ko je sa decom tokom boravka?", answer: "Deca borave sa svojom grupom, u pratnji svog vaspitača. Vaspitači prate raspoloženje, individualne potrebe i reakcije dece, vode računa o njihovoj bezbednosti i odgovarajućoj hidrataciji." },
-        { question: "Koliko traje boravak i koliko često se organizuje?", answer: "Svaka grupa ima priliku da boravi u slanoj sobi tokom deset uzastopnih radnih dana. Pojedinačni boravak traje od 20 do 45 minuta, u zavisnosti od uzrasta. Raspored je unapred utvrdjen i prilagodjen potrebama svake vaspitne grupe." },
-        { question: "Šta ako dete ima zdravstvene tegobe?", answer: "Boravak se u tom slučaju organizuje i uz preporuku pedijatra, pored prethodne pisane saglasnosti roditelja. O zdravstvenom stanju deteta i mogućnosti boravka razgovarajte sa njegovim pedijatrom, a o organizaciji sa našim timom." },
-      ]} />
-      <RelatedLink href="/kontakt/">Imate još neko pitanje?</RelatedLink>
-    </ContentSection>
   </InnerPage>;
 }

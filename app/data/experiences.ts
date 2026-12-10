@@ -43,8 +43,8 @@ export const experiences = [
   },
   {
     id: "projekti-i-dogadjaji",
-    title: "Projekti i dogadjaji",
-    description: "Projekti, priredbe i zajedničko stvaranje. Dečja pitanja i male ideje postaju prilike za istraživanje i povezivanje.",
+    title: "Priredbe i događaji",
+    description: "Priredbe, zajednička okupljanja i stvaranje. Prilike da deca podele svoje ideje i radost sa porodicama.",
     image: "/images/gallery-demo/celebration.webp",
     imageAlt: "Šareni baloni i ukrasi pripremljeni za zajedničku proslavu",
     href: "/vaspitno-obrazovni-rad/projekti-i-dogadjaji/",
@@ -52,4 +52,15 @@ export const experiences = [
     isDemo: true,
   },
 ] as const;
+
+export const homeExperiences = experiences.map(experience => experience.id === "projekti-i-dogadjaji" ? {
+  id: "emocionalni-razvoj",
+  title: "Radionice za podsticanje emocionalnog razvoja",
+  description: "Kroz priče, igru i crtanje, uz podršku pedagoga, deca uče da prepoznaju i izraze osećanja, razvijaju empatiju i grade samopouzdanje.",
+  image: "/images/gallery-demo/storytime.webp",
+  imageAlt: "Deca okupljena oko vaspitačice slušaju priču i učestvuju u razgovoru",
+  href: `${siteRoutes.activities}#emocionalni-razvoj`,
+  color: "mint",
+  isDemo: true,
+} as const : experience);
 

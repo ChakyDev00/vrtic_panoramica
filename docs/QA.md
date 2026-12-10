@@ -589,3 +589,119 @@ Vizuelno pregledani: [predstavljanje vrtića](previews/about-introduction-1440.p
 - Chromium je na 390 i 1440 px proverio svih šest stranica sa zajedničkom karticom: 12 prelazaka vodi na vrh `/vrtic_panoramica/vaspitno-obrazovni-rad/aktivnosti/`, sa `scrollY: 0`. Putanja stranice i naslov kartice pregledača koriste Aktivnosti; nema horizontalnog prelivanja ili JavaScript grešaka.
 - Linkovi menija i footera koriste novu adresu sa fragmentima `#redovne-aktivnosti` i `#dodatne-izborne-aktivnosti`. Klikovi iz footera pravilno pozicioniraju obe sekcije.
 - Obe stare adrese u razvojnom serveru vraćaju HTTP 308 direktno na novu adresu uz očuvan query. Statička preusmeravanja proverena su u 12 kombinacija širine, adrese i fragmenta, uz očuvane query parametre i prefiks. Bez JavaScript-a obe stare stranice nude ispravan rezervni link. Sajt nije objavljen.
+
+## Pojednostavljena Eko-škola — 8. decembar 2026.
+
+- Prolaze `npm.cmd run lint`, produkcioni `npm.cmd run build` sa proverom TypeScript-a i `git diff --check`.
+- Chromium je proverio novu Eko-stranicu u statičkom izvozu sa prefiksom `/vrtic_panoramica` na 360, 390, 768, 1024 i 1440 px, kao i razvojnu verziju na 390 i 1440 px. Svih sedam prikaza je bez horizontalnog prelivanja, teksta van ekrana, dupliranih ID oznaka ili JavaScript grešaka; Fredoka se učitava.
+- Uklonjeni su stari koraci, mreža šest koristi, tri ilustrativna primera i FAQ. Nove sekcije „Zelena patrola” i „Dok čuvamo prirodu, rastemo i mi” imaju tekstove u tonu sajta. Provereni su praćenje levog naslova sa odmakom 110 px u dve kolone i redovan tok na telefonu.
+- PDF sertifikat vraća HTTP 200 i link zadržava novu karticu. Sve tri tematske fotografije ostaju; uvećavanje, listanje strelicom, Escape i vraćanje fokusa rade. Zajednički završni CTA ostaje prisutan.
+- Vizuelno su pregledane obe nove sekcije na [računaru](previews/eco-zelena-patrola-1440.png) i [telefonu](previews/eco-zelena-patrola-390.png), uključujući „Dok čuvamo prirodu, rastemo i mi” na [računaru](previews/eco-benefiti-1440.png) i [telefonu](previews/eco-benefiti-390.png). Skripta i rezultati su `.work/eco-school-refresh-qa.mjs` i `.work/eco-school-refresh-results.json`. Sajt nije objavljen.
+
+## Galerija u glavnom meniju — 8. decembar 2026.
+
+- Prolaze `npm.cmd run lint`, `npm.cmd run build` sa proverom TypeScript-a i `git diff --check`.
+- Pregled statičkog izvoza sa prefiksom `/vrtic_panoramica` na 360, 390, 768, 1024, 1241, 1279, 1280 i 1440 px potvrdio je zaglavlje unutar kontejnera, bez horizontalnog prelivanja. Sklopivi meni koristi se ispod 1280 px.
+- Galerija je direktna stavka ispred Kutka za roditelje na računaru i telefonu; uklonjena je iz podmenija Život u vrtiću. Link otvara postojeću adresu galerije, oznaka aktuelne stranice je na Galeriji, a izbor zatvara mobilni meni. Provereni su Enter, Escape i sačuvan link u footer-u.
+- Vizuelno su pregledani [računar](previews/gallery-menu-1440.png) i [telefon](previews/gallery-menu-390.png).
+
+## Zasebna stranica vaspitno-obrazovnog rada — 8. decembar 2026.
+
+- Prolaze `npm.cmd run lint`, produkcioni `npm.cmd run build` sa proverom TypeScript-a i `git diff --check`. Nova ruta `/vaspitno-obrazovni-rad/` uključena je u statički izvoz.
+- Chromium je proverio razvojnu verziju i statički izvoz sa prefiksom `/vrtic_panoramica` na 360, 390, 768, 1024 i 1440 px. Nova stranica vraća HTTP 200, ima jedan glavni naslov, sva tri tekstualna bloka, UNICEF link u novoj kartici i ispravne metapodatke. Nema kartica programa, horizontalnog prelivanja ili JavaScript grešaka.
+- Na početnoj više nema cele sekcije `#programi`, uvodnog teksta niti četiri kartice programa. Hero link vodi na novu stranicu. U oba okruženja na 390 i 1440 px provereni su otvaranje podmenija tastaturom, izbor nove stranice, zatvaranje menija, aktuelna stavka i povratak na vrh preko istog footer linka. Linkovi putanje sa aktivnosti, projekata i pojedinačnog programa takodje otvaraju novu stranicu.
+- Vizuelno su pregledani [računar](previews/education-page-1440.png) i [telefon](previews/education-page-390.png). Skripta i rezultati su `.work/education-page-qa.mjs`, `.work/education-page-development-results.json` i `.work/education-page-production-results.json`. Sajt nije objavljen.
+
+## Uklanjanje objekata i novosti sa početne — 8. decembar 2026.
+
+- Prolaze `npm.cmd run lint`, produkcioni `npm.cmd run build` sa proverom TypeScript-a i `git diff --check` za izmenjene fajlove.
+- Chromium je proverio statički izvoz sa prefiksom `/vrtic_panoramica` na 360, 390, 768, 1024 i 1440 px: sekcije `#objekti` i `#novosti` i njihovi omotači više ne postoje; nema horizontalnog prelivanja ili JavaScript grešaka. Početna više ne poziva učitavanje novosti.
+- Pregledani su rasporedi na računaru i telefonu. Provera koristi lokalne resurse i poster umesto učitavanja videa; snimci i rezultati su `.work/home-sections-removed-1440.png`, `.work/home-sections-removed-390.png` i `.work/home-sections-removed-results.json`. Stranice objekata i aktuelnosti ostaju u produkcionom buildu. Sajt nije objavljen.
+
+## Radionice emocionalnog razvoja na početnoj — 8. decembar 2026.
+
+- Prolaze `npm.cmd run lint` i `npm.cmd run build` sa proverom TypeScript-a.
+- Chromium je proverio statički izvoz sa prefiksom `/vrtic_panoramica` na 360, 390, 768, 1024 i 1440 px. Početna ima pet kartica; radionice zamenjuju Projekte i dogadjaje. Fotografija se učitava, ceo naslov je čitljiv i nema horizontalnog prelivanja ni JavaScript grešaka.
+- Link je proveren tastaturom na 390 i 1440 px: otvara `/vaspitno-obrazovni-rad/aktivnosti/#emocionalni-razvoj` i pozicionira postojeći opis radionica u vidljivi deo ekrana. Stranica O nama zadržava postojeću karticu projekata.
+- Vizuelno su pregledani [računar](previews/emotional-workshops-1440.png) i [telefon](previews/emotional-workshops-390.png). Snimci sekcije privremeno skrivaju lepljivo zaglavlje da ne prekriva kartice; stil sajta se ne menja. Skripta i rezultati su `.work/emotional-workshops-qa.mjs` i `.work/emotional-workshops-results.json`.
+
+## Priredbe i događaji — 8. decembar 2026.
+
+- Prolaze `npm.cmd run lint` i `npm.cmd run build`, uključujući TypeScript i statički izvoz.
+- Chromium je proverio razvojnu verziju i produkcioni prikaz sa prefiksom `/vrtic_panoramica` na 360, 390, 768, 1024 i 1440 px. Naziv „Priredbe i događaji” prikazuje se u putanji stranice, metapodacima, meniju, footer-u i zajedničkoj kartici. Cela sekcija `#projekti` je uklonjena; posle uvoda slede priredbe i zajednički završni CTA. Nema horizontalnog prelivanja ni JavaScript grešaka.
+- Na 390 i 1440 px provereni su zajednička kartica na stranici O nama, otvaranje podmenija tastaturom, prelazak na stranicu i zatvaranje menija. Stara adresa čuva query parametre, fragment i prefiks pri preusmeravanju; preusmeravanje starog humanitarnog fragmenta ostaje funkcionalno.
+- Vizuelno su pregledani [računar](previews/priredbe-i-dogadjaji-1440.png) i [telefon](previews/priredbe-i-dogadjaji-390.png). Skripta i rezultati su `.work/events-qa.mjs`, `.work/events-development-results.json` i `.work/events-production-results.json`.
+
+## Korekcije Aktivnosti i fotografija u Eko-školi — 8. decembar 2026.
+
+- Prolaze `npm.cmd run lint`, produkcioni `npm.cmd run build` sa proverom TypeScript-a i `git diff --check` za izmenjene fajlove.
+- Chromium je proverio obe stranice u statičkom izvozu sa prefiksom `/vrtic_panoramica` na 360, 390, 768, 1024 i 1440 px, kao i razvojnu verziju na 390 i 1440 px. Nema horizontalnog prelivanja ni JavaScript grešaka.
+- Glavni naslov Aktivnosti nema tačke, a uvodni podnaslov i naziv „Veseli prstići” više nisu prikazani. Uklonjeni su uvod „Druženja i istraživanje”, ekološke aktivnosti i interaktivna soba. Noćenja, izleti i kulturne posete ostaju sa naslovima drugog nivoa. Linkovi footera pravilno pozicioniraju redovne i dodatne aktivnosti.
+- Fotografija sadnje učitava se uz „Zelenu patrolu” u oba okruženja. Na računaru leva kolona ostaje lepljiva, a na telefonu fotografija stoji iznad teksta. Glavni naslov i podnaslov Eko-škole ostaju sačuvani.
+- Vizuelno su pregledani Aktivnosti na [računaru](previews/activities-updated-1440.png) i [telefonu](previews/activities-updated-390.png), kao i Eko fotografija na [računaru](previews/eco-planting-1440.png) i [telefonu](previews/eco-planting-390.png). Rezultati su `.work/activity-content-review-development.json` i `.work/activity-content-review-production.json`.
+
+## Uklanjanje sekcije „Dobro je da znate” sa Aktivnosti — 8. decembar 2026.
+
+- Prolaze `npm.cmd run lint`, `npm.cmd run build` sa proverom TypeScript-a i `git diff --check` za izmenjene fajlove.
+- Provera generisanog HTML-a `/vaspitno-obrazovni-rad/aktivnosti/` potvrdjuje da nema sekcije `#dogovor-sa-porodicom`, njenog nadnaslova, naslova, sva tri pitanja ni oba prateća linka. Svih 12 aktivnosti ostaje u postojećem redosledu; posle kulturnih poseta sledi zajednički završni CTA. Stranica ima jedan glavni naslov.
+
+## Korekcije stranice O nama — 8. decembar 2026.
+
+- Prolaze `npm.cmd run lint` i produkcioni `npm.cmd run build` sa proverom TypeScript-a.
+- Chromium je proverio `/vrtic_panoramica/o-vrticu/o-nama/` na 360, 390, 768, 1024 i 1440 px. Naslov glasi „Lepši pogled na detinjstvo”; cela sekcija „Vrtić i porodica / Isti tim, od prvog dana.” je uklonjena. Posle `#tim` sledi zajednički završni CTA `#upoznajte-nas`.
+- Svih pet prikaza vraća HTTP 200, ima jedan H1 i nema horizontalnog prelivanja ili JavaScript grešaka. Fotografija predstavljanja se učitava, a novi naslov ostaje unutar kolone. Vizuelno su pregledani računar i telefon; rezultati i snimci su `.work/about-page-updated-results.json`, `.work/about-story-updated-*.png` i `.work/about-team-cta-*.png`.
+
+## Grupe u podmeniju O vrtiću — 8. decembar 2026.
+
+- Prolaze `npm.cmd run lint`, `npm.cmd run build` sa proverom TypeScript-a i statičkim izvozom i `git diff --check`.
+- Chromium je proverio `/o-vrticu/grupe/` u razvojnoj verziji i statičkom izvozu sa prefiksom `/vrtic_panoramica` na 360, 390, 768, 1024 i 1440 px. Svih deset prikaza vraća HTTP 200, ima jedan H1, šest celina sa kompletnim opisima, šest učitanih fotografija i podatke o broju dece, ishrani i vremenu boravka. Nema horizontalnog prelivanja, dupliranih ID oznaka ili JavaScript grešaka.
+- Na 390 i 1440 px u oba okruženja provereni su redosled **O nama → Objekti i prostor → Grupe → Naš tim → Postani deo tima**, otvaranje podmenija i izbor Grupe tastaturom, zatvaranje nakon izbora, aktuelni link, Escape i vraćanje fokusa. Footer link vraća istu stranicu na vrh. Leva kolona je lepljiva iznad 750 px, a na telefonu ostaje iznad teksta.
+- `/grupe/` vraća HTTP 308 u razvojnoj serverskoj verziji. Statička verzija preusmerava u pregledaču. Obe čuvaju query parametre i fragment; statička čuva i produkcioni prefiks.
+- Vizuelno su pregledani uvod i prva grupa na [računaru](previews/groups-top-1440.png) i [telefonu](previews/groups-top-390.png), kao i [desktop sadržaj](previews/groups-content-1440.png) i [mobilni sadržaj](previews/groups-content-390.png). Skripta i rezultati su `.work/groups-qa.mjs`, `.work/groups-development-results.json` i `.work/groups-production-results.json`. Sajt nije objavljen.
+
+## Panoramica vikend kampovi — 8. decembar 2026.
+
+- Prolaze `npm.cmd run lint`, `npm.cmd run build` sa proverom TypeScript-a i statičkim izvozom i `git diff --check`.
+- Chromium je proverio novu `/vaspitno-obrazovni-rad/vikend-kampovi/` u razvojnoj verziji i statičkom izvozu sa prefiksom `/vrtic_panoramica` na 360, 390, 768, 1024 i 1440 px. Svih deset prikaza vraća HTTP 200, ima jedan glavni naslov, svih pet celina i deset pasusa. Svaka celina ima po jednu različitu, učitanu fotografiju ispod podnaslova; nema horizontalnog prelivanja, dupliranih ID oznaka ili JavaScript grešaka.
+- Na 390 i 1440 px u oba okruženja proveren je link iz postojeće sekcije kampova na Aktivnostima, navigacija tastaturom do vrha nove stranice i povratak preko putanje stranice. Kontakt link zadržava ispravno odredište. Leva kolona je lepljiva iznad 750 px, a na telefonu ostaje iznad teksta.
+- Vizuelno su pregledani [uvod na računaru](previews/camps-top-1440.png), [uvod na telefonu](previews/camps-top-390.png), [prva celina na računaru](previews/camps-content-1440.png) i [prva celina na telefonu](previews/camps-content-390.png). Skripta i rezultati su `.work/camps-qa.mjs`, `.work/camps-development-results.json` i `.work/camps-production-results.json`. Fotografije i datumi čekaju korisnikove materijale; sajt nije objavljen.
+
+## Uklanjanje ishrane sa početne — 10. decembar 2026.
+
+- Prolaze `npm.cmd run lint`, produkcioni `npm.cmd run build` sa proverom TypeScript-a i statičkim izvozom i `git diff --check` za izmenjene fajlove.
+- Chromium je proverio početnu sa prefiksom `/vrtic_panoramica` na 360, 390, 768, 1024 i 1440 px, uz smanjeno kretanje. Cela sekcija `#ishrana` je uklonjena; posle `#o-vrticu` sledi galerija, zatim saradnici i završni CTA. Svih pet prikaza ima jedan H1, učitan Fredoka font i nema horizontalnog prelivanja ili JavaScript grešaka.
+- Vizuelno su pregledani prelazi na 390 i 1440 px (`.work/home-without-food-390.png` i `.work/home-without-food-1440.png`); rezultati su `.work/home-without-food-results.json`. Footer link i zasebna stranica `/zivot-u-vrticu/ishrana/` sa jelovnikom ostaju dostupni, uz HTTP 200. Provera je ograničena na lokalne resurse i raspored, bez reprodukcije videa. Sajt nije objavljen.
+
+## Novi sadržaj Kutka za roditelje — 10. decembar 2026.
+
+- Prolaze `npm.cmd run lint`, produkcioni `npm.cmd run build` sa proverom TypeScript-a i statičkim izvozom i `git diff --check` za izmenjene fajlove.
+- Chromium je proverio `/kutak-za-roditelje/` u razvojnoj verziji i statičkom izvozu sa prefiksom `/vrtic_panoramica` na 360, 390, 768, 1024 i 1440 px. Svih deset prikaza vraća HTTP 200, ima jedan H1, pet novih celina, 15 praktičnih smernica i pet različitih, učitanih fotografija sa alt opisima. Nema horizontalnog prelivanja, dupliranih ID oznaka ili JavaScript grešaka. Fredoka se učitava; leva kolona je lepljiva iznad 750 px i u redovnom toku na telefonu.
+- Prethodne sekcije saradnje i edukacije, FAQ, kartice novosti i link za preuzimanje nisu prikazani. Na 390 i 1440 px u oba okruženja link sa Upisa provereno radi tastaturom i pozicionira novu celinu `#adaptacija-deteta` ispod zaglavlja, uz postojeći prilagodjeni razmak za telefon i računar.
+- Vizuelno su pregledani [uvod na računaru](previews/parents-updated-top-1440.png), [uvod na telefonu](previews/parents-updated-top-390.png), cela mobilna stranica i pojedinačne celine na obe širine. Skripta i rezultati su `.work/parents-content-qa.mjs`, `.work/parents-content-development-results.json` i `.work/parents-content-production-results.json`; snimci celina su `.work/parents-updated-*.png`. Provera je lokalna; CMS sadržaj i objavljeni sajt nisu menjani.
+
+## Diskretni ukrasi nedeljnog jelovnika — 10. decembar 2026.
+
+- Prolaze `npm.cmd run lint`, produkcioni `npm.cmd run build` sa proverom TypeScript-a i statičkim izvozom i `git diff --check` za izmenjene fajlove.
+- Chromium je proverio `/zivot-u-vrticu/ishrana/` u razvojnoj verziji i statičkom izvozu sa prefiksom `/vrtic_panoramica` na 360, 390, 750, 751, 768, 843, 844, 845, 846, 1024, 1351, 1439 i 1440 px, uz smanjeno kretanje. Svih 26 prikaza vraća HTTP 200, bez horizontalnog prelivanja stranice ili JavaScript grešaka. Ukrasi ostaju unutar sekcije i ne prekrivaju naslov ili tabelu.
+- Sačuvano je svih pet radnih dana, pet kolona i 20 polja obroka, sa oznakama redova i kolona. Tabela ima fokus tastature; strelica udesno pomera sadržaj, a poslednja kolona je dostupna. Uputstvo za pomeranje prikazuje se kada tabela prevazilazi širinu kontejnera. SVG ilustracije su dekorativne i izuzete iz čitača ekrana.
+- Vizuelno su pregledani [računar](previews/menu-decorated-1440.png) i [telefon](previews/menu-decorated-390.png). Skripta i rezultati su `.work/menu-decoration-qa.mjs`, `.work/menu-decoration-development-results.json` i `.work/menu-decoration-production-results.json`. Sajt nije objavljen.
+
+## Učenje i istraživanje van granica vrtića — 10. decembar 2026.
+
+- Prolaze `npm.cmd run lint`, produkcioni `npm.cmd run build` sa proverom TypeScript-a i statičkim izvozom i `git diff --check` za izmenjene fajlove.
+- Chromium je proverio sekciju `#posete-kulturnim-ustanovama` na stranici Aktivnosti u razvojnoj verziji i statičkom izvozu sa prefiksom `/vrtic_panoramica`, na 360, 390, 768, 1024 i 1440 px. Svih deset prikaza ima novi naslov, četiri podnaslova, pet pasusa, tri liste i svih 15 stavki. Sekcija nema linkove ni dugmad; stranica ima jedan H1.
+- Fotografija i Fredoka se učitavaju, leva kolona prati skrolovanje iznad 750 px, a na telefonu je iznad teksta. Nema horizontalnog prelivanja, teksta van ekrana ni JavaScript grešaka. Vizuelno su pregledani računar i telefon; snimci i rezultati su `.work/learning-outside-development-*.png`, `.work/learning-outside-production-*.png` i `.work/learning-outside-*-results.json`.
+
+## Mali bočni ukrasi jelovnika — 10. decembar 2026.
+
+- Prolaze `npm.cmd run lint`, `npm.cmd run build` sa TypeScript proverom i statičkim izvozom i `git diff --check` za izmenjene fajlove.
+- Chromium je proverio razvojni i produkcioni prikaz `/zivot-u-vrticu/ishrana/` sa prefiksom `/vrtic_panoramica` u statičkoj verziji, na 360, 390, 768, 1024, 1350, 1351, 1440, 2560 i 3304 px. Svih 18 prikaza vraća HTTP 200, bez horizontalnog prelivanja stranice ili JavaScript grešaka. Pet malih SVG motiva ostaje unutar sekcije, uz ivice i bez preklapanja sa sadržajem.
+- Najveće CSS dimenzije ikonica su 48 × 64 px. Provera bez njihovih CSS klasa potvrdjuje ograničene dimenzije i nepromenjenu visinu sekcije. Svi ukrasi su apsolutno postavljeni i izuzeti iz čitača ekrana. Postojećih pet dana, pet kolona, 20 polja obroka i pomeranje tabele tastaturom ostaju dostupni.
+- Vizuelno su pregledani [računar](previews/menu-side-details-1440.png) i [telefon](previews/menu-side-details-390.png). Provera je u `.work/menu-decoration-qa.mjs`, a rezultati u `.work/menu-sides-development-results.json` i `.work/menu-sides-production-results.json`. Sajt nije objavljen.
+
+## Patern voća i povrća sa lebdenjem — 10. decembar 2026.
+
+- Prolaze `npm.cmd run lint`, `npm.cmd run build` sa TypeScript proverom i statičkim izvozom i `git diff --check` za izmenjene fajlove.
+- Chromium je proverio razvojnu i produkcionu `/zivot-u-vrticu/ishrana/` na 360, 390, 768, 1024, 1440 i 2560 px; statički prikaz koristi prefiks `/vrtic_panoramica`. Svih 12 prikaza vraća HTTP 200, bez horizontalnog prelivanja ili JavaScript grešaka. Patern popunjava celu sekciju i ponavlja 12 motiva iz pet SVG crteža. ID oznake su jedinstvene; dekorativni sloj ne prima klikove, a tabela ostaje na neprozirnoj podlozi.
+- Provereno je stvarno pomeranje crteža: menjaju se CSS transformacije i snimljeni pikseli kroz vreme. Fokus u tabeli pauzira animaciju; uz smanjeno kretanje animacije nema. Uklanjanje paterna ne menja visinu sekcije. Svih pet dana, pet kolona, 20 polja obroka i horizontalno pomeranje tastaturom ostaju dostupni.
+- Vizuelno su pregledani [računar](previews/menu-pattern-1440.png) i [telefon](previews/menu-pattern-390.png). Skripta je `.work/menu-decoration-qa.mjs`; rezultati su `.work/menu-pattern-development-results.json` i `.work/menu-pattern-production-results.json`. Sajt nije objavljen.
